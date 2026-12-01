@@ -86,7 +86,8 @@
         "./js/modules/section-reveal.js": "./js/modules/section-reveal.js?v=2387fcad",
         "./js/modules/section-spectrum.js": "./js/modules/section-spectrum.js?v=f6606246",
         "./js/modules/ticket-picker.js": "./js/modules/ticket-picker.js?v=561747f8",
-        "./js/script.js": "./js/script.js?v=5ec88fb2",
+        "./js/modules/upcoming.js": "./js/modules/upcoming.js?v=e8affb60",
+        "./js/script.js": "./js/script.js?v=267b065d",
         "./js/utils/random.js": "./js/utils/random.js?v=296157a1",
         "./js/utils/svg.js": "./js/utils/svg.js?v=6b6d900b",
         "./js/vendor/thinking-orbs.js": "./js/vendor/thinking-orbs.js?v=429ddd79"
@@ -95,7 +96,7 @@
   </script>
 
   <!-- Pré-carrega os módulos locais em paralelo (evita a "cascata" de imports) -->
-  <link rel="modulepreload" href="js/script.js?v=5ec88fb2">
+  <link rel="modulepreload" href="js/script.js?v=267b065d">
   <link rel="modulepreload" href="js/core/loop.js?v=078b6124">
   <link rel="modulepreload" href="js/core/motion.js?v=19092605">
   <link rel="modulepreload" href="js/core/interaction.js?v=8762fc9a">
@@ -206,7 +207,7 @@
     })();
   </script>
 
-  <script type="module" src="js/script.js?v=5ec88fb2"></script>
+  <script type="module" src="js/script.js?v=267b065d"></script>
 
   <!-- Dados estruturados (schema.org): dizem ao Google que o site é de um artista musical -->
   <script type="application/ld+json">
@@ -1059,13 +1060,16 @@
         </header>
 
         <!-- Próximas datas: evento confirmado (dados do Instagram oficial da festa).
-             Quando a data passar, volte ao aviso "Nenhuma data anunciada". -->
-        <div class="live-upcoming" data-reveal>
+             Troca automática (js/modules/upcoming.js): depois de data-upcoming-ends,
+             os elementos com data-upcoming-event saem e entra o aviso guardado no
+             <template data-upcoming-empty>. Para um evento novo, troque os dados e
+             a data de término; para tirar o evento de vez, deixe só o aviso. -->
+        <div class="live-upcoming" data-reveal data-upcoming-ends="2026-11-29T18:00:00-03:00">
           <div class="live-upcoming__status">
             <span class="live-upcoming__signal" aria-hidden="true"></span>
             <h3 class="live-block-title">PRÓXIMAS DATAS</h3>
           </div>
-          <div class="live-upcoming__event">
+          <div class="live-upcoming__event" data-upcoming-event>
             <p class="live-upcoming__name">Bifrost Open Air</p>
             <ul class="live-upcoming__meta">
               <li><span class="live-upcoming__key">DATA</span> <time datetime="2026-11-28T22:00">28.11.2026</time></li>
@@ -1073,7 +1077,7 @@
               <li><span class="live-upcoming__key">LOCAL</span> Recanto da Natureza · Recife – PE</li>
             </ul>
           </div>
-          <div class="live-upcoming__actions">
+          <div class="live-upcoming__actions" data-upcoming-event>
             <!-- Abre a janelinha com as duas formas de comprar (js/modules/ticket-picker.js) -->
             <button class="hud-btn" type="button" data-tickets-open aria-haspopup="dialog" aria-controls="tickets-dialog">
               <span class="hud-btn__label">INGRESSOS</span><span class="hud-btn__icon" aria-hidden="true">↗</span>
@@ -1082,10 +1086,17 @@
               <span class="hud-btn__label">INSTAGRAM</span><span class="hud-btn__icon" aria-hidden="true">↗</span>
             </a>
           </div>
+          <!-- Aviso de "sem datas" (o mesmo de antes do evento), usado quando a data passa -->
+          <template data-upcoming-empty>
+            <p class="live-upcoming__text">Nenhuma data anunciada no momento. As novas apresentações são divulgadas primeiro no Instagram.</p>
+            <a class="hud-btn hud-btn--ghost" href="https://www.instagram.com/atomuz_/" target="_blank" rel="noopener noreferrer" aria-label="Acompanhar ATOMUZ no Instagram (abre em nova aba)">
+              <span class="hud-btn__label">ACOMPANHAR</span><span class="hud-btn__icon" aria-hidden="true">↗</span>
+            </a>
+          </template>
         </div>
 
         <!-- Janelinha de ingressos: o visitante escolhe WhatsApp (sem taxa) ou Sympla -->
-        <dialog class="ticket-picker" id="tickets-dialog" aria-labelledby="tickets-title">
+        <dialog class="ticket-picker" id="tickets-dialog" aria-labelledby="tickets-title" data-upcoming-event>
           <div class="ticket-picker__panel">
             <p class="ticket-picker__index">INGRESSOS</p>
             <h3 class="ticket-picker__title" id="tickets-title">Bifrost Open Air</h3>
