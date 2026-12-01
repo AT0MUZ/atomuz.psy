@@ -35,6 +35,7 @@ import { initI18n } from './modules/i18n.js';
 import { createMediaViewer } from './modules/media-viewer.js';
 import { initBookingForm } from './modules/booking-form.js';
 import { initTicketPicker } from './modules/ticket-picker.js';
+import { initUpcoming } from './modules/upcoming.js';
 import { initLazyEmbeds } from './modules/lazy-embeds.js';
 import { createSectionOrbs } from './modules/section-orbs.js';
 import { createSectionSpectrum } from './modules/section-spectrum.js';
@@ -228,6 +229,8 @@ const mobileWave = createCodeField(
 );
 // Na Hero, só a onda de caracteres ao clicar (sem grade em repouso)
 const heroWave = createCodeField([hero], { rippleOnly: true });
+// Próximas datas: tira o evento que já passou antes do idioma (que traduz o aviso)
+initUpcoming();
 // Idioma antes do formulário (ele lê os textos no idioma atual)
 initI18n();
 // Cópias das fotos da MÍDIA para o loop contínuo: o CSS desliza cada fileira
