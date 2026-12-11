@@ -38,8 +38,8 @@ const EN = {
   'som, ciência e tecnologia.': 'sound, science and technology.',
   'Criado por Luiz Felipe, o projeto explora as profundezas da mente por meio de paisagens sonoras psicodélicas e imersivas, com grooves hipnóticos, melodias marcantes e linhas de baixo profundas.':
     'Created by Luiz Felipe, the project explores the depths of the mind through psychedelic, immersive soundscapes, with hypnotic grooves, striking melodies and deep basslines.',
-  'Inspirado pela ficção científica, o Atomuz transforma a música em uma experiência espacial, unindo precisão, introspecção e psicodelia em uma linguagem futurista.':
-    'Inspired by science fiction, Atomuz turns music into a space experience, uniting precision, introspection and psychedelia in a futuristic language.',
+  'Inspirado pela ficção científica, o Atomuz transforma a música em uma experiência multidimensional, unindo precisão, introspecção e psicodelia em uma linguagem futurista.':
+    'Inspired by science fiction, Atomuz turns music into a multidimensional experience, uniting precision, introspection and psychedelia in a futuristic language.',
   'Ficha do projeto': 'Project profile',
   'PERFIL DO SISTEMA': 'SYSTEM PROFILE',
   'ARTISTA': 'ARTIST',
