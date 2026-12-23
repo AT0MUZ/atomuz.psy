@@ -33,8 +33,8 @@ const EN = {
   // 01 · Projeto
   '/ O PROJETO': '/ THE PROJECT',
   'PROJETO': 'PROJECT',
-  'Atomuz é um projeto de psytrance progressivo e zenonesque que conecta':
-    'Atomuz is a progressive psytrance and zenonesque project that connects',
+  'Atomuz é um projeto de progressivo hipnótico e zenonesque que conecta':
+    'Atomuz is a hypnotic progressive and zenonesque project that connects',
   'som, ciência e tecnologia.': 'sound, science and technology.',
   'Criado por Luiz Felipe, o projeto explora as profundezas da mente por meio de paisagens sonoras psicodélicas e imersivas, com grooves hipnóticos, melodias marcantes e linhas de baixo profundas.':
     'Created by Luiz Felipe, the project explores the depths of the mind through psychedelic, immersive soundscapes, with hypnotic grooves, striking melodies and deep basslines.',
@@ -46,7 +46,7 @@ const EN = {
   'ORIGEM': 'ORIGIN',
   'Pernambuco · Brasil': 'Pernambuco · Brazil',
   'ESTILO': 'STYLE',
-  'Psytrance Progressivo · Zenonesque': 'Progressive Psytrance · Zenonesque',
+  'Progressivo Hipnótico · Zenonesque': 'Hypnotic Progressive · Zenonesque',
   'Experiência sônica do mundo quântico': 'A sonic experience of the quantum world',
   'Apresentações ao vivo nas maiores raves do Nordeste:': 'Live performances at the biggest raves in Northeast Brazil:',
 

@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="dark">
+
 <head>
   <!-- ===== BÁSICO ===== -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ATOMUZ — Psytrance • Science • Technology</title>
-  <meta name="description" content="ATOMUZ — site oficial do projeto de música eletrônica. Psytrance, ciência e tecnologia.">
+  <meta name="description"
+    content="ATOMUZ — site oficial do projeto de música eletrônica. Psytrance, ciência e tecnologia.">
   <link rel="canonical" href="https://atomuz.vercel.app/">
   <meta name="theme-color" content="#040805">
   <!-- O site abre no tema escuro; o claro é opção do visitante (botão sol/lua) -->
@@ -24,8 +26,9 @@
   -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ATOMUZ">
-  <meta property="og:title" content="ATOMUZ — Progressive Psytrance · Zenonesque">
-  <meta property="og:description" content="Projeto de progressive psytrance e zenonesque de Pernambuco. Música, sets ao vivo e booking.">
+  <meta property="og:title" content="ATOMUZ —  Hypnotic Progressive · Zenonesque">
+  <meta property="og:description"
+    content="Projeto de progressivo hipnótico e zenonesque de Pernambuco. Música, sets ao vivo e booking.">
   <meta property="og:url" content="https://atomuz.vercel.app/">
   <meta property="og:image" content="https://atomuz.vercel.app/assets/og/og-atomuz.jpg">
   <meta property="og:image:width" content="1200">
@@ -40,7 +43,9 @@
        corridos) e Share Tech Mono (rótulos técnicos HUD) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600&family=Share+Tech+Mono&display=swap"
+    rel="stylesheet">
 
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 
@@ -167,13 +172,13 @@
           try {
             if (theme === 'light') localStorage.setItem(KEY, 'light');
             else localStorage.removeItem(KEY);
-          } catch (e) {}
+          } catch (e) { }
         }
-        try { document.dispatchEvent(new CustomEvent('atomuz:themechange', { detail: { theme: theme } })); } catch (e) {}
+        try { document.dispatchEvent(new CustomEvent('atomuz:themechange', { detail: { theme: theme } })); } catch (e) { }
       }
 
       var saved = null;
-      try { saved = localStorage.getItem(KEY); } catch (e) {}
+      try { saved = localStorage.getItem(KEY); } catch (e) { }
       apply(saved === 'light' ? 'light' : 'dark', false);
 
       // Delegação de evento: vale para o botão assim que ele existir na página
@@ -201,7 +206,7 @@
     (function () {
       var root = document.documentElement;
       if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      try { if (localStorage.getItem('atomuz:motion') === 'paused') return; } catch (e) {}
+      try { if (localStorage.getItem('atomuz:motion') === 'paused') return; } catch (e) { }
       root.classList.add('is-booting');
       setTimeout(function () { root.classList.remove('is-booting'); }, 3000);
     })();
@@ -215,7 +220,7 @@
     "@context": "https://schema.org",
     "@type": "MusicGroup",
     "name": "ATOMUZ",
-    "genre": ["Progressive Psytrance", "Zenonesque"],
+    "genre": ["Hypnotic Progressive", "Zenonesque"],
     "url": "https://atomuz.vercel.app/",
     "image": "https://atomuz.vercel.app/assets/og/og-atomuz.jpg",
     "foundingLocation": { "@type": "Place", "name": "Pernambuco, Brasil" },
@@ -228,6 +233,7 @@
   }
   </script>
 </head>
+
 <body>
 
   <!-- Atalho de teclado: aparece ao receber foco (primeiro Tab da página) -->
@@ -243,7 +249,8 @@
   -->
   <svg class="sprite" aria-hidden="true" width="0" height="0">
     <defs>
-      <path id="wm-path" fill-rule="evenodd" clip-rule="evenodd" d="
+      <path id="wm-path" fill-rule="evenodd" clip-rule="evenodd"
+        d="
         M297.6 935.1 L300.7 934.3 L307.0 933.9 L313.2 934.1 L317.9 934.6 L319.5 935.3 L322.6 935.9 L327.3 938.0 L332.0 940.7 L336.6 944.5 L342.1 950.7 L348.0 958.6 L417.0 1050.9 L421.7 1057.2 L423.4 1060.3 L424.1 1065.0 L423.5 1071.3 L421.8 1074.4 L418.1 1078.2 L414.9 1080.0 L411.8 1080.9 L408.7 1081.3 L405.6 1080.8 L402.4 1079.9 L399.3 1077.9 L397.3 1076.0 L392.6 1069.7 L321.1 974.2 L317.9 970.8 L314.8 968.0 L311.6 966.0 L308.5 965.6 L305.4 966.0 L302.3 967.9 L298.7 971.1 L292.5 978.9 L223.1 1071.3 L219.4 1076.0 L217.7 1077.5 L214.6 1079.7 L211.5 1080.7 L208.3 1081.3 L205.2 1081.0 L202.1 1080.0 L199.0 1078.3 L195.1 1074.4 L193.4 1071.3 L192.7 1066.6 L192.7 1065.0 L193.4 1060.3 L195.1 1057.2 L275.4 949.2 L280.3 944.1 L285.0 940.6 L289.7 937.9 L294.4 935.9 L297.6 935.1 Z
         M425.8 941.4 L427.5 940.6 L432.2 940.3 L654.4 940.3 L659.1 940.6 L663.6 942.9 L665.4 944.3 L666.9 946.1 L668.9 949.2 L670.1 955.4 L669.0 961.7 L667.0 964.8 L665.4 966.6 L663.7 968.0 L660.7 969.8 L659.1 970.4 L654.4 970.9 L591.8 970.9 L582.4 972.3 L577.7 974.0 L573.0 976.9 L569.9 979.6 L566.2 983.6 L563.3 988.3 L562.1 991.3 L560.0 997.7 L558.6 1008.7 L558.6 1065.0 L558.2 1069.7 L557.9 1071.3 L556.2 1074.4 L554.9 1076.0 L552.7 1078.1 L549.5 1079.9 L546.4 1080.9 L543.3 1081.3 L540.2 1080.9 L537.0 1079.9 L533.9 1078.1 L531.7 1076.0 L530.4 1074.4 L528.7 1071.3 L528.3 1069.7 L528.1 1066.6 L528.1 1008.7 L528.4 1000.8 L530.1 991.4 L531.2 988.3 L531.9 985.2 L532.7 983.6 L533.6 980.5 L536.5 974.2 L537.5 972.7 L537.2 971.1 L535.5 970.9 L432.2 970.9 L427.5 970.4 L425.9 970.0 L422.8 968.2 L419.3 964.8 L417.5 961.7 L416.5 957.0 L416.6 953.9 L417.6 949.2 L421.0 944.5 L424.3 942.0 Z
         M741.7 941.4 L745.2 940.5 L751.4 940.3 L903.3 940.4 L908.0 940.9 L914.2 942.5 L915.8 943.3 L917.4 943.7 L923.6 946.9 L929.9 951.4 L936.1 957.2 L941.4 963.3 L944.6 968.0 L946.4 971.1 L951.0 980.5 L954.1 989.9 L955.6 996.1 L956.8 1005.5 L956.9 1013.3 L955.7 1024.3 L953.9 1032.1 L953.2 1033.7 L952.5 1036.8 L949.3 1044.7 L946.0 1050.9 L942.9 1055.6 L938.0 1061.9 L934.6 1065.4 L931.4 1068.2 L926.7 1071.9 L922.0 1074.9 L915.8 1077.9 L911.1 1079.5 L908.0 1080.0 L901.7 1081.0 L897.0 1081.3 L749.9 1081.3 L740.5 1079.9 L734.2 1078.1 L728.0 1075.1 L723.3 1072.0 L718.6 1068.3 L715.5 1065.5 L712.1 1061.9 L707.2 1055.6 L702.6 1047.8 L699.0 1040.0 L698.7 1038.4 L697.9 1036.8 L695.9 1030.6 L695.5 1027.4 L694.3 1022.7 L693.4 1010.2 L694.4 997.7 L697.6 985.2 L698.4 983.6 L699.3 980.5 L700.2 978.9 L700.7 977.3 L703.9 971.1 L706.9 966.4 L710.4 961.7 L714.7 957.0 L718.6 953.3 L724.8 948.5 L729.5 945.7 L732.7 944.1 L737.4 942.3 L740.5 941.7 Z
@@ -254,60 +261,62 @@
         M818.3 991.4 L820.3 990.8 L821.9 990.7 L826.6 990.8 L831.3 992.2 L834.4 993.9 L837.5 996.7 L839.7 999.3 L841.4 1002.4 L842.5 1005.5 L843.0 1008.7 L842.9 1013.3 L841.4 1018.0 L839.7 1021.2 L837.5 1023.7 L834.4 1026.5 L831.3 1028.2 L828.8 1029.0 L825.0 1029.8 L820.3 1029.6 L815.6 1028.2 L812.5 1026.5 L809.4 1023.7 L807.2 1021.2 L805.5 1018.0 L804.4 1014.9 L803.9 1011.8 L804.0 1007.1 L805.5 1002.4 L807.2 999.3 L809.4 996.7 L812.5 993.9 L815.6 992.3 L817.2 991.9 Z
         M1425.5 991.4 L1427.6 990.8 L1429.2 990.7 L1433.8 990.8 L1438.5 992.2 L1441.7 993.9 L1444.8 996.7 L1447.0 999.3 L1448.7 1002.4 L1449.8 1005.5 L1450.3 1008.7 L1450.1 1013.3 L1448.7 1018.0 L1447.0 1021.2 L1444.8 1023.7 L1441.7 1026.5 L1438.5 1028.2 L1436.1 1029.0 L1432.3 1029.8 L1427.6 1029.6 L1422.9 1028.2 L1419.8 1026.5 L1416.6 1023.7 L1414.4 1021.2 L1412.7 1018.0 L1411.6 1014.9 L1411.2 1011.8 L1411.3 1007.1 L1412.7 1002.4 L1414.4 999.3 L1416.6 996.7 L1419.8 993.9 L1422.9 992.3 L1424.5 991.9 Z
         M301.7 1027.4 L303.8 1026.7 L311.6 1026.5 L313.2 1026.7 L317.9 1028.5 L320.8 1030.6 L324.2 1033.9 L326.3 1036.8 L327.5 1040.0 L328.2 1043.1 L328.2 1049.3 L328.1 1050.9 L326.3 1055.6 L322.6 1060.5 L317.9 1064.1 L315.5 1065.0 L313.2 1065.8 L307.0 1066.0 L303.8 1065.8 L299.1 1064.1 L296.0 1062.0 L292.7 1058.7 L290.6 1055.6 L289.3 1052.5 L288.9 1050.9 L288.7 1047.8 L288.9 1041.5 L290.6 1036.8 L294.4 1031.9 L299.1 1028.4 L300.7 1027.9 Z
-        M1123.6 1046.2 L1125.5 1045.8 L1130.2 1045.8 L1134.9 1046.9 L1138.0 1048.5 L1141.2 1050.8 L1142.8 1052.5 L1145.1 1055.6 L1146.6 1058.7 L1147.6 1063.4 L1147.7 1066.6 L1146.6 1072.8 L1145.0 1076.0 L1141.2 1080.5 L1138.0 1083.0 L1134.9 1084.5 L1131.8 1085.1 L1128.6 1085.7 L1125.5 1085.6 L1120.8 1084.6 L1117.7 1083.1 L1114.6 1080.9 L1111.4 1077.3 L1109.6 1074.4 L1108.1 1069.7 L1107.6 1066.6 L1107.8 1063.4 L1109.5 1057.2 L1112.6 1052.5 L1114.6 1050.5 L1119.3 1047.4 L1122.4 1046.6 Z"/>
+        M1123.6 1046.2 L1125.5 1045.8 L1130.2 1045.8 L1134.9 1046.9 L1138.0 1048.5 L1141.2 1050.8 L1142.8 1052.5 L1145.1 1055.6 L1146.6 1058.7 L1147.6 1063.4 L1147.7 1066.6 L1146.6 1072.8 L1145.0 1076.0 L1141.2 1080.5 L1138.0 1083.0 L1134.9 1084.5 L1131.8 1085.1 L1128.6 1085.7 L1125.5 1085.6 L1120.8 1084.6 L1117.7 1083.1 L1114.6 1080.9 L1111.4 1077.3 L1109.6 1074.4 L1108.1 1069.7 L1107.6 1066.6 L1107.8 1063.4 L1109.5 1057.2 L1112.6 1052.5 L1114.6 1050.5 L1119.3 1047.4 L1122.4 1046.6 Z" />
 
       <clipPath id="wm-clip" clipPathUnits="userSpaceOnUse">
         <!-- clip-rule aqui no <use>: alguns navegadores ignoram o do <path>
              original e acabam "preenchendo" o vazio do O (e de outras letras) -->
-        <use href="#wm-path" clip-rule="evenodd"/>
+        <use href="#wm-path" clip-rule="evenodd" />
       </clipPath>
 
       <!-- Degradê verde do logotipo (navbar e Hero) -->
       <linearGradient id="g-wm-nav" x1="0" y1="932" x2="0" y2="1090" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#5CFF5C"/>
-        <stop offset=".55" stop-color="#00E61E"/>
-        <stop offset="1" stop-color="#00B81F"/>
+        <stop offset="0" stop-color="#5CFF5C" />
+        <stop offset=".55" stop-color="#00E61E" />
+        <stop offset="1" stop-color="#00B81F" />
       </linearGradient>
 
       <!-- Logo da navbar em "vidro": branco no tema escuro, grafite no claro -->
       <linearGradient id="g-wm-glass" x1="0" y1="932" x2="0" y2="1090" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#FFFFFF"/>
-        <stop offset=".5" stop-color="#F1F5F2"/>
-        <stop offset=".52" stop-color="#DCE3DE"/>
-        <stop offset="1" stop-color="#C4CDC6"/>
+        <stop offset="0" stop-color="#FFFFFF" />
+        <stop offset=".5" stop-color="#F1F5F2" />
+        <stop offset=".52" stop-color="#DCE3DE" />
+        <stop offset="1" stop-color="#C4CDC6" />
       </linearGradient>
       <linearGradient id="g-wm-glass-dark" x1="0" y1="932" x2="0" y2="1090" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#3A443C"/>
-        <stop offset=".5" stop-color="#1C241E"/>
-        <stop offset=".52" stop-color="#0E1610"/>
-        <stop offset="1" stop-color="#071009"/>
+        <stop offset="0" stop-color="#3A443C" />
+        <stop offset=".5" stop-color="#1C241E" />
+        <stop offset=".52" stop-color="#0E1610" />
+        <stop offset="1" stop-color="#071009" />
       </linearGradient>
       <!-- Reflexo que atravessa o vidro -->
       <linearGradient id="g-brand-shine" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
-        <stop offset=".5" stop-color="#FFFFFF" stop-opacity=".95"/>
-        <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+        <stop offset="0" stop-color="#FFFFFF" stop-opacity="0" />
+        <stop offset=".5" stop-color="#FFFFFF" stop-opacity=".95" />
+        <stop offset="1" stop-color="#FFFFFF" stop-opacity="0" />
       </linearGradient>
       <!-- Ícones das redes (navbar e seção CONECTE): cor via currentColor -->
       <symbol id="i-spotify" viewBox="0 0 24 24">
-        <path fill="currentColor" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+        <path fill="currentColor"
+          d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z" />
       </symbol>
       <symbol id="i-soundcloud" viewBox="0 0 44 22">
         <g fill="currentColor">
-          <rect x="0"    y="12.5" width="2" height="7"  rx="1"/>
-          <rect x="3.3"  y="9.5"  width="2" height="10" rx="1"/>
-          <rect x="6.6"  y="7.5"  width="2" height="12" rx="1"/>
-          <rect x="9.9"  y="5"    width="2" height="14.5" rx="1"/>
-          <rect x="13.2" y="4"    width="2" height="15.5" rx="1"/>
-          <path d="M16.6 19.5 V3.4 C18.1 2.5 19.9 2 21.8 2 C27 2 31.2 5.8 31.8 10.7 C32.5 10.4 33.3 10.3 34.1 10.3 C38.6 10.3 42 13.3 42 15 C42 17.7 39.8 19.5 37.1 19.5 Z"/>
+          <rect x="0" y="12.5" width="2" height="7" rx="1" />
+          <rect x="3.3" y="9.5" width="2" height="10" rx="1" />
+          <rect x="6.6" y="7.5" width="2" height="12" rx="1" />
+          <rect x="9.9" y="5" width="2" height="14.5" rx="1" />
+          <rect x="13.2" y="4" width="2" height="15.5" rx="1" />
+          <path
+            d="M16.6 19.5 V3.4 C18.1 2.5 19.9 2 21.8 2 C27 2 31.2 5.8 31.8 10.7 C32.5 10.4 33.3 10.3 34.1 10.3 C38.6 10.3 42 13.3 42 15 C42 17.7 39.8 19.5 37.1 19.5 Z" />
         </g>
       </symbol>
       <symbol id="i-instagram" viewBox="0 0 24 24">
         <g fill="none" stroke="currentColor" stroke-width="2.3">
-          <rect x="1.6" y="1.6" width="20.8" height="20.8" rx="5.8"/>
-          <circle cx="12" cy="12" r="5"/>
+          <rect x="1.6" y="1.6" width="20.8" height="20.8" rx="5.8" />
+          <circle cx="12" cy="12" r="5" />
         </g>
-        <circle cx="18.1" cy="5.9" r="1.45" fill="currentColor"/>
+        <circle cx="18.1" cy="5.9" r="1.45" fill="currentColor" />
       </symbol>
     </defs>
   </svg>
@@ -318,15 +327,15 @@
   <header class="nav">
     <span class="nav__backdrop" aria-hidden="true"></span>
     <svg class="nav__line" viewBox="0 0 2048 160" preserveAspectRatio="none" aria-hidden="true">
-      <path class="nav__trace" d="M0 146 H490 L546 91 H1415 L1473 146 H2048"/>
+      <path class="nav__trace" d="M0 146 H490 L546 91 H1415 L1473 146 H2048" />
       <!-- Indicadores digitais segmentados -->
       <g class="nav__segments" data-segments>
-        <path d="M1083 83.5 H1107 L1098 97 H1074 Z"/>
-        <path d="M1115.4 83.5 H1139.4 L1130.4 97 H1106.4 Z"/>
-        <path d="M1147.8 83.5 H1171.8 L1162.8 97 H1138.8 Z"/>
-        <path d="M1180.2 83.5 H1204.2 L1195.2 97 H1171.2 Z"/>
-        <path d="M1212.6 83.5 H1236.6 L1227.6 97 H1203.6 Z"/>
-        <path d="M1245 83.5 H1272 L1263 97 H1236 Z"/>
+        <path d="M1083 83.5 H1107 L1098 97 H1074 Z" />
+        <path d="M1115.4 83.5 H1139.4 L1130.4 97 H1106.4 Z" />
+        <path d="M1147.8 83.5 H1171.8 L1162.8 97 H1138.8 Z" />
+        <path d="M1180.2 83.5 H1204.2 L1195.2 97 H1171.2 Z" />
+        <path d="M1212.6 83.5 H1236.6 L1227.6 97 H1203.6 Z" />
+        <path d="M1245 83.5 H1272 L1263 97 H1236 Z" />
       </g>
     </svg>
     <!-- Celular: espectro animado no centro da "aba" da linha HUD, que fica
@@ -337,14 +346,14 @@
       <!-- Brilho do logo numa camada parada, separada das letras animadas: o
            navegador desenha o desfoque uma vez só, e não a cada quadro -->
       <svg class="nav__brand-glow" viewBox="184 928 1678 166" aria-hidden="true">
-        <use href="#wm-path"/>
+        <use href="#wm-path" />
       </svg>
       <svg viewBox="184 928 1678 166" aria-hidden="true">
         <g class="nav__brand-glass">
-          <use class="nav__brand-body" href="#wm-path"/>
+          <use class="nav__brand-body" href="#wm-path" />
           <!-- reflexo recortado no formato das letras -->
           <g clip-path="url(#wm-clip)">
-            <rect class="nav__brand-shine" x="-700" y="900" width="260" height="230" fill="url(#g-brand-shine)"/>
+            <rect class="nav__brand-shine" x="-700" y="900" width="260" height="230" fill="url(#g-brand-shine)" />
           </g>
         </g>
       </svg>
@@ -365,20 +374,29 @@
     <nav aria-label="Redes sociais">
       <ul class="nav__social">
         <li>
-          <a class="social social--spotify" href="https://open.spotify.com/intl-pt/artist/55wNhCr9PhSkrum4GwGuZi" target="_blank" rel="noopener noreferrer" aria-label="ATOMUZ no Spotify (abre em nova aba)">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spotify"/></svg>
+          <a class="social social--spotify" href="https://open.spotify.com/intl-pt/artist/55wNhCr9PhSkrum4GwGuZi"
+            target="_blank" rel="noopener noreferrer" aria-label="ATOMUZ no Spotify (abre em nova aba)">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#i-spotify" />
+            </svg>
           </a>
         </li>
         <li class="nav__divider" aria-hidden="true"></li>
         <li>
-          <a class="social social--soundcloud" href="https://soundcloud.com/atomuz" target="_blank" rel="noopener noreferrer" aria-label="ATOMUZ no SoundCloud (abre em nova aba)">
-            <svg viewBox="0 0 44 22" aria-hidden="true"><use href="#i-soundcloud"/></svg>
+          <a class="social social--soundcloud" href="https://soundcloud.com/atomuz" target="_blank"
+            rel="noopener noreferrer" aria-label="ATOMUZ no SoundCloud (abre em nova aba)">
+            <svg viewBox="0 0 44 22" aria-hidden="true">
+              <use href="#i-soundcloud" />
+            </svg>
           </a>
         </li>
         <li class="nav__divider" aria-hidden="true"></li>
         <li>
-          <a class="social social--instagram" href="https://www.instagram.com/atomuz_/" target="_blank" rel="noopener noreferrer" aria-label="ATOMUZ no Instagram (abre em nova aba)">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-instagram"/></svg>
+          <a class="social social--instagram" href="https://www.instagram.com/atomuz_/" target="_blank"
+            rel="noopener noreferrer" aria-label="ATOMUZ no Instagram (abre em nova aba)">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#i-instagram" />
+            </svg>
           </a>
         </li>
         <li class="nav__divider" aria-hidden="true"></li>
@@ -388,12 +406,13 @@
           <button class="theme-switch theme-toggle" type="button" aria-pressed="false" aria-label="Tema escuro">
             <span class="theme-switch__knob">
               <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="currentColor" d="M20.5 14.2A8.6 8.6 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7Z"/>
+                <path fill="currentColor" d="M20.5 14.2A8.6 8.6 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7Z" />
               </svg>
               <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true">
                 <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
-                  <circle cx="12" cy="12" r="4.4" fill="currentColor"/>
-                  <path d="M12 1.6v2.6M12 19.8v2.6M1.6 12h2.6M19.8 12h2.6M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/>
+                  <circle cx="12" cy="12" r="4.4" fill="currentColor" />
+                  <path
+                    d="M12 1.6v2.6M12 19.8v2.6M1.6 12h2.6M19.8 12h2.6M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8" />
                 </g>
               </svg>
             </span>
@@ -402,20 +421,25 @@
         <li>
           <!-- Idioma (js/modules/i18n.js): mostra a bandeira do idioma para o qual
                o site vai mudar — Reino Unido no português, Brasil no inglês -->
-          <button class="lang-switch" type="button" data-lang-toggle aria-label="Mudar o idioma para inglês" title="English">
-            <svg class="lang-switch__flag lang-switch__flag--en" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <clipPath id="flag-uk-diag"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath>
-              <path d="M0 0v30h60V0z" fill="#012169"/>
-              <path d="M0 0l60 30m0-30L0 30" stroke="#FFFFFF" stroke-width="6"/>
-              <path d="M0 0l60 30m0-30L0 30" clip-path="url(#flag-uk-diag)" stroke="#C8102E" stroke-width="4"/>
-              <path d="M30 0v30M0 15h60" stroke="#FFFFFF" stroke-width="10"/>
-              <path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/>
+          <button class="lang-switch" type="button" data-lang-toggle aria-label="Mudar o idioma para inglês"
+            title="English">
+            <svg class="lang-switch__flag lang-switch__flag--en" viewBox="0 0 60 30"
+              preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <clipPath id="flag-uk-diag">
+                <path d="M30 15h30v15zv15H0zH0V0zV0h30z" />
+              </clipPath>
+              <path d="M0 0v30h60V0z" fill="#012169" />
+              <path d="M0 0l60 30m0-30L0 30" stroke="#FFFFFF" stroke-width="6" />
+              <path d="M0 0l60 30m0-30L0 30" clip-path="url(#flag-uk-diag)" stroke="#C8102E" stroke-width="4" />
+              <path d="M30 0v30M0 15h60" stroke="#FFFFFF" stroke-width="10" />
+              <path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6" />
             </svg>
-            <svg class="lang-switch__flag lang-switch__flag--pt" viewBox="0 0 20 14" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <rect width="20" height="14" fill="#009C3B"/>
-              <path d="M10 1.6 18.4 7 10 12.4 1.6 7z" fill="#FFDF00"/>
-              <circle cx="10" cy="7" r="3.5" fill="#002776"/>
-              <path d="M6.7 6.2a7 7 0 0 1 6.6 1.6" fill="none" stroke="#FFFFFF" stroke-width="0.6"/>
+            <svg class="lang-switch__flag lang-switch__flag--pt" viewBox="0 0 20 14"
+              preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="20" height="14" fill="#009C3B" />
+              <path d="M10 1.6 18.4 7 10 12.4 1.6 7z" fill="#FFDF00" />
+              <circle cx="10" cy="7" r="3.5" fill="#002776" />
+              <path d="M6.7 6.2a7 7 0 0 1 6.6 1.6" fill="none" stroke="#FFFFFF" stroke-width="0.6" />
             </svg>
           </button>
         </li>
@@ -425,19 +449,19 @@
 
   <main id="conteudo">
 
-  <!-- ==================== HERO ==================== -->
-  <section class="hero" id="inicio" aria-labelledby="hero-title">
+    <!-- ==================== HERO ==================== -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
 
-    <!-- Título real da página (o logotipo visual é decorativo para leitores de tela) -->
-    <h1 id="hero-title" class="sr-only">ATOMUZ</h1>
+      <!-- Título real da página (o logotipo visual é decorativo para leitores de tela) -->
+      <h1 id="hero-title" class="sr-only">ATOMUZ</h1>
 
-    <!-- Camada de partículas (Three.js; Canvas 2D estático como alternativa) -->
-    <canvas class="hero__particles" data-particles aria-hidden="true"></canvas>
+      <!-- Camada de partículas (Three.js; Canvas 2D estático como alternativa) -->
+      <canvas class="hero__particles" data-particles aria-hidden="true"></canvas>
 
-    <!-- Moldura de composição: tudo dentro usa a unidade de design --u (1 px da referência) -->
-    <div class="hero__frame">
+      <!-- Moldura de composição: tudo dentro usa a unidade de design --u (1 px da referência) -->
+      <div class="hero__frame">
 
-      <!-- ===== CENTRO (Atomic Identity System) =====
+        <!-- ===== CENTRO (Atomic Identity System) =====
            O palco é uma PILHA DE SVGs com o mesmo viewBox (faixa y 520 → 1420 da
            referência). Cada SVG é uma camada de composição própria na GPU:
              - camadas ESTÁTICAS com brilho (desfoque caro) são desenhadas uma
@@ -447,1192 +471,1318 @@
                de CSS, que a GPU aplica sem redesenhar nada.
            (Antes, tudo num único SVG: qualquer movimento refazia todos os
            desfoques a cada quadro — era isso que deixava a Hero pesada.) -->
-      <div class="hero__stage">
-        <div class="stage" data-stage aria-hidden="true">
+        <div class="hero__stage">
+          <div class="stage" data-stage aria-hidden="true">
 
-          <!-- Definições compartilhadas por todas as camadas -->
-          <svg class="stage-defs" width="0" height="0">
-            <defs>
-              <!-- Brilho neon leve para linhas HUD (userSpaceOnUse evita corte em linhas retas) -->
-              <filter id="f-line-glow" filterUnits="userSpaceOnUse" x="-100" y="400" width="2300" height="1200">
-                <feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="blur"/>
-                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-              </filter>
-              <!-- Halo externo do logotipo -->
-              <filter id="f-logo-halo" filterUnits="userSpaceOnUse" x="0" y="700" width="2048" height="620">
-                <feGaussianBlur stdDeviation="16"/>
-              </filter>
-              <filter id="f-logo-halo-tight" filterUnits="userSpaceOnUse" x="0" y="700" width="2048" height="620">
-                <feGaussianBlur stdDeviation="5"/>
-              </filter>
-              <!-- Brilho interno das bordas das letras (versão com chuva de caracteres) -->
-              <filter id="f-logo-inner" filterUnits="userSpaceOnUse" x="0" y="700" width="2048" height="620">
-                <feGaussianBlur stdDeviation="4"/>
-              </filter>
+            <!-- Definições compartilhadas por todas as camadas -->
+            <svg class="stage-defs" width="0" height="0">
+              <defs>
+                <!-- Brilho neon leve para linhas HUD (userSpaceOnUse evita corte em linhas retas) -->
+                <filter id="f-line-glow" filterUnits="userSpaceOnUse" x="-100" y="400" width="2300" height="1200">
+                  <feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+                <!-- Halo externo do logotipo -->
+                <filter id="f-logo-halo" filterUnits="userSpaceOnUse" x="0" y="700" width="2048" height="620">
+                  <feGaussianBlur stdDeviation="16" />
+                </filter>
+                <filter id="f-logo-halo-tight" filterUnits="userSpaceOnUse" x="0" y="700" width="2048" height="620">
+                  <feGaussianBlur stdDeviation="5" />
+                </filter>
+                <!-- Brilho interno das bordas das letras (versão com chuva de caracteres) -->
+                <filter id="f-logo-inner" filterUnits="userSpaceOnUse" x="0" y="700" width="2048" height="620">
+                  <feGaussianBlur stdDeviation="4" />
+                </filter>
 
-              <radialGradient id="g-haze" cx="1024" cy="1010" r="1" gradientUnits="userSpaceOnUse"
-                              gradientTransform="translate(1024 1010) scale(980 300) translate(-1024 -1010)">
-                <stop offset="0" stop-color="#00FF00" stop-opacity=".16"/>
-                <stop offset=".45" stop-color="#00FF00" stop-opacity=".07"/>
-                <stop offset="1" stop-color="#00FF00" stop-opacity="0"/>
-              </radialGradient>
-              <radialGradient id="g-nucleus">
-                <stop offset="0" stop-color="#E9FFE9"/>
-                <stop offset=".18" stop-color="#00FF00"/>
-                <stop offset=".45" stop-color="#00FF00" stop-opacity=".35"/>
-                <stop offset="1" stop-color="#00FF00" stop-opacity="0"/>
-              </radialGradient>
-              <!-- Faixa de luz que atravessa o logotipo na entrada -->
-              <linearGradient id="g-sweep" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#B8FFB8" stop-opacity="0"/>
-                <stop offset=".5" stop-color="#D9FFD9" stop-opacity=".85"/>
-                <stop offset="1" stop-color="#B8FFB8" stop-opacity="0"/>
-              </linearGradient>
-              <radialGradient id="g-electron">
-                <stop offset="0" stop-color="#00FF00" stop-opacity=".55"/>
-                <stop offset="1" stop-color="#00FF00" stop-opacity="0"/>
-              </radialGradient>
-              <!-- Brilhos coloridos: terminais dos circuitos e elétrons da Hero -->
-              <radialGradient id="g-glow-white">
-                <stop offset="0" stop-color="#FFFFFF" stop-opacity=".6"/>
-                <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
-              </radialGradient>
-              <radialGradient id="g-glow-black">
-                <stop offset="0" stop-color="#6E7770" stop-opacity=".45"/>
-                <stop offset="1" stop-color="#6E7770" stop-opacity="0"/>
-              </radialGradient>
-              <radialGradient id="g-glow-yellow">
-                <stop offset="0" stop-color="#FFE600" stop-opacity=".6"/>
-                <stop offset="1" stop-color="#FFE600" stop-opacity="0"/>
-              </radialGradient>
-              <radialGradient id="g-glow-blue">
-                <stop offset="0" stop-color="#1F8BFF" stop-opacity=".8"/>
-                <stop offset="1" stop-color="#1F8BFF" stop-opacity="0"/>
-              </radialGradient>
-              <radialGradient id="g-glow-red">
-                <stop offset="0" stop-color="#FF1F3D" stop-opacity=".8"/>
-                <stop offset="1" stop-color="#FF1F3D" stop-opacity="0"/>
-              </radialGradient>
-              <radialGradient id="g-glow-orange">
-                <stop offset="0" stop-color="#FF8C00" stop-opacity=".8"/>
-                <stop offset="1" stop-color="#FF8C00" stop-opacity="0"/>
-              </radialGradient>
+                <radialGradient id="g-haze" cx="1024" cy="1010" r="1" gradientUnits="userSpaceOnUse"
+                  gradientTransform="translate(1024 1010) scale(980 300) translate(-1024 -1010)">
+                  <stop offset="0" stop-color="#00FF00" stop-opacity=".16" />
+                  <stop offset=".45" stop-color="#00FF00" stop-opacity=".07" />
+                  <stop offset="1" stop-color="#00FF00" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="g-nucleus">
+                  <stop offset="0" stop-color="#E9FFE9" />
+                  <stop offset=".18" stop-color="#00FF00" />
+                  <stop offset=".45" stop-color="#00FF00" stop-opacity=".35" />
+                  <stop offset="1" stop-color="#00FF00" stop-opacity="0" />
+                </radialGradient>
+                <!-- Faixa de luz que atravessa o logotipo na entrada -->
+                <linearGradient id="g-sweep" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#B8FFB8" stop-opacity="0" />
+                  <stop offset=".5" stop-color="#D9FFD9" stop-opacity=".85" />
+                  <stop offset="1" stop-color="#B8FFB8" stop-opacity="0" />
+                </linearGradient>
+                <radialGradient id="g-electron">
+                  <stop offset="0" stop-color="#00FF00" stop-opacity=".55" />
+                  <stop offset="1" stop-color="#00FF00" stop-opacity="0" />
+                </radialGradient>
+                <!-- Brilhos coloridos: terminais dos circuitos e elétrons da Hero -->
+                <radialGradient id="g-glow-white">
+                  <stop offset="0" stop-color="#FFFFFF" stop-opacity=".6" />
+                  <stop offset="1" stop-color="#FFFFFF" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="g-glow-black">
+                  <stop offset="0" stop-color="#6E7770" stop-opacity=".45" />
+                  <stop offset="1" stop-color="#6E7770" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="g-glow-yellow">
+                  <stop offset="0" stop-color="#FFE600" stop-opacity=".6" />
+                  <stop offset="1" stop-color="#FFE600" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="g-glow-blue">
+                  <stop offset="0" stop-color="#1F8BFF" stop-opacity=".8" />
+                  <stop offset="1" stop-color="#1F8BFF" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="g-glow-red">
+                  <stop offset="0" stop-color="#FF1F3D" stop-opacity=".8" />
+                  <stop offset="1" stop-color="#FF1F3D" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="g-glow-orange">
+                  <stop offset="0" stop-color="#FF8C00" stop-opacity=".8" />
+                  <stop offset="1" stop-color="#FF8C00" stop-opacity="0" />
+                </radialGradient>
 
-              <!-- Linhas do sistema orbital: definidas uma vez e reutilizadas (atrás do
+                <!-- Linhas do sistema orbital: definidas uma vez e reutilizadas (atrás do
                    logo e, bem sutis, sobre as letras como na referência).
                    data-rotate repete o ângulo do transform: o JS anima a partir dele -->
-              <g id="orbit-lines">
-                <ellipse class="orbit orbit--a" data-orbit cx="1040" cy="965" rx="432" ry="165" data-rotate="-45" transform="rotate(-45 1040 965)"/>
-                <ellipse class="orbit orbit--b" data-orbit cx="988" cy="1040" rx="335" ry="120" data-rotate="46" transform="rotate(46 988 1040)"/>
-              </g>
-            </defs>
-          </svg>
-
-          <!-- Camada 0 · névoa verde suave (opacidade na entrada via CSS) -->
-          <svg class="stage-layer layer-haze" viewBox="0 520 2048 900">
-            <ellipse cx="1024" cy="1010" rx="980" ry="300" fill="url(#g-haze)"/>
-          </svg>
-
-          <!-- Camada 1 · ESTÁTICA: molduras HUD e circuitos (com brilho) -->
-          <svg class="stage-layer layer-base" viewBox="0 520 2048 900">
-            <g class="layer-hud" filter="url(#f-line-glow)">
-              <!-- Pontos de referência -->
-              <g class="hud-dots">
-                <circle cx="6" cy="703" r="2.6"/>
-                <circle cx="2006" cy="703" r="2.6"/>
-                <circle cx="511" cy="788" r="3"/>
-                <circle cx="1377" cy="788" r="5"/>
-                <circle cx="1073" cy="883" r="2.6"/>
-                <circle cx="798" cy="663" r="2.4"/>
-                <circle cx="560" cy="1187" r="2.6"/>
-                <circle cx="878" cy="1188" r="2.4"/>
-                <circle cx="1409" cy="1188" r="2.6"/>
-                <circle cx="1193" cy="788" r="2"/>
-                <circle cx="1455" cy="674" r="2"/>
-                <circle cx="1636" cy="739" r="2.2"/>
-                <circle cx="1856" cy="779" r="2"/>
-                <circle cx="342" cy="1010" r="3"/>
-                <circle cx="553" cy="1010" r="2.4"/>
-                <circle cx="1598" cy="1010" r="2.4"/>
-              </g>
-            </g>
-
-            <!-- Circuitos eletrônicos (cada trilha é um <path> independente) -->
-            <g class="layer-circuits" filter="url(#f-line-glow)">
-              <g class="circuit circuit--upper">
-                <path class="trace" d="M1688 611 H1837 L1871 644 H1984"/>
-                <path class="trace" d="M1462 796 L1610 647 H1834 L1857 670 H1984"/>
-                <path class="trace" d="M1469 841 V825 L1621 669 H1825 L1848 692 H1984"/>
-                <path class="trace" d="M1494 837 L1496 817 L1630 683 H1818 L1841 706 H1984"/>
-                <path class="trace" d="M1455 886 H1488 L1612 761 H1791 L1826 727 H1984"/>
-                <path class="trace" d="M1736 800 H1783 L1837 748 H1984"/>
-                <path class="trace" d="M1647 823 H1791 L1847 766 H1984"/>
-                <circle class="node" cx="1682" cy="611" r="6"/>
-                <circle class="node" cx="1458" cy="800" r="6"/>
-                <circle class="node" cx="1469" cy="847" r="6"/>
-                <circle class="node" cx="1494" cy="843" r="6"/>
-                <circle class="node" cx="1449" cy="886" r="6"/>
-                <circle class="node" cx="1730" cy="800" r="6"/>
-                <circle class="node" cx="1641" cy="823" r="6"/>
-              </g>
-              <g class="circuit circuit--lower">
-                <path class="trace" d="M1502 1321 H1541 L1586 1276 H1984"/>
-                <path class="trace" d="M1444 1349 H1548 L1602 1294 H1984"/>
-                <path class="trace" d="M1365 1347 L1387 1368 H1550 L1610 1308 H1984"/>
-                <path class="trace" d="M1427 1384 H1554 L1615 1323 H1984"/>
-                <path class="trace" d="M1287 1360 L1337 1410 H1577 L1621 1366 H1792 L1817 1342 H1984"/>
-                <path class="trace" d="M1255 1351 L1329 1426 H1596 L1632 1391 H1899 L1912 1378 H1984"/>
-                <circle class="node" cx="1496" cy="1321" r="6"/>
-                <circle class="node" cx="1438" cy="1349" r="6"/>
-                <circle class="node" cx="1361" cy="1343" r="6"/>
-                <circle class="node" cx="1421" cy="1384" r="6"/>
-                <circle class="node" cx="1283" cy="1356" r="6"/>
-                <circle class="node" cx="1251" cy="1347" r="6"/>
-              </g>
-            </g>
-          </svg>
-
-          <!-- Camada 2 · ANIMADA (leve): pulsos de dados e terminais -->
-          <svg class="stage-layer layer-fx" viewBox="0 520 2048 900">
-            <!-- Pulsos de dados e terminais (gerados por js/modules/circuit-system.js) -->
-            <g class="layer-circuits-fx" data-circuit-fx></g>
-          </svg>
-
-          <!-- Camada 3 · ANIMADA (leve): sistema orbital atrás do logo (parallax via CSS) -->
-          <svg class="stage-layer layer-orbits" viewBox="0 520 2048 900">
-            <use href="#orbit-lines"/>
-            <!-- Elétrons (só aparecem com animação ativa; posicionados por atom-system.js).
-                 Ficam atrás do logo: somem ao cruzar as letras, reforçando a profundidade. -->
-            <g class="electrons">
-              <g class="electron" data-electron data-orbit-index="0" data-speed="0.42" data-start="0.9">
-                <circle class="electron__halo" r="16"/><circle class="electron__core" r="4.5"/>
-              </g>
-              <g class="electron" data-electron data-orbit-index="0" data-speed="0.42" data-start="4.04">
-                <circle class="electron__halo" r="16"/><circle class="electron__core" r="4.5"/>
-              </g>
-              <g class="electron" data-electron data-orbit-index="1" data-speed="-0.55" data-start="2.3">
-                <circle class="electron__halo" r="16"/><circle class="electron__core" r="4.5"/>
-              </g>
-            </g>
-          </svg>
-
-          <!-- Grupo do logotipo: parallax, aproximação e entrada aplicados neste
-               contêiner via CSS (a GPU move as camadas já desenhadas) -->
-          <div class="stage-logo" data-logo>
-
-            <!-- Camada 4a · ESTÁTICA: halo (a oscilação do brilho é opacidade CSS) -->
-            <svg class="stage-layer layer-logo-halo" viewBox="0 520 2048 900">
-              <use class="logo-halo" href="#wm-path" filter="url(#f-logo-halo)"/>
-              <use class="logo-halo logo-halo--tight" href="#wm-path" filter="url(#f-logo-halo-tight)"/>
+                <g id="orbit-lines">
+                  <ellipse class="orbit orbit--a" data-orbit cx="1040" cy="965" rx="432" ry="165" data-rotate="-45"
+                    transform="rotate(-45 1040 965)" />
+                  <ellipse class="orbit orbit--b" data-orbit cx="988" cy="1040" rx="335" ry="120" data-rotate="46"
+                    transform="rotate(46 988 1040)" />
+                </g>
+              </defs>
             </svg>
 
-            <!-- Camada 4b · letras do logo oficial (degradê verde). Na revelação da
+            <!-- Camada 0 · névoa verde suave (opacidade na entrada via CSS) -->
+            <svg class="stage-layer layer-haze" viewBox="0 520 2048 900">
+              <ellipse cx="1024" cy="1010" rx="980" ry="300" fill="url(#g-haze)" />
+            </svg>
+
+            <!-- Camada 1 · ESTÁTICA: molduras HUD e circuitos (com brilho) -->
+            <svg class="stage-layer layer-base" viewBox="0 520 2048 900">
+              <g class="layer-hud" filter="url(#f-line-glow)">
+                <!-- Pontos de referência -->
+                <g class="hud-dots">
+                  <circle cx="6" cy="703" r="2.6" />
+                  <circle cx="2006" cy="703" r="2.6" />
+                  <circle cx="511" cy="788" r="3" />
+                  <circle cx="1377" cy="788" r="5" />
+                  <circle cx="1073" cy="883" r="2.6" />
+                  <circle cx="798" cy="663" r="2.4" />
+                  <circle cx="560" cy="1187" r="2.6" />
+                  <circle cx="878" cy="1188" r="2.4" />
+                  <circle cx="1409" cy="1188" r="2.6" />
+                  <circle cx="1193" cy="788" r="2" />
+                  <circle cx="1455" cy="674" r="2" />
+                  <circle cx="1636" cy="739" r="2.2" />
+                  <circle cx="1856" cy="779" r="2" />
+                  <circle cx="342" cy="1010" r="3" />
+                  <circle cx="553" cy="1010" r="2.4" />
+                  <circle cx="1598" cy="1010" r="2.4" />
+                </g>
+              </g>
+
+              <!-- Circuitos eletrônicos (cada trilha é um <path> independente) -->
+              <g class="layer-circuits" filter="url(#f-line-glow)">
+                <g class="circuit circuit--upper">
+                  <path class="trace" d="M1688 611 H1837 L1871 644 H1984" />
+                  <path class="trace" d="M1462 796 L1610 647 H1834 L1857 670 H1984" />
+                  <path class="trace" d="M1469 841 V825 L1621 669 H1825 L1848 692 H1984" />
+                  <path class="trace" d="M1494 837 L1496 817 L1630 683 H1818 L1841 706 H1984" />
+                  <path class="trace" d="M1455 886 H1488 L1612 761 H1791 L1826 727 H1984" />
+                  <path class="trace" d="M1736 800 H1783 L1837 748 H1984" />
+                  <path class="trace" d="M1647 823 H1791 L1847 766 H1984" />
+                  <circle class="node" cx="1682" cy="611" r="6" />
+                  <circle class="node" cx="1458" cy="800" r="6" />
+                  <circle class="node" cx="1469" cy="847" r="6" />
+                  <circle class="node" cx="1494" cy="843" r="6" />
+                  <circle class="node" cx="1449" cy="886" r="6" />
+                  <circle class="node" cx="1730" cy="800" r="6" />
+                  <circle class="node" cx="1641" cy="823" r="6" />
+                </g>
+                <g class="circuit circuit--lower">
+                  <path class="trace" d="M1502 1321 H1541 L1586 1276 H1984" />
+                  <path class="trace" d="M1444 1349 H1548 L1602 1294 H1984" />
+                  <path class="trace" d="M1365 1347 L1387 1368 H1550 L1610 1308 H1984" />
+                  <path class="trace" d="M1427 1384 H1554 L1615 1323 H1984" />
+                  <path class="trace" d="M1287 1360 L1337 1410 H1577 L1621 1366 H1792 L1817 1342 H1984" />
+                  <path class="trace" d="M1255 1351 L1329 1426 H1596 L1632 1391 H1899 L1912 1378 H1984" />
+                  <circle class="node" cx="1496" cy="1321" r="6" />
+                  <circle class="node" cx="1438" cy="1349" r="6" />
+                  <circle class="node" cx="1361" cy="1343" r="6" />
+                  <circle class="node" cx="1421" cy="1384" r="6" />
+                  <circle class="node" cx="1283" cy="1356" r="6" />
+                  <circle class="node" cx="1251" cy="1347" r="6" />
+                </g>
+              </g>
+            </svg>
+
+            <!-- Camada 2 · ANIMADA (leve): pulsos de dados e terminais -->
+            <svg class="stage-layer layer-fx" viewBox="0 520 2048 900">
+              <!-- Pulsos de dados e terminais (gerados por js/modules/circuit-system.js) -->
+              <g class="layer-circuits-fx" data-circuit-fx></g>
+            </svg>
+
+            <!-- Camada 3 · ANIMADA (leve): sistema orbital atrás do logo (parallax via CSS) -->
+            <svg class="stage-layer layer-orbits" viewBox="0 520 2048 900">
+              <use href="#orbit-lines" />
+              <!-- Elétrons (só aparecem com animação ativa; posicionados por atom-system.js).
+                 Ficam atrás do logo: somem ao cruzar as letras, reforçando a profundidade. -->
+              <g class="electrons">
+                <g class="electron" data-electron data-orbit-index="0" data-speed="0.42" data-start="0.9">
+                  <circle class="electron__halo" r="16" />
+                  <circle class="electron__core" r="4.5" />
+                </g>
+                <g class="electron" data-electron data-orbit-index="0" data-speed="0.42" data-start="4.04">
+                  <circle class="electron__halo" r="16" />
+                  <circle class="electron__core" r="4.5" />
+                </g>
+                <g class="electron" data-electron data-orbit-index="1" data-speed="-0.55" data-start="2.3">
+                  <circle class="electron__halo" r="16" />
+                  <circle class="electron__core" r="4.5" />
+                </g>
+              </g>
+            </svg>
+
+            <!-- Grupo do logotipo: parallax, aproximação e entrada aplicados neste
+               contêiner via CSS (a GPU move as camadas já desenhadas) -->
+            <div class="stage-logo" data-logo>
+
+              <!-- Camada 4a · ESTÁTICA: halo (a oscilação do brilho é opacidade CSS) -->
+              <svg class="stage-layer layer-logo-halo" viewBox="0 520 2048 900">
+                <use class="logo-halo" href="#wm-path" filter="url(#f-logo-halo)" />
+                <use class="logo-halo logo-halo--tight" href="#wm-path" filter="url(#f-logo-halo-tight)" />
+              </svg>
+
+              <!-- Camada 4b · letras do logo oficial (degradê verde). Na revelação da
                  chuva (--matrix, js/modules/logo-matrix.js) o corpo escurece e a
                  borda acende por dentro -->
-            <svg class="stage-layer layer-logo-body" viewBox="0 520 2048 900">
-              <use class="logo-body" href="#wm-path"/>
-              <use class="logo-body logo-body--dark" href="#wm-path"/>
-              <g class="logo-inner" clip-path="url(#wm-clip)">
-                <use class="logo-inner-glow" href="#wm-path" filter="url(#f-logo-inner)"/>
-              </g>
-            </svg>
+              <svg class="stage-layer layer-logo-body" viewBox="0 520 2048 900">
+                <use class="logo-body" href="#wm-path" />
+                <use class="logo-body logo-body--dark" href="#wm-path" />
+                <g class="logo-inner" clip-path="url(#wm-clip)">
+                  <use class="logo-inner-glow" href="#wm-path" filter="url(#f-logo-inner)" />
+                </g>
+              </svg>
 
-            <!-- Camada 5 · ANIMADA (sem desfoque): contorno, pulsos de energia,
+              <!-- Camada 5 · ANIMADA (sem desfoque): contorno, pulsos de energia,
                  reflexo das órbitas e núcleo -->
-            <svg class="stage-layer layer-logo-fx" viewBox="0 520 2048 900">
-              <!-- Textura digital (colunas de caracteres) gerada por js/modules/logo-matrix.js -->
-              <g clip-path="url(#wm-clip)">
-                <g class="logo-matrix" data-logo-matrix></g>
-              </g>
-              <use class="logo-edge" href="#wm-path"/>
-              <!-- Pulsos de energia no contorno e faíscas (js/modules/logo-energy.js) -->
-              <g class="logo-energy" data-logo-energy></g>
+              <svg class="stage-layer layer-logo-fx" viewBox="0 520 2048 900">
+                <!-- Textura digital (colunas de caracteres) gerada por js/modules/logo-matrix.js -->
+                <g clip-path="url(#wm-clip)">
+                  <g class="logo-matrix" data-logo-matrix></g>
+                </g>
+                <use class="logo-edge" href="#wm-path" />
+                <!-- Pulsos de energia no contorno e faíscas (js/modules/logo-energy.js) -->
+                <g class="logo-energy" data-logo-energy></g>
 
-              <!-- Reflexo sutil das órbitas sobre as letras (como na imagem) -->
-              <g class="layer-orbits-front" clip-path="url(#wm-clip)">
-                <use href="#orbit-lines"/>
-              </g>
+                <!-- Reflexo sutil das órbitas sobre as letras (como na imagem) -->
+                <g class="layer-orbits-front" clip-path="url(#wm-clip)">
+                  <use href="#orbit-lines" />
+                </g>
 
-              <!-- Núcleo atômico -->
-              <g class="layer-nucleus" data-nucleus>
-                <!-- Campo energético: ondas que se expandem e anel tracejado (só com animação) -->
-                <circle class="nucleus-ripple" data-ripple cx="823" cy="1009" r="12"/>
-                <circle class="nucleus-ripple" data-ripple cx="823" cy="1009" r="12"/>
-                <circle class="nucleus-field" data-field cx="823" cy="1009" r="30"/>
-                <circle class="nucleus-halo" data-halo cx="823" cy="1009" r="70" fill="url(#g-nucleus)"/>
-                <circle class="nucleus-core" data-core cx="823" cy="1009" r="9"/>
-              </g>
-            </svg>
+                <!-- Núcleo atômico -->
+                <g class="layer-nucleus" data-nucleus>
+                  <!-- Campo energético: ondas que se expandem e anel tracejado (só com animação) -->
+                  <circle class="nucleus-ripple" data-ripple cx="823" cy="1009" r="12" />
+                  <circle class="nucleus-ripple" data-ripple cx="823" cy="1009" r="12" />
+                  <circle class="nucleus-field" data-field cx="823" cy="1009" r="30" />
+                  <circle class="nucleus-halo" data-halo cx="823" cy="1009" r="70" fill="url(#g-nucleus)" />
+                  <circle class="nucleus-core" data-core cx="823" cy="1009" r="9" />
+                </g>
+              </svg>
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- ===== INFERIOR (Access Interface) ===== -->
-      <div class="access">
-        <p class="manifesto">
-          <span>PSYTRANCE</span><span class="manifesto__dot" aria-hidden="true">•</span><span>SCIENCE</span><span class="manifesto__dot" aria-hidden="true">•</span><span>TECHNOLOGY</span>
-        </p>
+        <!-- ===== INFERIOR (Access Interface) ===== -->
+        <div class="access">
+          <p class="manifesto">
+            <span>PSYTRANCE</span><span class="manifesto__dot" aria-hidden="true">•</span><span>SCIENCE</span><span
+              class="manifesto__dot" aria-hidden="true">•</span><span>TECHNOLOGY</span>
+          </p>
 
-        <svg class="ornament" viewBox="560 1714 926 126" aria-hidden="true">
-          <defs>
-            <radialGradient id="g-ornament-core-glow">
-              <stop offset=".35" stop-color="#00FF00" stop-opacity=".8"/>
-              <stop offset="1" stop-color="#00FF00" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <g class="ornament__lines">
-            <path d="M573 1777 H933 M1115 1777 H1472"/>
-          </g>
-          <g class="ornament__bars">
-            <g data-segments data-segments-reverse>
-              <path d="M750 1774 H780 L778 1780 H750 Z"/>
-              <path d="M786 1774 H850 L848 1780 H784 Z"/>
-              <path d="M856 1774 H890 V1780 H854 Z"/>
+          <svg class="ornament" viewBox="560 1714 926 126" aria-hidden="true">
+            <defs>
+              <radialGradient id="g-ornament-core-glow">
+                <stop offset=".35" stop-color="#00FF00" stop-opacity=".8" />
+                <stop offset="1" stop-color="#00FF00" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <g class="ornament__lines">
+              <path d="M573 1777 H933 M1115 1777 H1472" />
             </g>
-            <g data-segments>
-              <path d="M1155 1773 H1170 L1166 1781 H1151 Z"/>
-              <path d="M1179 1773 H1194 L1190 1781 H1175 Z"/>
-              <path d="M1203 1773 H1218 L1214 1781 H1199 Z"/>
-              <path d="M1227 1773 H1242 L1238 1781 H1223 Z"/>
-              <path d="M1251 1773 H1266 L1262 1781 H1247 Z"/>
-              <rect x="1270" y="1772.5" width="23" height="9" rx="4.5"/>
+            <g class="ornament__bars">
+              <g data-segments data-segments-reverse>
+                <path d="M750 1774 H780 L778 1780 H750 Z" />
+                <path d="M786 1774 H850 L848 1780 H784 Z" />
+                <path d="M856 1774 H890 V1780 H854 Z" />
+              </g>
+              <g data-segments>
+                <path d="M1155 1773 H1170 L1166 1781 H1151 Z" />
+                <path d="M1179 1773 H1194 L1190 1781 H1175 Z" />
+                <path d="M1203 1773 H1218 L1214 1781 H1199 Z" />
+                <path d="M1227 1773 H1242 L1238 1781 H1223 Z" />
+                <path d="M1251 1773 H1266 L1262 1781 H1247 Z" />
+                <rect x="1270" y="1772.5" width="23" height="9" rx="4.5" />
+              </g>
             </g>
-          </g>
-          <g class="ornament__reticle" data-reticle data-cx="1022" data-cy="1777">
-            <circle data-reticle-spin cx="1022" cy="1777" r="38" stroke-dasharray="200 12 27"/>
-            <circle data-reticle-ring cx="1022" cy="1777" r="22"/>
-            <path d="M972 1777 H1072 M1022 1720 V1832"/>
-            <!-- núcleo + brilho pré-desenhado (degradê): pulsam juntos, sem filtro -->
-            <g data-reticle-core>
-              <circle class="ornament__core-glow" cx="1022" cy="1777" r="16"/>
-              <path class="ornament__core" d="M1022 1768 L1028 1777 L1022 1786 L1016 1777 Z"/>
+            <g class="ornament__reticle" data-reticle data-cx="1022" data-cy="1777">
+              <circle data-reticle-spin cx="1022" cy="1777" r="38" stroke-dasharray="200 12 27" />
+              <circle data-reticle-ring cx="1022" cy="1777" r="22" />
+              <path d="M972 1777 H1072 M1022 1720 V1832" />
+              <!-- núcleo + brilho pré-desenhado (degradê): pulsam juntos, sem filtro -->
+              <g data-reticle-core>
+                <circle class="ornament__core-glow" cx="1022" cy="1777" r="16" />
+                <path class="ornament__core" d="M1022 1768 L1028 1777 L1022 1786 L1016 1777 Z" />
+              </g>
             </g>
-          </g>
-        </svg>
+          </svg>
 
-        <div class="enter-row">
-          <span class="enter-row__line" aria-hidden="true"></span>
-          <!-- Sem JS: âncora comum para #explorar.
+          <div class="enter-row">
+            <span class="enter-row__line" aria-hidden="true"></span>
+            <!-- Sem JS: âncora comum para #explorar.
                Com JS: transição animada (js/modules/enter-transition.js). -->
-          <a class="enter" href="#explorar">
-            <svg class="enter__frame" viewBox="0 0 342 94" preserveAspectRatio="none" aria-hidden="true">
-              <path class="enter__outline" d="M10 1.5 H102 L106 5.5 H322 L340.5 24 V78 L326 92.5 H232 L227 88.5 H17 L1.5 72 V10 Z"/>
-              <path class="enter__accent" d="M13 5 H100 M234 89 H323"/>
-            </svg>
-            <!-- Preenchimento do hover (recortado no formato chanfrado do botão) -->
-            <span class="enter__fill" aria-hidden="true"><span class="enter__fill-bar"></span></span>
-            <!-- Borda que "acende" em sequência no hover -->
-            <svg class="enter__frame enter__frame--trace" viewBox="0 0 342 94" preserveAspectRatio="none" aria-hidden="true">
-              <path class="enter__trace" pathLength="100" d="M10 1.5 H102 L106 5.5 H322 L340.5 24 V78 L326 92.5 H232 L227 88.5 H17 L1.5 72 V10 Z"/>
-            </svg>
-            <span class="enter__label">ENTER</span>
-            <svg class="enter__arrow" viewBox="0 0 24 20" aria-hidden="true">
-              <path d="M2 10 H21 M13.5 2.5 L21 10 L13.5 17.5"/>
-            </svg>
-          </a>
-          <span class="enter-row__line" aria-hidden="true"></span>
+            <a class="enter" href="#explorar">
+              <svg class="enter__frame" viewBox="0 0 342 94" preserveAspectRatio="none" aria-hidden="true">
+                <path class="enter__outline"
+                  d="M10 1.5 H102 L106 5.5 H322 L340.5 24 V78 L326 92.5 H232 L227 88.5 H17 L1.5 72 V10 Z" />
+                <path class="enter__accent" d="M13 5 H100 M234 89 H323" />
+              </svg>
+              <!-- Preenchimento do hover (recortado no formato chanfrado do botão) -->
+              <span class="enter__fill" aria-hidden="true"><span class="enter__fill-bar"></span></span>
+              <!-- Borda que "acende" em sequência no hover -->
+              <svg class="enter__frame enter__frame--trace" viewBox="0 0 342 94" preserveAspectRatio="none"
+                aria-hidden="true">
+                <path class="enter__trace" pathLength="100"
+                  d="M10 1.5 H102 L106 5.5 H322 L340.5 24 V78 L326 92.5 H232 L227 88.5 H17 L1.5 72 V10 Z" />
+              </svg>
+              <span class="enter__label">ENTER</span>
+              <svg class="enter__arrow" viewBox="0 0 24 20" aria-hidden="true">
+                <path d="M2 10 H21 M13.5 2.5 L21 10 L13.5 17.5" />
+              </svg>
+            </a>
+            <span class="enter-row__line" aria-hidden="true"></span>
+          </div>
         </div>
+
       </div>
 
-    </div>
-
-    <!-- Aviso de que a página continua abaixo: some ao rolar (classe is-scrolled).
+      <!-- Aviso de que a página continua abaixo: some ao rolar (classe is-scrolled).
          Só visual — o ENTER e o "Pular introdução" já levam ao conteúdo. -->
-    <div class="scroll-hint" aria-hidden="true">
-      <span class="scroll-hint__label">ROLE PARA EXPLORAR</span>
-      <svg class="scroll-hint__chevron" viewBox="0 0 24 14">
-        <path d="M2 2 L12 11 L22 2"/>
-      </svg>
-    </div>
+      <div class="scroll-hint" aria-hidden="true">
+        <span class="scroll-hint__label">ROLE PARA EXPLORAR</span>
+        <svg class="scroll-hint__chevron" viewBox="0 0 24 14">
+          <path d="M2 2 L12 11 L22 2" />
+        </svg>
+      </div>
 
-    <!-- Pausa/retoma as animações (exigência WCAG 2.2.2 para movimento contínuo).
+      <!-- Pausa/retoma as animações (exigência WCAG 2.2.2 para movimento contínuo).
          Visível ao receber foco pelo teclado; controlado por js/script.js. -->
-    <button class="motion-toggle" type="button" aria-pressed="false" hidden>Pausar animações</button>
-  </section>
+      <button class="motion-toggle" type="button" aria-pressed="false" hidden>Pausar animações</button>
+    </section>
 
-  <!-- ==================== SEÇÕES DO SITE ====================
+    <!-- ==================== SEÇÕES DO SITE ====================
        O id "explorar" é o destino do botão ENTER e do atalho "Pular
        introdução" da Hero — não renomear. A transição do ENTER rola até o
        topo deste contêiner e coloca o foco no primeiro título (h2). -->
-  <div class="site-sections" id="explorar">
+    <div class="site-sections" id="explorar">
 
-    <!-- ===== 01 · THE PROJECT =====
+      <!-- ===== 01 · THE PROJECT =====
          Textos: arquivo de referência (atomuzVfinal.html) + bio oficial do
          SoundCloud (origem e proposta do projeto). -->
-    <section class="section section--project" id="project" aria-labelledby="project-title">
-      <div class="section__inner">
+      <section class="section section--project" id="project" aria-labelledby="project-title">
+        <div class="section__inner">
 
-        <header class="section-head" data-reveal>
-          <p class="section-head__index"><span>01</span> / O PROJETO</p>
-          <h2 class="section-head__title" id="project-title" tabindex="-1">PROJETO</h2>
-          <div class="section-head__rule" aria-hidden="true">
-            <!-- Espectro de frequências animado: js/modules/section-spectrum.js -->
-            <canvas class="section-head__spectrum" data-spectrum width="128" height="28"></canvas>
-            <span class="section-head__line"></span>
-            <!-- Orb animado (thinking-orbs, estado "working"): js/modules/section-orbs.js -->
-            <canvas class="section-head__orb" data-orb="working" data-orb-size="64" width="64" height="64"></canvas>
+          <header class="section-head" data-reveal>
+            <p class="section-head__index"><span>01</span> / O PROJETO</p>
+            <h2 class="section-head__title" id="project-title" tabindex="-1">PROJETO</h2>
+            <div class="section-head__rule" aria-hidden="true">
+              <!-- Espectro de frequências animado: js/modules/section-spectrum.js -->
+              <canvas class="section-head__spectrum" data-spectrum width="128" height="28"></canvas>
+              <span class="section-head__line"></span>
+              <!-- Orb animado (thinking-orbs, estado "working"): js/modules/section-orbs.js -->
+              <canvas class="section-head__orb" data-orb="working" data-orb-size="64" width="64" height="64"></canvas>
+            </div>
+          </header>
+
+          <div class="project-grid">
+            <div class="project-copy" data-reveal>
+              <p class="project-copy__lead">
+                Atomuz é um projeto de progressivo hipnótico e zenonesque que conecta
+                <em>som, ciência e tecnologia.</em>
+              </p>
+              <p class="project-copy__text">
+                Criado por Luiz Felipe, o projeto explora as profundezas da mente por meio de paisagens sonoras
+                psicodélicas e imersivas, com grooves hipnóticos, melodias marcantes e linhas de baixo profundas.
+              </p>
+              <p class="project-copy__text">
+                Inspirado pela ficção científica, o Atomuz transforma a música em uma experiência multidimensional,
+                unindo
+                precisão, introspecção e psicodelia em uma linguagem futurista.
+              </p>
+            </div>
+
+            <!-- Ficha técnica no formato de leitura de instrumento -->
+            <aside class="project-readout" aria-label="Ficha do projeto" data-reveal>
+              <p class="project-readout__title">
+                <!-- Sinal de radar (mesmo ícone de "PRÓXIMAS DATAS", seção 05) -->
+                <span class="live-upcoming__signal" aria-hidden="true"></span>
+                PERFIL DO SISTEMA
+              </p>
+              <dl class="project-readout__list">
+                <div>
+                  <dt>PROJETO</dt>
+                  <dd>ATOMUZ</dd>
+                </div>
+                <div>
+                  <dt>ARTISTA</dt>
+                  <dd>Luiz Felipe</dd>
+                </div>
+                <div>
+                  <dt>ORIGEM</dt>
+                  <dd>Pernambuco · Brasil</dd>
+                </div>
+                <div>
+                  <dt>ESTILO</dt>
+                  <dd>Progressivo Hipnótico · Zenonesque</dd>
+                </div>
+              </dl>
+              <p class="project-readout__signal">
+                <!-- Orb animado (thinking-orbs, estado "connecting"): js/modules/section-orbs.js -->
+                <canvas class="project-readout__orb" data-orb="connecting" data-orb-size="64" width="64" height="64"
+                  aria-hidden="true"></canvas>
+                Experiência sônica do mundo quântico
+              </p>
+            </aside>
           </div>
-        </header>
 
-        <div class="project-grid">
-          <div class="project-copy" data-reveal>
-            <p class="project-copy__lead">
-              Atomuz é um projeto de psytrance progressivo e zenonesque que conecta
-              <em>som, ciência e tecnologia.</em>
-            </p>
-            <p class="project-copy__text">
-              Criado por Luiz Felipe, o projeto explora as profundezas da mente por meio de paisagens sonoras
-              psicodélicas e imersivas, com grooves hipnóticos, melodias marcantes e linhas de baixo profundas.
-            </p>
-            <p class="project-copy__text">
-              Inspirado pela ficção científica, o Atomuz transforma a música em uma experiência multidimensional, unindo
-              precisão, introspecção e psicodelia em uma linguagem futurista.
-            </p>
-          </div>
-
-          <!-- Ficha técnica no formato de leitura de instrumento -->
-          <aside class="project-readout" aria-label="Ficha do projeto" data-reveal>
-            <p class="project-readout__title">
+          <!-- Raves em que o ATOMUZ se apresentou (circuito de nós, na ordem informada) -->
+          <div class="project-sequence" data-reveal>
+            <p class="project-sequence__title" id="raves-title">
               <!-- Sinal de radar (mesmo ícone de "PRÓXIMAS DATAS", seção 05) -->
               <span class="live-upcoming__signal" aria-hidden="true"></span>
-              PERFIL DO SISTEMA
+              <span class="project-sequence__text">Apresentações ao vivo nas maiores raves do Nordeste:</span>
             </p>
-            <dl class="project-readout__list">
-              <div><dt>PROJETO</dt><dd>ATOMUZ</dd></div>
-              <div><dt>ARTISTA</dt><dd>Luiz Felipe</dd></div>
-              <div><dt>ORIGEM</dt><dd>Pernambuco · Brasil</dd></div>
-              <div><dt>ESTILO</dt><dd>Psytrance Progressivo · Zenonesque</dd></div>
-            </dl>
-            <p class="project-readout__signal">
-              <!-- Orb animado (thinking-orbs, estado "connecting"): js/modules/section-orbs.js -->
-              <canvas class="project-readout__orb" data-orb="connecting" data-orb-size="64" width="64" height="64" aria-hidden="true"></canvas>
-              Experiência sônica do mundo quântico
-            </p>
-          </aside>
+            <ol class="sequence" aria-labelledby="raves-title">
+              <li class="sequence__step" style="--i: 0"><span class="sequence__index">01</span><span
+                  class="sequence__word">Drop</span></li>
+              <li class="sequence__step" style="--i: 1"><span class="sequence__index">02</span><span
+                  class="sequence__word">Intense</span></li>
+              <li class="sequence__step" style="--i: 2"><span class="sequence__index">03</span><span
+                  class="sequence__word">Samsara</span></li>
+              <li class="sequence__step" style="--i: 3"><span class="sequence__index">04</span><span
+                  class="sequence__word">Manipura</span></li>
+              <li class="sequence__step" style="--i: 4"><span class="sequence__index">05</span><span
+                  class="sequence__word">Liquid Sky</span></li>
+            </ol>
+          </div>
+
         </div>
+      </section>
 
-        <!-- Raves em que o ATOMUZ se apresentou (circuito de nós, na ordem informada) -->
-        <div class="project-sequence" data-reveal>
-          <p class="project-sequence__title" id="raves-title">
-            <!-- Sinal de radar (mesmo ícone de "PRÓXIMAS DATAS", seção 05) -->
-            <span class="live-upcoming__signal" aria-hidden="true"></span>
-            <span class="project-sequence__text">Apresentações ao vivo nas maiores raves do Nordeste:</span>
-          </p>
-          <ol class="sequence" aria-labelledby="raves-title">
-            <li class="sequence__step" style="--i: 0"><span class="sequence__index">01</span><span class="sequence__word">Drop</span></li>
-            <li class="sequence__step" style="--i: 1"><span class="sequence__index">02</span><span class="sequence__word">Intense</span></li>
-            <li class="sequence__step" style="--i: 2"><span class="sequence__index">03</span><span class="sequence__word">Samsara</span></li>
-            <li class="sequence__step" style="--i: 3"><span class="sequence__index">04</span><span class="sequence__word">Manipura</span></li>
-            <li class="sequence__step" style="--i: 4"><span class="sequence__index">05</span><span class="sequence__word">Liquid Sky</span></li>
-          </ol>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ===== 02 · LATEST RELEASE =====
+      <!-- ===== 02 · LATEST RELEASE =====
          Dados reais da página oficial da faixa no SoundCloud
          (soundcloud.com/atomuz/atomuz-primordial-particle). -->
-    <section class="section section--release" id="release" aria-labelledby="release-title">
-      <div class="section__inner">
+      <section class="section section--release" id="release" aria-labelledby="release-title">
+        <div class="section__inner">
 
-        <header class="section-head" data-reveal>
-          <p class="section-head__index"><span>02</span> / ÚLTIMO LANÇAMENTO</p>
-          <h2 class="section-head__title" id="release-title">LANÇAMENTO</h2>
-          <div class="section-head__rule" aria-hidden="true">
-            <!-- Espectro de frequências animado: js/modules/section-spectrum.js -->
-            <canvas class="section-head__spectrum" data-spectrum width="128" height="28"></canvas>
-            <span class="section-head__line"></span>
-            <!-- Orb animado (thinking-orbs, estado "composing"): js/modules/section-orbs.js -->
-            <canvas class="section-head__orb" data-orb="composing" data-orb-size="64" width="64" height="64"></canvas>
+          <header class="section-head" data-reveal>
+            <p class="section-head__index"><span>02</span> / ÚLTIMO LANÇAMENTO</p>
+            <h2 class="section-head__title" id="release-title">LANÇAMENTO</h2>
+            <div class="section-head__rule" aria-hidden="true">
+              <!-- Espectro de frequências animado: js/modules/section-spectrum.js -->
+              <canvas class="section-head__spectrum" data-spectrum width="128" height="28"></canvas>
+              <span class="section-head__line"></span>
+              <!-- Orb animado (thinking-orbs, estado "composing"): js/modules/section-orbs.js -->
+              <canvas class="section-head__orb" data-orb="composing" data-orb-size="64" width="64" height="64"></canvas>
+            </div>
+          </header>
+
+          <div class="release-grid">
+
+            <!-- Capa oficial do lançamento (arte de Oberas) -->
+            <figure class="release-art" data-reveal>
+              <div class="release-art__frame">
+                <picture>
+                  <source type="image/avif"
+                    srcset="assets/releases/primordial-particle-sm.avif 500w, assets/releases/primordial-particle.avif 1000w"
+                    sizes="(max-width: 900px) 90vw, 420px">
+                  <source type="image/webp"
+                    srcset="assets/releases/primordial-particle-sm.webp 500w, assets/releases/primordial-particle.webp 1000w"
+                    sizes="(max-width: 900px) 90vw, 420px">
+                  <img class="release-art__img" src="assets/releases/primordial-particle.jpg"
+                    srcset="assets/releases/primordial-particle-sm.jpg 500w, assets/releases/primordial-particle.jpg 1000w"
+                    sizes="(max-width: 900px) 90vw, 420px" width="1000" height="1000"
+                    alt="Capa de Primordial Particle: figura tecnológica inspirada em Kokopelli segurando um átomo luminoso no deserto, sob o logo ATOMUZ, com seres dançando ao redor"
+                    loading="lazy" decoding="async">
+                </picture>
+              </div>
+            </figure>
+
+            <div class="release-info" data-reveal>
+              <p class="release-info__artist">ATOMUZ</p>
+              <h3 class="release-info__title">PRIMORDIAL PARTICLE</h3>
+
+              <ul class="release-meta" aria-label="Informações do lançamento">
+                <li>PSYTRANCE</li>
+                <li>2026</li>
+                <li>DENSE NEBULA RECORDS</li>
+                <li><span class="sr-only">Duração: </span>8:20</li>
+              </ul>
+
+              <p class="release-info__text">
+                Primordial Particle, como o nome já diz, é a Partícula Primordial de muitas outras que estão
+                surgindo. A faixa é desenvolvida através de atmosferas introspectivas, groove imersivo, melodias
+                marcantes e sound design inteligente, levando o ouvinte a um cenário biotecnológico.
+              </p>
+
+              <!-- Player da própria faixa (SoundCloud) -->
+              <div class="release-player">
+                <span class="embed-loading" aria-hidden="true">CARREGANDO PLAYER…</span>
+                <iframe title="Player do SoundCloud — Primordial Particle"
+                  data-src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F2276823767&amp;color=%2300cc22&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false"
+                  height="166" allow="autoplay; encrypted-media" loading="lazy"></iframe>
+              </div>
+
+              <div class="release-actions">
+                <a class="hud-btn" href="https://soundcloud.com/atomuz/atomuz-primordial-particle" target="_blank"
+                  rel="noopener noreferrer" aria-label="Ouvir Primordial Particle no SoundCloud (abre em nova aba)">
+                  <span class="hud-btn__label">SOUNDCLOUD</span><span class="hud-btn__icon" aria-hidden="true">↗</span>
+                </a>
+                <a class="hud-btn hud-btn--ghost" href="https://open.spotify.com/track/0SYnEsjQkyAkiezz9Cr7uy"
+                  target="_blank" rel="noopener noreferrer"
+                  aria-label="Ouvir Primordial Particle no Spotify (abre em nova aba)">
+                  <span class="hud-btn__label">SPOTIFY</span><span class="hud-btn__icon" aria-hidden="true">↗</span>
+                </a>
+              </div>
+
+              <dl class="release-credits">
+                <div>
+                  <dt>MASTERIZAÇÃO</dt>
+                  <dd>Fractal Joke</dd>
+                </div>
+                <div>
+                  <dt>ARTE</dt>
+                  <dd>Oberas</dd>
+                </div>
+                <div>
+                  <dt>SELO</dt>
+                  <dd>Dense Nebula Records</dd>
+                </div>
+              </dl>
+            </div>
+
           </div>
-        </header>
+        </div>
+      </section>
 
-        <div class="release-grid">
+      <!-- ===== 03 · MUSIC ===== -->
+      <section class="section section--music" id="music" aria-labelledby="music-title">
+        <div class="section__inner">
 
-          <!-- Capa oficial do lançamento (arte de Oberas) -->
-          <figure class="release-art" data-reveal>
-            <div class="release-art__frame">
-              <picture>
-                <source type="image/avif" srcset="assets/releases/primordial-particle-sm.avif 500w, assets/releases/primordial-particle.avif 1000w" sizes="(max-width: 900px) 90vw, 420px">
-                <source type="image/webp" srcset="assets/releases/primordial-particle-sm.webp 500w, assets/releases/primordial-particle.webp 1000w" sizes="(max-width: 900px) 90vw, 420px">
-                <img class="release-art__img"
-                  src="assets/releases/primordial-particle.jpg"
-                  srcset="assets/releases/primordial-particle-sm.jpg 500w, assets/releases/primordial-particle.jpg 1000w"
-                  sizes="(max-width: 900px) 90vw, 420px"
-                  width="1000" height="1000"
-                  alt="Capa de Primordial Particle: figura tecnológica inspirada em Kokopelli segurando um átomo luminoso no deserto, sob o logo ATOMUZ, com seres dançando ao redor"
-                  loading="lazy" decoding="async">
-              </picture>
+          <header class="section-head" data-reveal>
+            <p class="section-head__index"><span>03</span> / SOM</p>
+            <h2 class="section-head__title" id="music-title">MÚSICA</h2>
+            <div class="section-head__rule" aria-hidden="true">
+              <!-- Espectro de frequências animado: js/modules/section-spectrum.js -->
+              <canvas class="section-head__spectrum" data-spectrum width="128" height="28"></canvas>
+              <span class="section-head__line"></span>
+              <!-- Orb animado (thinking-orbs, estado "listening"): js/modules/section-orbs.js -->
+              <canvas class="section-head__orb" data-orb="listening" data-orb-size="64" width="64" height="64"></canvas>
             </div>
-          </figure>
+            <p class="section-head__lead">Ouça o ATOMUZ nas plataformas oficiais.</p>
+          </header>
 
-          <div class="release-info" data-reveal>
-            <p class="release-info__artist">ATOMUZ</p>
-            <h3 class="release-info__title">PRIMORDIAL PARTICLE</h3>
+          <div class="music-grid">
+            <!-- Cartão de player: moldura HUD chanfrada (mesma linguagem do botão ENTER) -->
+            <article class="player-card" aria-labelledby="player-spotify-title" data-reveal>
+              <div class="player-card__body">
+                <div class="player-card__bar">
+                  <h3 class="player-card__label" id="player-spotify-title">SPOTIFY</h3>
+                  <a class="player-card__link" href="https://open.spotify.com/intl-pt/artist/55wNhCr9PhSkrum4GwGuZi"
+                    target="_blank" rel="noopener noreferrer" aria-label="Abrir ATOMUZ no Spotify (abre em nova aba)">
+                    ABRIR <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+                <div class="player-card__screen">
+                  <span class="embed-loading" aria-hidden="true">CARREGANDO PLAYER…</span>
+                  <iframe title="Player do Spotify — ATOMUZ"
+                    data-src="https://open.spotify.com/embed/artist/55wNhCr9PhSkrum4GwGuZi?utm_source=generator&amp;theme=0"
+                    height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                    loading="lazy"></iframe>
+                </div>
+              </div>
+            </article>
 
-            <ul class="release-meta" aria-label="Informações do lançamento">
-              <li>PSYTRANCE</li>
-              <li>2026</li>
-              <li>DENSE NEBULA RECORDS</li>
-              <li><span class="sr-only">Duração: </span>8:20</li>
-            </ul>
-
-            <p class="release-info__text">
-              Primordial Particle, como o nome já diz, é a Partícula Primordial de muitas outras que estão
-              surgindo. A faixa é desenvolvida através de atmosferas introspectivas, groove imersivo, melodias
-              marcantes e sound design inteligente, levando o ouvinte a um cenário biotecnológico.
-            </p>
-
-            <!-- Player da própria faixa (SoundCloud) -->
-            <div class="release-player">
-              <span class="embed-loading" aria-hidden="true">CARREGANDO PLAYER…</span>
-              <iframe
-                title="Player do SoundCloud — Primordial Particle"
-                data-src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F2276823767&amp;color=%2300cc22&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false"
-                height="166"
-                allow="autoplay; encrypted-media"
-                loading="lazy"></iframe>
-            </div>
-
-            <div class="release-actions">
-              <a class="hud-btn" href="https://soundcloud.com/atomuz/atomuz-primordial-particle" target="_blank" rel="noopener noreferrer" aria-label="Ouvir Primordial Particle no SoundCloud (abre em nova aba)">
-                <span class="hud-btn__label">SOUNDCLOUD</span><span class="hud-btn__icon" aria-hidden="true">↗</span>
-              </a>
-              <a class="hud-btn hud-btn--ghost" href="https://open.spotify.com/track/0SYnEsjQkyAkiezz9Cr7uy" target="_blank" rel="noopener noreferrer" aria-label="Ouvir Primordial Particle no Spotify (abre em nova aba)">
-                <span class="hud-btn__label">SPOTIFY</span><span class="hud-btn__icon" aria-hidden="true">↗</span>
-              </a>
-            </div>
-
-            <dl class="release-credits">
-              <div><dt>MASTERIZAÇÃO</dt><dd>Fractal Joke</dd></div>
-              <div><dt>ARTE</dt><dd>Oberas</dd></div>
-              <div><dt>SELO</dt><dd>Dense Nebula Records</dd></div>
-            </dl>
+            <article class="player-card" aria-labelledby="player-soundcloud-title" data-reveal>
+              <div class="player-card__body">
+                <div class="player-card__bar">
+                  <h3 class="player-card__label" id="player-soundcloud-title">SOUNDCLOUD</h3>
+                  <a class="player-card__link" href="https://soundcloud.com/atomuz" target="_blank"
+                    rel="noopener noreferrer" aria-label="Abrir ATOMUZ no SoundCloud (abre em nova aba)">
+                    ABRIR <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+                <div class="player-card__screen">
+                  <span class="embed-loading" aria-hidden="true">CARREGANDO PLAYER…</span>
+                  <iframe title="Player do SoundCloud — ATOMUZ"
+                    data-src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/atomuz&amp;color=%2300cc22&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false"
+                    height="352" allow="autoplay" loading="lazy"></iframe>
+                </div>
+              </div>
+            </article>
           </div>
 
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ===== 03 · MUSIC ===== -->
-    <section class="section section--music" id="music" aria-labelledby="music-title">
-      <div class="section__inner">
+      <!-- ===== 04 · CONNECT ===== (links oficiais; YouTube omitido até haver link real) -->
+      <section class="section section--connect" id="connect" aria-labelledby="connect-title">
+        <div class="section__inner">
 
-        <header class="section-head" data-reveal>
-          <p class="section-head__index"><span>03</span> / SOM</p>
-          <h2 class="section-head__title" id="music-title">MÚSICA</h2>
-          <div class="section-head__rule" aria-hidden="true">
-            <!-- Espectro de frequências animado: js/modules/section-spectrum.js -->
-            <canvas class="section-head__spectrum" data-spectrum width="128" height="28"></canvas>
-            <span class="section-head__line"></span>
-            <!-- Orb animado (thinking-orbs, estado "listening"): js/modules/section-orbs.js -->
-            <canvas class="section-head__orb" data-orb="listening" data-orb-size="64" width="64" height="64"></canvas>
-          </div>
-          <p class="section-head__lead">Ouça o ATOMUZ nas plataformas oficiais.</p>
-        </header>
-
-        <div class="music-grid">
-          <!-- Cartão de player: moldura HUD chanfrada (mesma linguagem do botão ENTER) -->
-          <article class="player-card" aria-labelledby="player-spotify-title" data-reveal>
-            <div class="player-card__body">
-              <div class="player-card__bar">
-                <h3 class="player-card__label" id="player-spotify-title">SPOTIFY</h3>
-                <a class="player-card__link" href="https://open.spotify.com/intl-pt/artist/55wNhCr9PhSkrum4GwGuZi" target="_blank" rel="noopener noreferrer" aria-label="Abrir ATOMUZ no Spotify (abre em nova aba)">
-                  ABRIR <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-              <div class="player-card__screen">
-                <span class="embed-loading" aria-hidden="true">CARREGANDO PLAYER…</span>
-                <iframe
-                  title="Player do Spotify — ATOMUZ"
-                  data-src="https://open.spotify.com/embed/artist/55wNhCr9PhSkrum4GwGuZi?utm_source=generator&amp;theme=0"
-                  height="352"
-                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                  loading="lazy"></iframe>
-              </div>
+          <header class="section-head" data-reveal>
+            <p class="section-head__index"><span>04</span> / REDES</p>
+            <h2 class="section-head__title" id="connect-title">CONECTE</h2>
+            <div class="section-head__rule" aria-hidden="true">
+              <!-- Espectro de frequências animado: js/modules/section-spectrum.js -->
+              <canvas class="section-head__spectrum" data-spectrum width="128" height="28"></canvas>
+              <span class="section-head__line"></span>
+              <!-- Orb animado (thinking-orbs, estado "connecting"): js/modules/section-orbs.js -->
+              <canvas class="section-head__orb" data-orb="connecting" data-orb-size="64" width="64"
+                height="64"></canvas>
             </div>
-          </article>
+          </header>
 
-          <article class="player-card" aria-labelledby="player-soundcloud-title" data-reveal>
-            <div class="player-card__body">
-              <div class="player-card__bar">
-                <h3 class="player-card__label" id="player-soundcloud-title">SOUNDCLOUD</h3>
-                <a class="player-card__link" href="https://soundcloud.com/atomuz" target="_blank" rel="noopener noreferrer" aria-label="Abrir ATOMUZ no SoundCloud (abre em nova aba)">
-                  ABRIR <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-              <div class="player-card__screen">
-                <span class="embed-loading" aria-hidden="true">CARREGANDO PLAYER…</span>
-                <iframe
-                  title="Player do SoundCloud — ATOMUZ"
-                  data-src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/atomuz&amp;color=%2300cc22&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false"
-                  height="352"
-                  allow="autoplay"
-                  loading="lazy"></iframe>
-              </div>
-            </div>
-          </article>
+          <ul class="net-grid" data-reveal>
+            <li>
+              <a class="net-card net-card--instagram" href="https://www.instagram.com/atomuz_/" target="_blank"
+                rel="noopener noreferrer" aria-label="ATOMUZ no Instagram (abre em nova aba)">
+                <span class="net-card__index" aria-hidden="true">01</span>
+                <span class="net-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <use href="#i-instagram" />
+                  </svg></span>
+                <span class="net-card__label">INSTAGRAM</span>
+                <span class="net-card__handle">@atomuz_</span>
+                <span class="net-card__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a class="net-card net-card--spotify"
+                href="https://open.spotify.com/intl-pt/artist/55wNhCr9PhSkrum4GwGuZi" target="_blank"
+                rel="noopener noreferrer" aria-label="ATOMUZ no Spotify (abre em nova aba)">
+                <span class="net-card__index" aria-hidden="true">02</span>
+                <span class="net-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <use href="#i-spotify" />
+                  </svg></span>
+                <span class="net-card__label">SPOTIFY</span>
+                <span class="net-card__handle">Atomuz</span>
+                <span class="net-card__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a class="net-card net-card--soundcloud" href="https://soundcloud.com/atomuz" target="_blank"
+                rel="noopener noreferrer" aria-label="ATOMUZ no SoundCloud (abre em nova aba)">
+                <span class="net-card__index" aria-hidden="true">03</span>
+                <span class="net-card__icon"><svg viewBox="0 0 44 22" aria-hidden="true">
+                    <use href="#i-soundcloud" />
+                  </svg></span>
+                <span class="net-card__label">SOUNDCLOUD</span>
+                <span class="net-card__handle">soundcloud.com/atomuz</span>
+                <span class="net-card__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a class="net-card net-card--mail" href="mailto:atomuz.audio@gmail.com"
+                aria-label="Enviar e-mail para atomuz.audio@gmail.com">
+                <span class="net-card__index" aria-hidden="true">04</span>
+                <span class="net-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round">
+                      <rect x="2" y="4.5" width="20" height="15" rx="2" />
+                      <path d="M3 6 L12 13 L21 6" />
+                    </g>
+                  </svg></span>
+                <span class="net-card__label">E-MAIL</span>
+                <span class="net-card__handle">atomuz.audio@gmail.com</span>
+                <span class="net-card__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          </ul>
+
         </div>
+      </section>
 
-      </div>
-    </section>
-
-    <!-- ===== 04 · CONNECT ===== (links oficiais; YouTube omitido até haver link real) -->
-    <section class="section section--connect" id="connect" aria-labelledby="connect-title">
-      <div class="section__inner">
-
-        <header class="section-head" data-reveal>
-          <p class="section-head__index"><span>04</span> / REDES</p>
-          <h2 class="section-head__title" id="connect-title">CONECTE</h2>
-          <div class="section-head__rule" aria-hidden="true">
-            <!-- Espectro de frequências animado: js/modules/section-spectrum.js -->
-            <canvas class="section-head__spectrum" data-spectrum width="128" height="28"></canvas>
-            <span class="section-head__line"></span>
-            <!-- Orb animado (thinking-orbs, estado "connecting"): js/modules/section-orbs.js -->
-            <canvas class="section-head__orb" data-orb="connecting" data-orb-size="64" width="64" height="64"></canvas>
-          </div>
-        </header>
-
-        <ul class="net-grid" data-reveal>
-          <li>
-            <a class="net-card net-card--instagram" href="https://www.instagram.com/atomuz_/" target="_blank" rel="noopener noreferrer" aria-label="ATOMUZ no Instagram (abre em nova aba)">
-              <span class="net-card__index" aria-hidden="true">01</span>
-              <span class="net-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-instagram"/></svg></span>
-              <span class="net-card__label">INSTAGRAM</span>
-              <span class="net-card__handle">@atomuz_</span>
-              <span class="net-card__arrow" aria-hidden="true">↗</span>
-            </a>
-          </li>
-          <li>
-            <a class="net-card net-card--spotify" href="https://open.spotify.com/intl-pt/artist/55wNhCr9PhSkrum4GwGuZi" target="_blank" rel="noopener noreferrer" aria-label="ATOMUZ no Spotify (abre em nova aba)">
-              <span class="net-card__index" aria-hidden="true">02</span>
-              <span class="net-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spotify"/></svg></span>
-              <span class="net-card__label">SPOTIFY</span>
-              <span class="net-card__handle">Atomuz</span>
-              <span class="net-card__arrow" aria-hidden="true">↗</span>
-            </a>
-          </li>
-          <li>
-            <a class="net-card net-card--soundcloud" href="https://soundcloud.com/atomuz" target="_blank" rel="noopener noreferrer" aria-label="ATOMUZ no SoundCloud (abre em nova aba)">
-              <span class="net-card__index" aria-hidden="true">03</span>
-              <span class="net-card__icon"><svg viewBox="0 0 44 22" aria-hidden="true"><use href="#i-soundcloud"/></svg></span>
-              <span class="net-card__label">SOUNDCLOUD</span>
-              <span class="net-card__handle">soundcloud.com/atomuz</span>
-              <span class="net-card__arrow" aria-hidden="true">↗</span>
-            </a>
-          </li>
-          <li>
-            <a class="net-card net-card--mail" href="mailto:atomuz.audio@gmail.com" aria-label="Enviar e-mail para atomuz.audio@gmail.com">
-              <span class="net-card__index" aria-hidden="true">04</span>
-              <span class="net-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true">
-                <g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round">
-                  <rect x="2" y="4.5" width="20" height="15" rx="2"/>
-                  <path d="M3 6 L12 13 L21 6"/>
-                </g>
-              </svg></span>
-              <span class="net-card__label">E-MAIL</span>
-              <span class="net-card__handle">atomuz.audio@gmail.com</span>
-              <span class="net-card__arrow" aria-hidden="true">↗</span>
-            </a>
-          </li>
-        </ul>
-
-      </div>
-    </section>
-
-    <!-- ===== 05 · LIVE =====
+      <!-- ===== 05 · LIVE =====
          Eventos reais: sets ao vivo publicados no SoundCloud oficial
          (título, data, estilo e duração de cada gravação). -->
-    <section class="section section--live" id="live" aria-labelledby="live-title">
-      <div class="section__inner">
+      <section class="section section--live" id="live" aria-labelledby="live-title">
+        <div class="section__inner">
 
-        <header class="section-head" data-reveal>
-          <p class="section-head__index"><span>05</span> / APRESENTAÇÕES</p>
-          <h2 class="section-head__title" id="live-title">AO VIVO</h2>
-          <div class="section-head__rule" aria-hidden="true">
-            <!-- Espectro de frequências animado: js/modules/section-spectrum.js -->
-            <canvas class="section-head__spectrum" data-spectrum width="128" height="28"></canvas>
-            <span class="section-head__line"></span>
-            <!-- Orb animado (thinking-orbs, estado "solving"): js/modules/section-orbs.js -->
-            <canvas class="section-head__orb" data-orb="solving" data-orb-size="64" width="64" height="64"></canvas>
-          </div>
-        </header>
+          <header class="section-head" data-reveal>
+            <p class="section-head__index"><span>05</span> / APRESENTAÇÕES</p>
+            <h2 class="section-head__title" id="live-title">AO VIVO</h2>
+            <div class="section-head__rule" aria-hidden="true">
+              <!-- Espectro de frequências animado: js/modules/section-spectrum.js -->
+              <canvas class="section-head__spectrum" data-spectrum width="128" height="28"></canvas>
+              <span class="section-head__line"></span>
+              <!-- Orb animado (thinking-orbs, estado "solving"): js/modules/section-orbs.js -->
+              <canvas class="section-head__orb" data-orb="solving" data-orb-size="64" width="64" height="64"></canvas>
+            </div>
+          </header>
 
-        <!-- Próximas datas: evento confirmado (dados do Instagram oficial da festa).
+          <!-- Próximas datas: evento confirmado (dados do Instagram oficial da festa).
              Troca automática (js/modules/upcoming.js): depois de data-upcoming-ends,
              os elementos com data-upcoming-event saem e entra o aviso guardado no
              <template data-upcoming-empty>. Para um evento novo, troque os dados e
              a data de término; para tirar o evento de vez, deixe só o aviso. -->
-        <div class="live-upcoming" data-reveal data-upcoming-ends="2026-11-29T18:00:00-03:00">
-          <div class="live-upcoming__status">
-            <span class="live-upcoming__signal" aria-hidden="true"></span>
-            <h3 class="live-block-title">PRÓXIMAS DATAS</h3>
+          <div class="live-upcoming" data-reveal data-upcoming-ends="2026-11-29T18:00:00-03:00">
+            <div class="live-upcoming__status">
+              <span class="live-upcoming__signal" aria-hidden="true"></span>
+              <h3 class="live-block-title">PRÓXIMAS DATAS</h3>
+            </div>
+            <div class="live-upcoming__event" data-upcoming-event>
+              <p class="live-upcoming__name">Bifrost Open Air</p>
+              <ul class="live-upcoming__meta">
+                <li><span class="live-upcoming__key">DATA</span> <time datetime="2026-11-28T22:00">28.11.2026</time>
+                </li>
+                <li><span class="live-upcoming__key">HORA</span> 22:00</li>
+                <li><span class="live-upcoming__key">LOCAL</span> Recanto da Natureza · Recife – PE</li>
+              </ul>
+            </div>
+            <div class="live-upcoming__actions" data-upcoming-event>
+              <!-- Abre a janelinha com as duas formas de comprar (js/modules/ticket-picker.js) -->
+              <button class="hud-btn" type="button" data-tickets-open aria-haspopup="dialog"
+                aria-controls="tickets-dialog">
+                <span class="hud-btn__label">INGRESSOS</span><span class="hud-btn__icon" aria-hidden="true">↗</span>
+              </button>
+              <a class="hud-btn hud-btn--ghost" href="https://www.instagram.com/bifrostopenair/" target="_blank"
+                rel="noopener noreferrer" aria-label="Instagram da Bifrost Open Air (abre em nova aba)">
+                <span class="hud-btn__label">INSTAGRAM</span><span class="hud-btn__icon" aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <!-- Aviso de "sem datas" (o mesmo de antes do evento), usado quando a data passa -->
+            <template data-upcoming-empty>
+              <p class="live-upcoming__text">Nenhuma data anunciada no momento. As novas apresentações são divulgadas
+                primeiro no Instagram.</p>
+              <a class="hud-btn hud-btn--ghost" href="https://www.instagram.com/atomuz_/" target="_blank"
+                rel="noopener noreferrer" aria-label="Acompanhar ATOMUZ no Instagram (abre em nova aba)">
+                <span class="hud-btn__label">ACOMPANHAR</span><span class="hud-btn__icon" aria-hidden="true">↗</span>
+              </a>
+            </template>
           </div>
-          <div class="live-upcoming__event" data-upcoming-event>
-            <p class="live-upcoming__name">Bifrost Open Air</p>
-            <ul class="live-upcoming__meta">
-              <li><span class="live-upcoming__key">DATA</span> <time datetime="2026-11-28T22:00">28.11.2026</time></li>
-              <li><span class="live-upcoming__key">HORA</span> 22:00</li>
-              <li><span class="live-upcoming__key">LOCAL</span> Recanto da Natureza · Recife – PE</li>
-            </ul>
-          </div>
-          <div class="live-upcoming__actions" data-upcoming-event>
-            <!-- Abre a janelinha com as duas formas de comprar (js/modules/ticket-picker.js) -->
-            <button class="hud-btn" type="button" data-tickets-open aria-haspopup="dialog" aria-controls="tickets-dialog">
-              <span class="hud-btn__label">INGRESSOS</span><span class="hud-btn__icon" aria-hidden="true">↗</span>
-            </button>
-            <a class="hud-btn hud-btn--ghost" href="https://www.instagram.com/bifrostopenair/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Bifrost Open Air (abre em nova aba)">
-              <span class="hud-btn__label">INSTAGRAM</span><span class="hud-btn__icon" aria-hidden="true">↗</span>
-            </a>
-          </div>
-          <!-- Aviso de "sem datas" (o mesmo de antes do evento), usado quando a data passa -->
-          <template data-upcoming-empty>
-            <p class="live-upcoming__text">Nenhuma data anunciada no momento. As novas apresentações são divulgadas primeiro no Instagram.</p>
-            <a class="hud-btn hud-btn--ghost" href="https://www.instagram.com/atomuz_/" target="_blank" rel="noopener noreferrer" aria-label="Acompanhar ATOMUZ no Instagram (abre em nova aba)">
-              <span class="hud-btn__label">ACOMPANHAR</span><span class="hud-btn__icon" aria-hidden="true">↗</span>
-            </a>
-          </template>
+
+          <!-- Janelinha de ingressos: o visitante escolhe WhatsApp (sem taxa) ou Sympla -->
+          <dialog class="ticket-picker" id="tickets-dialog" aria-labelledby="tickets-title" data-upcoming-event>
+            <div class="ticket-picker__panel">
+              <p class="ticket-picker__index">INGRESSOS</p>
+              <h3 class="ticket-picker__title" id="tickets-title">Bifrost Open Air</h3>
+              <p class="ticket-picker__info">28.11.2026 · 22:00 · Recanto da Natureza · Recife – PE</p>
+              <ul class="ticket-picker__list">
+                <li>
+                  <a class="ticket-option" href="https://wa.me/qr/KHZE6LMC5DFZF1" target="_blank"
+                    rel="noopener noreferrer">
+                    <span class="ticket-option__num" aria-hidden="true">01</span>
+                    <span class="ticket-option__body">
+                      <span class="ticket-option__label">WHATSAPP</span>
+                      <span class="ticket-option__desc">Ingresso sem taxa</span>
+                    </span>
+                    <span class="ticket-option__arrow" aria-hidden="true">↗</span>
+                    <span class="sr-only">(abre em nova aba)</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="ticket-option" href="https://www.sympla.com.br/evento/bifrost-open-air/3595534"
+                    target="_blank" rel="noopener noreferrer">
+                    <span class="ticket-option__num" aria-hidden="true">02</span>
+                    <span class="ticket-option__body">
+                      <span class="ticket-option__label">SYMPLA</span>
+                      <span class="ticket-option__desc">Venda de ingressos online</span>
+                    </span>
+                    <span class="ticket-option__arrow" aria-hidden="true">↗</span>
+                    <span class="sr-only">(abre em nova aba)</span>
+                  </a>
+                </li>
+              </ul>
+              <button class="ticket-picker__close" type="button" data-tickets-close aria-label="Fechar">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 5l14 14M19 5L5 19" />
+                </svg>
+              </button>
+            </div>
+          </dialog>
+
+          <h3 class="live-block-title live-block-title--list" data-reveal>SETS AO VIVO</h3>
+
+          <ol class="event-list" data-reveal>
+            <li>
+              <a class="event-row" href="https://soundcloud.com/atomuz/atomuz-in-dub-psydub-psychill" target="_blank"
+                rel="noopener noreferrer">
+                <span class="event-row__index" aria-hidden="true">01</span>
+                <time class="event-row__date" datetime="2026-09-20">20.09.2026</time>
+                <span class="event-row__name">Atomuz in Dub</span>
+                <span class="event-row__meta"><span class="event-row__genre">PSYDUB · PSYCHILL</span> <span
+                    aria-hidden="true">·</span> 73 MIN</span>
+                <span class="event-row__action">OUVIR SET <span aria-hidden="true">↗</span><span class="sr-only"> no
+                    SoundCloud (abre em nova aba)</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="event-row" href="https://soundcloud.com/atomuz/atomuz-samsara-leave-170125" target="_blank"
+                rel="noopener noreferrer">
+                <span class="event-row__index" aria-hidden="true">02</span>
+                <time class="event-row__date" datetime="2026-01-17">17.01.2026</time>
+                <span class="event-row__name">Samsara Leave</span>
+                <span class="event-row__meta"><span class="event-row__genre">PSYTRANCE</span> <span
+                    aria-hidden="true">·</span> 63 MIN</span>
+                <span class="event-row__action">OUVIR SET <span aria-hidden="true">↗</span><span class="sr-only"> no
+                    SoundCloud (abre em nova aba)</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="event-row" href="https://soundcloud.com/atomuz/atomuz-intense-open-air-06092025" target="_blank"
+                rel="noopener noreferrer">
+                <span class="event-row__index" aria-hidden="true">03</span>
+                <time class="event-row__date" datetime="2025-09-06">06.09.2025</time>
+                <span class="event-row__name">Intense Open Air</span>
+                <span class="event-row__meta"><span class="event-row__genre">PSYTRANCE</span> <span
+                    aria-hidden="true">·</span> 59 MIN</span>
+                <span class="event-row__action">OUVIR SET <span aria-hidden="true">↗</span><span class="sr-only"> no
+                    SoundCloud (abre em nova aba)</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="event-row" href="https://soundcloud.com/atomuz/atomuz-i-multiverso-open-air-i-20072025"
+                target="_blank" rel="noopener noreferrer">
+                <span class="event-row__index" aria-hidden="true">04</span>
+                <time class="event-row__date" datetime="2025-07-20">20.07.2025</time>
+                <span class="event-row__name">Multiverso Open Air</span>
+                <span class="event-row__meta"><span class="event-row__genre">PSYTRANCE</span> <span
+                    aria-hidden="true">·</span> 61 MIN</span>
+                <span class="event-row__action">OUVIR SET <span aria-hidden="true">↗</span><span class="sr-only"> no
+                    SoundCloud (abre em nova aba)</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="event-row" href="https://soundcloud.com/atomuz/atomuz-i-drop-open-air-i-03052025"
+                target="_blank" rel="noopener noreferrer">
+                <span class="event-row__index" aria-hidden="true">05</span>
+                <time class="event-row__date" datetime="2025-05-03">03.05.2025</time>
+                <span class="event-row__name">Drop Open Air</span>
+                <span class="event-row__meta"><span class="event-row__genre">PSYTRANCE</span> <span
+                    aria-hidden="true">·</span> 57 MIN</span>
+                <span class="event-row__action">OUVIR SET <span aria-hidden="true">↗</span><span class="sr-only"> no
+                    SoundCloud (abre em nova aba)</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="event-row" href="https://soundcloud.com/atomuz/atomuz-l-pulse-for-friends-l" target="_blank"
+                rel="noopener noreferrer">
+                <span class="event-row__index" aria-hidden="true">06</span>
+                <time class="event-row__date" datetime="2024-09-15">15.09.2024</time>
+                <span class="event-row__name">Pulse For Friends</span>
+                <span class="event-row__meta"><span class="event-row__genre">ZENONESQUE</span> <span
+                    aria-hidden="true">·</span> 59 MIN</span>
+                <span class="event-row__action">OUVIR SET <span aria-hidden="true">↗</span><span class="sr-only"> no
+                    SoundCloud (abre em nova aba)</span></span>
+              </a>
+            </li>
+          </ol>
+
         </div>
+      </section>
 
-        <!-- Janelinha de ingressos: o visitante escolhe WhatsApp (sem taxa) ou Sympla -->
-        <dialog class="ticket-picker" id="tickets-dialog" aria-labelledby="tickets-title" data-upcoming-event>
-          <div class="ticket-picker__panel">
-            <p class="ticket-picker__index">INGRESSOS</p>
-            <h3 class="ticket-picker__title" id="tickets-title">Bifrost Open Air</h3>
-            <p class="ticket-picker__info">28.11.2026 · 22:00 · Recanto da Natureza · Recife – PE</p>
-            <ul class="ticket-picker__list">
-              <li>
-                <a class="ticket-option" href="https://wa.me/qr/KHZE6LMC5DFZF1" target="_blank" rel="noopener noreferrer">
-                  <span class="ticket-option__num" aria-hidden="true">01</span>
-                  <span class="ticket-option__body">
-                    <span class="ticket-option__label">WHATSAPP</span>
-                    <span class="ticket-option__desc">Ingresso sem taxa</span>
-                  </span>
-                  <span class="ticket-option__arrow" aria-hidden="true">↗</span>
-                  <span class="sr-only">(abre em nova aba)</span>
-                </a>
-              </li>
-              <li>
-                <a class="ticket-option" href="https://www.sympla.com.br/evento/bifrost-open-air/3595534" target="_blank" rel="noopener noreferrer">
-                  <span class="ticket-option__num" aria-hidden="true">02</span>
-                  <span class="ticket-option__body">
-                    <span class="ticket-option__label">SYMPLA</span>
-                    <span class="ticket-option__desc">Venda de ingressos online</span>
-                  </span>
-                  <span class="ticket-option__arrow" aria-hidden="true">↗</span>
-                  <span class="sr-only">(abre em nova aba)</span>
-                </a>
-              </li>
-            </ul>
-            <button class="ticket-picker__close" type="button" data-tickets-close aria-label="Fechar">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
-            </button>
-          </div>
-        </dialog>
-
-        <h3 class="live-block-title live-block-title--list" data-reveal>SETS AO VIVO</h3>
-
-        <ol class="event-list" data-reveal>
-          <li>
-            <a class="event-row" href="https://soundcloud.com/atomuz/atomuz-in-dub-psydub-psychill" target="_blank" rel="noopener noreferrer">
-              <span class="event-row__index" aria-hidden="true">01</span>
-              <time class="event-row__date" datetime="2026-09-20">20.09.2026</time>
-              <span class="event-row__name">Atomuz in Dub</span>
-              <span class="event-row__meta"><span class="event-row__genre">PSYDUB · PSYCHILL</span> <span aria-hidden="true">·</span> 73 MIN</span>
-              <span class="event-row__action">OUVIR SET <span aria-hidden="true">↗</span><span class="sr-only"> no SoundCloud (abre em nova aba)</span></span>
-            </a>
-          </li>
-          <li>
-            <a class="event-row" href="https://soundcloud.com/atomuz/atomuz-samsara-leave-170125" target="_blank" rel="noopener noreferrer">
-              <span class="event-row__index" aria-hidden="true">02</span>
-              <time class="event-row__date" datetime="2026-01-17">17.01.2026</time>
-              <span class="event-row__name">Samsara Leave</span>
-              <span class="event-row__meta"><span class="event-row__genre">PSYTRANCE</span> <span aria-hidden="true">·</span> 63 MIN</span>
-              <span class="event-row__action">OUVIR SET <span aria-hidden="true">↗</span><span class="sr-only"> no SoundCloud (abre em nova aba)</span></span>
-            </a>
-          </li>
-          <li>
-            <a class="event-row" href="https://soundcloud.com/atomuz/atomuz-intense-open-air-06092025" target="_blank" rel="noopener noreferrer">
-              <span class="event-row__index" aria-hidden="true">03</span>
-              <time class="event-row__date" datetime="2025-09-06">06.09.2025</time>
-              <span class="event-row__name">Intense Open Air</span>
-              <span class="event-row__meta"><span class="event-row__genre">PSYTRANCE</span> <span aria-hidden="true">·</span> 59 MIN</span>
-              <span class="event-row__action">OUVIR SET <span aria-hidden="true">↗</span><span class="sr-only"> no SoundCloud (abre em nova aba)</span></span>
-            </a>
-          </li>
-          <li>
-            <a class="event-row" href="https://soundcloud.com/atomuz/atomuz-i-multiverso-open-air-i-20072025" target="_blank" rel="noopener noreferrer">
-              <span class="event-row__index" aria-hidden="true">04</span>
-              <time class="event-row__date" datetime="2025-07-20">20.07.2025</time>
-              <span class="event-row__name">Multiverso Open Air</span>
-              <span class="event-row__meta"><span class="event-row__genre">PSYTRANCE</span> <span aria-hidden="true">·</span> 61 MIN</span>
-              <span class="event-row__action">OUVIR SET <span aria-hidden="true">↗</span><span class="sr-only"> no SoundCloud (abre em nova aba)</span></span>
-            </a>
-          </li>
-          <li>
-            <a class="event-row" href="https://soundcloud.com/atomuz/atomuz-i-drop-open-air-i-03052025" target="_blank" rel="noopener noreferrer">
-              <span class="event-row__index" aria-hidden="true">05</span>
-              <time class="event-row__date" datetime="2025-05-03">03.05.2025</time>
-              <span class="event-row__name">Drop Open Air</span>
-              <span class="event-row__meta"><span class="event-row__genre">PSYTRANCE</span> <span aria-hidden="true">·</span> 57 MIN</span>
-              <span class="event-row__action">OUVIR SET <span aria-hidden="true">↗</span><span class="sr-only"> no SoundCloud (abre em nova aba)</span></span>
-            </a>
-          </li>
-          <li>
-            <a class="event-row" href="https://soundcloud.com/atomuz/atomuz-l-pulse-for-friends-l" target="_blank" rel="noopener noreferrer">
-              <span class="event-row__index" aria-hidden="true">06</span>
-              <time class="event-row__date" datetime="2024-09-15">15.09.2024</time>
-              <span class="event-row__name">Pulse For Friends</span>
-              <span class="event-row__meta"><span class="event-row__genre">ZENONESQUE</span> <span aria-hidden="true">·</span> 59 MIN</span>
-              <span class="event-row__action">OUVIR SET <span aria-hidden="true">↗</span><span class="sr-only"> no SoundCloud (abre em nova aba)</span></span>
-            </a>
-          </li>
-        </ol>
-
-      </div>
-    </section>
-
-    <!-- ===== 06 · MEDIA =====
+      <!-- ===== 06 · MEDIA =====
          Fotos reais de apresentações (assets/media), em duas fileiras que
          correm em loop contínuo: a de cima para a direita, a de baixo para a
          esquerda. Cada fileira tem uma cópia de si mesma no fim, então a
          animação (CSS) volta ao início sem emenda visível. O movimento é
          contínuo (não pausa no hover/clique); com movimento desligado, as fileiras ficam paradas
          e podem ser arrastadas para o lado. -->
-    <section class="section section--media" id="media" aria-labelledby="media-title">
-      <div class="section__inner">
-        <header class="section-head" data-reveal>
-          <p class="section-head__index"><span>06</span> / AUDIOVISUAL</p>
-          <h2 class="section-head__title" id="media-title">MÍDIA</h2>
-          <div class="section-head__rule" aria-hidden="true">
-            <!-- Espectro de frequências animado: js/modules/section-spectrum.js -->
-            <canvas class="section-head__spectrum" data-spectrum width="128" height="28"></canvas>
-            <span class="section-head__line"></span>
-            <!-- Orb animado (thinking-orbs, estado "searching"): js/modules/section-orbs.js -->
-            <canvas class="section-head__orb" data-orb="searching" data-orb-size="64" width="64" height="64"></canvas>
-          </div>
-        </header>
-      </div>
+      <section class="section section--media" id="media" aria-labelledby="media-title">
+        <div class="section__inner">
+          <header class="section-head" data-reveal>
+            <p class="section-head__index"><span>06</span> / AUDIOVISUAL</p>
+            <h2 class="section-head__title" id="media-title">MÍDIA</h2>
+            <div class="section-head__rule" aria-hidden="true">
+              <!-- Espectro de frequências animado: js/modules/section-spectrum.js -->
+              <canvas class="section-head__spectrum" data-spectrum width="128" height="28"></canvas>
+              <span class="section-head__line"></span>
+              <!-- Orb animado (thinking-orbs, estado "searching"): js/modules/section-orbs.js -->
+              <canvas class="section-head__orb" data-orb="searching" data-orb-size="64" width="64" height="64"></canvas>
+            </div>
+          </header>
+        </div>
 
-      <div class="media-rows">
-        <div class="media-row media-row--right">
-          <ul class="media-row__track" aria-label="Fotos de apresentações do ATOMUZ — parte 1">
+        <div class="media-rows">
+          <div class="media-row media-row--right">
+            <ul class="media-row__track" aria-label="Fotos de apresentações do ATOMUZ — parte 1">
               <li class="media-item">
                 <picture>
-                  <source type="image/avif" srcset="assets/media/media-01-sm.avif 800w, assets/media/media-01.avif 1600w" sizes="(max-width: 760px) 70vw, 40vw">
-                  <source type="image/webp" srcset="assets/media/media-01-sm.webp 800w, assets/media/media-01.webp 1600w" sizes="(max-width: 760px) 70vw, 40vw">
-                  <img class="media-item__img"
-                    src="assets/media/media-01.jpg"
+                  <source type="image/avif"
+                    srcset="assets/media/media-01-sm.avif 800w, assets/media/media-01.avif 1600w"
+                    sizes="(max-width: 760px) 70vw, 40vw">
+                  <source type="image/webp"
+                    srcset="assets/media/media-01-sm.webp 800w, assets/media/media-01.webp 1600w"
+                    sizes="(max-width: 760px) 70vw, 40vw">
+                  <img class="media-item__img" src="assets/media/media-01.jpg"
                     srcset="assets/media/media-01-sm.jpg 800w, assets/media/media-01.jpg 1600w"
-                    sizes="(max-width: 760px) 70vw, 40vw"
-                    width="1600" height="1066"
-                    alt="ATOMUZ na cabine de som, com painel neon verde ao fundo"
-                    loading="lazy" decoding="async">
+                    sizes="(max-width: 760px) 70vw, 40vw" width="1600" height="1066"
+                    alt="ATOMUZ na cabine de som, com painel neon verde ao fundo" loading="lazy" decoding="async">
                 </picture>
               </li>
               <li class="media-item">
                 <picture>
-                  <source type="image/avif" srcset="assets/media/media-02-sm.avif 800w, assets/media/media-02.avif 1600w" sizes="(max-width: 760px) 70vw, 40vw">
-                  <source type="image/webp" srcset="assets/media/media-02-sm.webp 800w, assets/media/media-02.webp 1600w" sizes="(max-width: 760px) 70vw, 40vw">
-                  <img class="media-item__img"
-                    src="assets/media/media-02.jpg"
+                  <source type="image/avif"
+                    srcset="assets/media/media-02-sm.avif 800w, assets/media/media-02.avif 1600w"
+                    sizes="(max-width: 760px) 70vw, 40vw">
+                  <source type="image/webp"
+                    srcset="assets/media/media-02-sm.webp 800w, assets/media/media-02.webp 1600w"
+                    sizes="(max-width: 760px) 70vw, 40vw">
+                  <img class="media-item__img" src="assets/media/media-02.jpg"
                     srcset="assets/media/media-02-sm.jpg 800w, assets/media/media-02.jpg 1600w"
-                    sizes="(max-width: 760px) 70vw, 40vw"
-                    width="1066" height="1600"
-                    alt="ATOMUZ no palco da Samsara Leave, sob a decoração colorida do evento"
-                    loading="lazy" decoding="async">
+                    sizes="(max-width: 760px) 70vw, 40vw" width="1066" height="1600"
+                    alt="ATOMUZ no palco da Samsara Leave, sob a decoração colorida do evento" loading="lazy"
+                    decoding="async">
                 </picture>
               </li>
               <li class="media-item">
                 <picture>
-                  <source type="image/avif" srcset="assets/media/media-03-sm.avif 800w, assets/media/media-03.avif 1600w" sizes="(max-width: 760px) 70vw, 40vw">
-                  <source type="image/webp" srcset="assets/media/media-03-sm.webp 800w, assets/media/media-03.webp 1600w" sizes="(max-width: 760px) 70vw, 40vw">
-                  <img class="media-item__img"
-                    src="assets/media/media-03.jpg"
+                  <source type="image/avif"
+                    srcset="assets/media/media-03-sm.avif 800w, assets/media/media-03.avif 1600w"
+                    sizes="(max-width: 760px) 70vw, 40vw">
+                  <source type="image/webp"
+                    srcset="assets/media/media-03-sm.webp 800w, assets/media/media-03.webp 1600w"
+                    sizes="(max-width: 760px) 70vw, 40vw">
+                  <img class="media-item__img" src="assets/media/media-03.jpg"
                     srcset="assets/media/media-03-sm.jpg 800w, assets/media/media-03.jpg 1600w"
-                    sizes="(max-width: 760px) 70vw, 40vw"
-                    width="1600" height="1066"
-                    alt="Palco da Samsara Leave iluminado, com público em primeiro plano"
-                    loading="lazy" decoding="async">
+                    sizes="(max-width: 760px) 70vw, 40vw" width="1600" height="1066"
+                    alt="Palco da Samsara Leave iluminado, com público em primeiro plano" loading="lazy"
+                    decoding="async">
                 </picture>
               </li>
               <li class="media-item">
                 <picture>
-                  <source type="image/avif" srcset="assets/media/media-04-sm.avif 800w, assets/media/media-04.avif 1600w" sizes="(max-width: 760px) 70vw, 40vw">
-                  <source type="image/webp" srcset="assets/media/media-04-sm.webp 800w, assets/media/media-04.webp 1600w" sizes="(max-width: 760px) 70vw, 40vw">
-                  <img class="media-item__img"
-                    src="assets/media/media-04.jpg"
+                  <source type="image/avif"
+                    srcset="assets/media/media-04-sm.avif 800w, assets/media/media-04.avif 1600w"
+                    sizes="(max-width: 760px) 70vw, 40vw">
+                  <source type="image/webp"
+                    srcset="assets/media/media-04-sm.webp 800w, assets/media/media-04.webp 1600w"
+                    sizes="(max-width: 760px) 70vw, 40vw">
+                  <img class="media-item__img" src="assets/media/media-04.jpg"
                     srcset="assets/media/media-04-sm.jpg 800w, assets/media/media-04.jpg 1600w"
-                    sizes="(max-width: 760px) 70vw, 40vw"
-                    width="1066" height="1600"
-                    alt="ATOMUZ de fone de ouvido, mixando diante de um painel psicodélico"
-                    loading="lazy" decoding="async">
+                    sizes="(max-width: 760px) 70vw, 40vw" width="1066" height="1600"
+                    alt="ATOMUZ de fone de ouvido, mixando diante de um painel psicodélico" loading="lazy"
+                    decoding="async">
                 </picture>
               </li>
               <li class="media-item">
                 <picture>
-                  <source type="image/avif" srcset="assets/media/media-05-sm.avif 800w, assets/media/media-05.avif 1600w" sizes="(max-width: 760px) 70vw, 40vw">
-                  <source type="image/webp" srcset="assets/media/media-05-sm.webp 800w, assets/media/media-05.webp 1600w" sizes="(max-width: 760px) 70vw, 40vw">
-                  <img class="media-item__img"
-                    src="assets/media/media-05.jpg"
+                  <source type="image/avif"
+                    srcset="assets/media/media-05-sm.avif 800w, assets/media/media-05.avif 1600w"
+                    sizes="(max-width: 760px) 70vw, 40vw">
+                  <source type="image/webp"
+                    srcset="assets/media/media-05-sm.webp 800w, assets/media/media-05.webp 1600w"
+                    sizes="(max-width: 760px) 70vw, 40vw">
+                  <img class="media-item__img" src="assets/media/media-05.jpg"
                     srcset="assets/media/media-05-sm.jpg 800w, assets/media/media-05.jpg 1600w"
-                    sizes="(max-width: 760px) 70vw, 40vw"
-                    width="1600" height="1066"
-                    alt="Pista lotada sob tendas vermelhas iluminadas"
-                    loading="lazy" decoding="async">
+                    sizes="(max-width: 760px) 70vw, 40vw" width="1600" height="1066"
+                    alt="Pista lotada sob tendas vermelhas iluminadas" loading="lazy" decoding="async">
                 </picture>
               </li>
               <li class="media-item">
                 <picture>
-                  <source type="image/avif" srcset="assets/media/media-06-sm.avif 800w, assets/media/media-06.avif 1600w" sizes="(max-width: 760px) 70vw, 40vw">
-                  <source type="image/webp" srcset="assets/media/media-06-sm.webp 800w, assets/media/media-06.webp 1600w" sizes="(max-width: 760px) 70vw, 40vw">
-                  <img class="media-item__img"
-                    src="assets/media/media-06.jpg"
+                  <source type="image/avif"
+                    srcset="assets/media/media-06-sm.avif 800w, assets/media/media-06.avif 1600w"
+                    sizes="(max-width: 760px) 70vw, 40vw">
+                  <source type="image/webp"
+                    srcset="assets/media/media-06-sm.webp 800w, assets/media/media-06.webp 1600w"
+                    sizes="(max-width: 760px) 70vw, 40vw">
+                  <img class="media-item__img" src="assets/media/media-06.jpg"
                     srcset="assets/media/media-06-sm.jpg 800w, assets/media/media-06.jpg 1600w"
-                    sizes="(max-width: 760px) 70vw, 40vw"
-                    width="1600" height="1200"
-                    alt="Palco em forma de penas de pavão iluminado em azul e verde"
-                    loading="lazy" decoding="async">
+                    sizes="(max-width: 760px) 70vw, 40vw" width="1600" height="1200"
+                    alt="Palco em forma de penas de pavão iluminado em azul e verde" loading="lazy" decoding="async">
                 </picture>
               </li>
               <!-- clones para o loop contínuo: gerados por JS (script.js) -->
-          </ul>
-        </div>
-        <div class="media-row media-row--left">
-          <ul class="media-row__track" aria-label="Fotos de apresentações do ATOMUZ — parte 2">
+            </ul>
+          </div>
+          <div class="media-row media-row--left">
+            <ul class="media-row__track" aria-label="Fotos de apresentações do ATOMUZ — parte 2">
               <li class="media-item">
                 <picture>
-                  <source type="image/avif" srcset="assets/media/media-07-sm.avif 800w, assets/media/media-07.avif 1600w" sizes="(max-width: 760px) 70vw, 40vw">
-                  <source type="image/webp" srcset="assets/media/media-07-sm.webp 800w, assets/media/media-07.webp 1600w" sizes="(max-width: 760px) 70vw, 40vw">
-                  <img class="media-item__img"
-                    src="assets/media/media-07.jpg"
+                  <source type="image/avif"
+                    srcset="assets/media/media-07-sm.avif 800w, assets/media/media-07.avif 1600w"
+                    sizes="(max-width: 760px) 70vw, 40vw">
+                  <source type="image/webp"
+                    srcset="assets/media/media-07-sm.webp 800w, assets/media/media-07.webp 1600w"
+                    sizes="(max-width: 760px) 70vw, 40vw">
+                  <img class="media-item__img" src="assets/media/media-07.jpg"
                     srcset="assets/media/media-07-sm.jpg 800w, assets/media/media-07.jpg 1600w"
-                    sizes="(max-width: 760px) 70vw, 40vw"
-                    width="1066" height="1600"
-                    alt="ATOMUZ de costas na cabine, olhando para a pista colorida"
-                    loading="lazy" decoding="async">
+                    sizes="(max-width: 760px) 70vw, 40vw" width="1066" height="1600"
+                    alt="ATOMUZ de costas na cabine, olhando para a pista colorida" loading="lazy" decoding="async">
                 </picture>
               </li>
               <li class="media-item">
                 <picture>
-                  <source type="image/avif" srcset="assets/media/media-08-sm.avif 800w, assets/media/media-08.avif 1600w" sizes="(max-width: 760px) 70vw, 40vw">
-                  <source type="image/webp" srcset="assets/media/media-08-sm.webp 800w, assets/media/media-08.webp 1600w" sizes="(max-width: 760px) 70vw, 40vw">
-                  <img class="media-item__img"
-                    src="assets/media/media-08.jpg"
+                  <source type="image/avif"
+                    srcset="assets/media/media-08-sm.avif 800w, assets/media/media-08.avif 1600w"
+                    sizes="(max-width: 760px) 70vw, 40vw">
+                  <source type="image/webp"
+                    srcset="assets/media/media-08-sm.webp 800w, assets/media/media-08.webp 1600w"
+                    sizes="(max-width: 760px) 70vw, 40vw">
+                  <img class="media-item__img" src="assets/media/media-08.jpg"
                     srcset="assets/media/media-08-sm.jpg 800w, assets/media/media-08.jpg 1600w"
-                    sizes="(max-width: 760px) 70vw, 40vw"
-                    width="1600" height="1066"
-                    alt="ATOMUZ com o braço erguido na cabine, sob decoração psicodélica"
-                    loading="lazy" decoding="async">
+                    sizes="(max-width: 760px) 70vw, 40vw" width="1600" height="1066"
+                    alt="ATOMUZ com o braço erguido na cabine, sob decoração psicodélica" loading="lazy"
+                    decoding="async">
                 </picture>
               </li>
               <li class="media-item">
                 <picture>
-                  <source type="image/avif" srcset="assets/media/media-09-sm.avif 800w, assets/media/media-09.avif 1600w" sizes="(max-width: 760px) 70vw, 40vw">
-                  <source type="image/webp" srcset="assets/media/media-09-sm.webp 800w, assets/media/media-09.webp 1600w" sizes="(max-width: 760px) 70vw, 40vw">
-                  <img class="media-item__img"
-                    src="assets/media/media-09.jpg"
+                  <source type="image/avif"
+                    srcset="assets/media/media-09-sm.avif 800w, assets/media/media-09.avif 1600w"
+                    sizes="(max-width: 760px) 70vw, 40vw">
+                  <source type="image/webp"
+                    srcset="assets/media/media-09-sm.webp 800w, assets/media/media-09.webp 1600w"
+                    sizes="(max-width: 760px) 70vw, 40vw">
+                  <img class="media-item__img" src="assets/media/media-09.jpg"
                     srcset="assets/media/media-09-sm.jpg 800w, assets/media/media-09.jpg 1600w"
-                    sizes="(max-width: 760px) 70vw, 40vw"
-                    width="1066" height="1600"
-                    alt="ATOMUZ no palco da Samsara Leave, iluminado em tons quentes"
-                    loading="lazy" decoding="async">
+                    sizes="(max-width: 760px) 70vw, 40vw" width="1066" height="1600"
+                    alt="ATOMUZ no palco da Samsara Leave, iluminado em tons quentes" loading="lazy" decoding="async">
                 </picture>
               </li>
               <li class="media-item">
                 <picture>
-                  <source type="image/avif" srcset="assets/media/media-10-sm.avif 800w, assets/media/media-10.avif 1600w" sizes="(max-width: 760px) 70vw, 40vw">
-                  <source type="image/webp" srcset="assets/media/media-10-sm.webp 800w, assets/media/media-10.webp 1600w" sizes="(max-width: 760px) 70vw, 40vw">
-                  <img class="media-item__img"
-                    src="assets/media/media-10.jpg"
+                  <source type="image/avif"
+                    srcset="assets/media/media-10-sm.avif 800w, assets/media/media-10.avif 1600w"
+                    sizes="(max-width: 760px) 70vw, 40vw">
+                  <source type="image/webp"
+                    srcset="assets/media/media-10-sm.webp 800w, assets/media/media-10.webp 1600w"
+                    sizes="(max-width: 760px) 70vw, 40vw">
+                  <img class="media-item__img" src="assets/media/media-10.jpg"
                     srcset="assets/media/media-10-sm.jpg 800w, assets/media/media-10.jpg 1600w"
-                    sizes="(max-width: 760px) 70vw, 40vw"
-                    width="1600" height="1066"
-                    alt="Fachada do palco da Samsara Leave com palmeiras e projeções"
-                    loading="lazy" decoding="async">
+                    sizes="(max-width: 760px) 70vw, 40vw" width="1600" height="1066"
+                    alt="Fachada do palco da Samsara Leave com palmeiras e projeções" loading="lazy" decoding="async">
                 </picture>
               </li>
               <li class="media-item">
                 <picture>
-                  <source type="image/avif" srcset="assets/media/media-11-sm.avif 800w, assets/media/media-11.avif 1600w" sizes="(max-width: 760px) 70vw, 40vw">
-                  <source type="image/webp" srcset="assets/media/media-11-sm.webp 800w, assets/media/media-11.webp 1600w" sizes="(max-width: 760px) 70vw, 40vw">
-                  <img class="media-item__img"
-                    src="assets/media/media-11.jpg"
+                  <source type="image/avif"
+                    srcset="assets/media/media-11-sm.avif 800w, assets/media/media-11.avif 1600w"
+                    sizes="(max-width: 760px) 70vw, 40vw">
+                  <source type="image/webp"
+                    srcset="assets/media/media-11-sm.webp 800w, assets/media/media-11.webp 1600w"
+                    sizes="(max-width: 760px) 70vw, 40vw">
+                  <img class="media-item__img" src="assets/media/media-11.jpg"
                     srcset="assets/media/media-11-sm.jpg 800w, assets/media/media-11.jpg 1600w"
-                    sizes="(max-width: 760px) 70vw, 40vw"
-                    width="1600" height="1066"
-                    alt="ATOMUZ de costas com camiseta verde, de frente para a pista"
-                    loading="lazy" decoding="async">
+                    sizes="(max-width: 760px) 70vw, 40vw" width="1600" height="1066"
+                    alt="ATOMUZ de costas com camiseta verde, de frente para a pista" loading="lazy" decoding="async">
                 </picture>
               </li>
               <li class="media-item">
                 <picture>
-                  <source type="image/avif" srcset="assets/media/media-12-sm.avif 800w, assets/media/media-12.avif 1600w" sizes="(max-width: 760px) 70vw, 40vw">
-                  <source type="image/webp" srcset="assets/media/media-12-sm.webp 800w, assets/media/media-12.webp 1600w" sizes="(max-width: 760px) 70vw, 40vw">
-                  <img class="media-item__img"
-                    src="assets/media/media-12.jpg"
+                  <source type="image/avif"
+                    srcset="assets/media/media-12-sm.avif 800w, assets/media/media-12.avif 1600w"
+                    sizes="(max-width: 760px) 70vw, 40vw">
+                  <source type="image/webp"
+                    srcset="assets/media/media-12-sm.webp 800w, assets/media/media-12.webp 1600w"
+                    sizes="(max-width: 760px) 70vw, 40vw">
+                  <img class="media-item__img" src="assets/media/media-12.jpg"
                     srcset="assets/media/media-12-sm.jpg 800w, assets/media/media-12.jpg 1600w"
-                    sizes="(max-width: 760px) 70vw, 40vw"
-                    width="1600" height="1066"
-                    alt="Público dançando sob tendas iluminadas em vermelho e laranja"
-                    loading="lazy" decoding="async">
+                    sizes="(max-width: 760px) 70vw, 40vw" width="1600" height="1066"
+                    alt="Público dançando sob tendas iluminadas em vermelho e laranja" loading="lazy" decoding="async">
                 </picture>
               </li>
               <!-- clones para o loop contínuo: gerados por JS (script.js) -->
-          </ul>
+            </ul>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ===== 07 · VISUAL IDENTITY — ATOM =====
+      <!-- ===== 07 · VISUAL IDENTITY — ATOM =====
          Diagrama técnico do símbolo: cada parte numerada corresponde a um
          conceito da frase da referência (matéria, energia, movimento,
          transformação). Elétrons e reação ao cursor: js/modules/atom-diagram.js -->
-    <section class="section section--atom" id="atom" aria-labelledby="atom-title">
-      <!-- Partículas interativas (rastro do cursor e explosão no clique) -->
-      <canvas class="atom-particles" data-atom-particles aria-hidden="true"></canvas>
-      <div class="section__inner">
+      <section class="section section--atom" id="atom" aria-labelledby="atom-title">
+        <!-- Partículas interativas (rastro do cursor e explosão no clique) -->
+        <canvas class="atom-particles" data-atom-particles aria-hidden="true"></canvas>
+        <div class="section__inner">
 
-        <header class="section-head" data-reveal>
-          <p class="section-head__index"><span>07</span> / IDENTIDADE VISUAL</p>
-          <h2 class="section-head__title" id="atom-title">ÁTOMO</h2>
-          <div class="section-head__rule" aria-hidden="true">
-            <!-- Espectro de frequências animado: js/modules/section-spectrum.js -->
-            <canvas class="section-head__spectrum" data-spectrum width="128" height="28"></canvas>
-            <span class="section-head__line"></span>
-            <!-- Orb animado (thinking-orbs, estado "weaving"): js/modules/section-orbs.js -->
-            <canvas class="section-head__orb" data-orb="weaving" data-orb-size="64" width="64" height="64"></canvas>
-          </div>
-        </header>
+          <header class="section-head" data-reveal>
+            <p class="section-head__index"><span>07</span> / IDENTIDADE VISUAL</p>
+            <h2 class="section-head__title" id="atom-title">ÁTOMO</h2>
+            <div class="section-head__rule" aria-hidden="true">
+              <!-- Espectro de frequências animado: js/modules/section-spectrum.js -->
+              <canvas class="section-head__spectrum" data-spectrum width="128" height="28"></canvas>
+              <span class="section-head__line"></span>
+              <!-- Orb animado (thinking-orbs, estado "weaving"): js/modules/section-orbs.js -->
+              <canvas class="section-head__orb" data-orb="weaving" data-orb-size="64" width="64" height="64"></canvas>
+            </div>
+          </header>
 
-        <div class="atom-grid">
-          <div class="atom-copy" data-reveal>
-            <p class="atom-copy__lead">
-              O átomo é o símbolo central do Atomuz — uma representação visual de
-              <em>matéria, energia, movimento e transformação.</em>
-            </p>
-            <p class="atom-copy__hint">Mova o cursor ou clique pelo campo: o sistema responde sutilmente, como uma interface científica experimental.</p>
+          <div class="atom-grid">
+            <div class="atom-copy" data-reveal>
+              <p class="atom-copy__lead">
+                O átomo é o símbolo central do Atomuz — uma representação visual de
+                <em>matéria, energia, movimento e transformação.</em>
+              </p>
+              <p class="atom-copy__hint">Mova o cursor ou clique pelo campo: o sistema responde sutilmente, como uma
+                interface científica experimental.</p>
 
-            <!-- Legenda do diagrama -->
-            <ol class="atom-legend" aria-label="Partes do símbolo">
-              <li><span class="atom-legend__num">01</span><span class="atom-legend__part">NÚCLEO</span><span class="atom-legend__meaning">Matéria</span></li>
-              <li><span class="atom-legend__num">02</span><span class="atom-legend__part">ÓRBITAS</span><span class="atom-legend__meaning">Energia</span></li>
-              <li><span class="atom-legend__num">03</span><span class="atom-legend__part">ELÉTRONS</span><span class="atom-legend__meaning">Movimento</span></li>
-              <li><span class="atom-legend__num">04</span><span class="atom-legend__part">CAMPO</span><span class="atom-legend__meaning">Transformação</span></li>
-            </ol>
-          </div>
+              <!-- Legenda do diagrama -->
+              <ol class="atom-legend" aria-label="Partes do símbolo">
+                <li><span class="atom-legend__num">01</span><span class="atom-legend__part">NÚCLEO</span><span
+                    class="atom-legend__meaning">Matéria</span></li>
+                <li><span class="atom-legend__num">02</span><span class="atom-legend__part">ÓRBITAS</span><span
+                    class="atom-legend__meaning">Energia</span></li>
+                <li><span class="atom-legend__num">03</span><span class="atom-legend__part">ELÉTRONS</span><span
+                    class="atom-legend__meaning">Movimento</span></li>
+                <li><span class="atom-legend__num">04</span><span class="atom-legend__part">CAMPO</span><span
+                    class="atom-legend__meaning">Transformação</span></li>
+              </ol>
+            </div>
 
-          <figure class="atom-diagram" data-reveal data-atom-diagram>
-            <svg class="atom-diagram__svg" viewBox="0 0 400 400" role="img" aria-label="Diagrama do átomo do ATOMUZ: núcleo, três órbitas com elétrons e o campo ao redor">
-              <defs>
-                <radialGradient id="g-diagram-core">
-                  <stop offset="0" stop-color="#F2FFF2"/>
-                  <stop class="atom-diagram__hue" offset=".22" stop-color="#00FF00"/>
-                  <stop class="atom-diagram__hue" offset=".5" stop-color="#00FF00" stop-opacity=".3"/>
-                  <stop offset="1" stop-color="#00FF00" stop-opacity="0"/>
-                </radialGradient>
-                <!-- brilho dos elétrons pré-desenhado (um degradê por cor): mais leve
+            <figure class="atom-diagram" data-reveal data-atom-diagram>
+              <svg class="atom-diagram__svg" viewBox="0 0 400 400" role="img"
+                aria-label="Diagrama do átomo do ATOMUZ: núcleo, três órbitas com elétrons e o campo ao redor">
+                <defs>
+                  <radialGradient id="g-diagram-core">
+                    <stop offset="0" stop-color="#F2FFF2" />
+                    <stop class="atom-diagram__hue" offset=".22" stop-color="#00FF00" />
+                    <stop class="atom-diagram__hue" offset=".5" stop-color="#00FF00" stop-opacity=".3" />
+                    <stop offset="1" stop-color="#00FF00" stop-opacity="0" />
+                  </radialGradient>
+                  <!-- brilho dos elétrons pré-desenhado (um degradê por cor): mais leve
                      que um filtro drop-shadow recalculado a cada quadro do movimento -->
-                <radialGradient id="g-electron-1"><stop offset=".4" stop-color="#FF2D3A" stop-opacity=".7"/><stop offset="1" stop-color="#FF2D3A" stop-opacity="0"/></radialGradient>
-                <radialGradient id="g-electron-2"><stop offset=".4" stop-color="#2F7BFF" stop-opacity=".7"/><stop offset="1" stop-color="#2F7BFF" stop-opacity="0"/></radialGradient>
-                <radialGradient id="g-electron-3"><stop offset=".4" stop-color="#FFD000" stop-opacity=".7"/><stop offset="1" stop-color="#FFD000" stop-opacity="0"/></radialGradient>
-                <!-- órbita base (elipse escrita como path para os elétrons seguirem) -->
-                <path id="diagram-orbit" pathLength="1" d="M50 200 A150 56 0 1 1 350 200 A150 56 0 1 1 50 200"/>
-              </defs>
+                  <radialGradient id="g-electron-1">
+                    <stop offset=".4" stop-color="#FF2D3A" stop-opacity=".7" />
+                    <stop offset="1" stop-color="#FF2D3A" stop-opacity="0" />
+                  </radialGradient>
+                  <radialGradient id="g-electron-2">
+                    <stop offset=".4" stop-color="#2F7BFF" stop-opacity=".7" />
+                    <stop offset="1" stop-color="#2F7BFF" stop-opacity="0" />
+                  </radialGradient>
+                  <radialGradient id="g-electron-3">
+                    <stop offset=".4" stop-color="#FFD000" stop-opacity=".7" />
+                    <stop offset="1" stop-color="#FFD000" stop-opacity="0" />
+                  </radialGradient>
+                  <!-- órbita base (elipse escrita como path para os elétrons seguirem) -->
+                  <path id="diagram-orbit" pathLength="1" d="M50 200 A150 56 0 1 1 350 200 A150 56 0 1 1 50 200" />
+                </defs>
 
-              <!-- 04 · campo -->
-              <circle class="atom-diagram__field" cx="200" cy="200" r="185"/>
-              <g class="atom-diagram__ticks">
-                <path d="M200 8 V22 M200 378 V392 M8 200 H22 M378 200 H392"/>
-              </g>
-
-              <!-- grupo que reage ao cursor (deslocamento leve via JS) -->
-              <g class="atom-diagram__system" data-atom-system>
-                <!-- 02 · órbitas (0°, 60°, 120°) com 03 · elétrons percorrendo cada uma -->
-                <g transform="rotate(0 200 200)">
-                  <g class="atom-diagram__sway atom-diagram__sway--1">
-                  <use class="atom-diagram__orbit" href="#diagram-orbit"/>
-                  <g class="atom-diagram__electron-group">
-                    <animateMotion dur="4.5s" repeatCount="indefinite" begin="0s"><mpath href="#diagram-orbit"/></animateMotion>
-                    <circle class="atom-diagram__electron-glow" r="12" fill="url(#g-electron-1)"/>
-                    <circle class="atom-diagram__electron" r="5"/>
-                  </g>
-                  </g>
-                </g>
-                <g transform="rotate(60 200 200)">
-                  <g class="atom-diagram__sway atom-diagram__sway--2">
-                  <use class="atom-diagram__orbit" href="#diagram-orbit"/>
-                  <g class="atom-diagram__electron-group">
-                    <animateMotion dur="6s" repeatCount="indefinite" begin="-2s"><mpath href="#diagram-orbit"/></animateMotion>
-                    <circle class="atom-diagram__electron-glow" r="12" fill="url(#g-electron-2)"/>
-                    <circle class="atom-diagram__electron" r="5"/>
-                  </g>
-                  </g>
-                </g>
-                <g transform="rotate(120 200 200)">
-                  <g class="atom-diagram__sway atom-diagram__sway--3">
-                  <use class="atom-diagram__orbit" href="#diagram-orbit"/>
-                  <g class="atom-diagram__electron-group">
-                    <animateMotion dur="7.5s" repeatCount="indefinite" begin="-4.5s"><mpath href="#diagram-orbit"/></animateMotion>
-                    <circle class="atom-diagram__electron-glow" r="12" fill="url(#g-electron-3)"/>
-                    <circle class="atom-diagram__electron" r="5"/>
-                  </g>
-                  </g>
+                <!-- 04 · campo -->
+                <circle class="atom-diagram__field" cx="200" cy="200" r="185" />
+                <g class="atom-diagram__ticks">
+                  <path d="M200 8 V22 M200 378 V392 M8 200 H22 M378 200 H392" />
                 </g>
 
-                <!-- 01 · núcleo -->
-                <circle class="atom-diagram__glow" cx="200" cy="200" r="58" fill="url(#g-diagram-core)" data-atom-glow/>
-                <circle class="atom-diagram__core" cx="200" cy="200" r="9"/>
-              </g>
+                <!-- grupo que reage ao cursor (deslocamento leve via JS) -->
+                <g class="atom-diagram__system" data-atom-system>
+                  <!-- 02 · órbitas (0°, 60°, 120°) com 03 · elétrons percorrendo cada uma -->
+                  <g transform="rotate(0 200 200)">
+                    <g class="atom-diagram__sway atom-diagram__sway--1">
+                      <use class="atom-diagram__orbit" href="#diagram-orbit" />
+                      <g class="atom-diagram__electron-group">
+                        <animateMotion dur="4.5s" repeatCount="indefinite" begin="0s">
+                          <mpath href="#diagram-orbit" />
+                        </animateMotion>
+                        <circle class="atom-diagram__electron-glow" r="12" fill="url(#g-electron-1)" />
+                        <circle class="atom-diagram__electron" r="5" />
+                      </g>
+                    </g>
+                  </g>
+                  <g transform="rotate(60 200 200)">
+                    <g class="atom-diagram__sway atom-diagram__sway--2">
+                      <use class="atom-diagram__orbit" href="#diagram-orbit" />
+                      <g class="atom-diagram__electron-group">
+                        <animateMotion dur="6s" repeatCount="indefinite" begin="-2s">
+                          <mpath href="#diagram-orbit" />
+                        </animateMotion>
+                        <circle class="atom-diagram__electron-glow" r="12" fill="url(#g-electron-2)" />
+                        <circle class="atom-diagram__electron" r="5" />
+                      </g>
+                    </g>
+                  </g>
+                  <g transform="rotate(120 200 200)">
+                    <g class="atom-diagram__sway atom-diagram__sway--3">
+                      <use class="atom-diagram__orbit" href="#diagram-orbit" />
+                      <g class="atom-diagram__electron-group">
+                        <animateMotion dur="7.5s" repeatCount="indefinite" begin="-4.5s">
+                          <mpath href="#diagram-orbit" />
+                        </animateMotion>
+                        <circle class="atom-diagram__electron-glow" r="12" fill="url(#g-electron-3)" />
+                        <circle class="atom-diagram__electron" r="5" />
+                      </g>
+                    </g>
+                  </g>
 
-              <!-- marcadores numerados (estáticos, apontam para cada parte) -->
-              <g class="atom-diagram__callouts">
-                <path d="M207 193 L246 154 H268"/>
-                <path d="M330 228 L352 262 H372"/>
-                <path d="M125 330 L100 356 H74"/>
-                <path d="M69 69 L48 48 H26"/>
-                <circle cx="207" cy="193" r="2.5"/><circle cx="330" cy="228" r="2.5"/>
-                <circle cx="125" cy="330" r="2.5"/><circle cx="69" cy="69" r="2.5"/>
-              </g>
-              <g class="atom-diagram__nums">
-                <text x="272" y="158">01</text>
-                <text x="376" y="266">02</text>
-                <text x="70" y="360" text-anchor="end">03</text>
-                <text x="22" y="52" text-anchor="end">04</text>
-              </g>
-            </svg>
-          </figure>
+                  <!-- 01 · núcleo -->
+                  <circle class="atom-diagram__glow" cx="200" cy="200" r="58" fill="url(#g-diagram-core)"
+                    data-atom-glow />
+                  <circle class="atom-diagram__core" cx="200" cy="200" r="9" />
+                </g>
+
+                <!-- marcadores numerados (estáticos, apontam para cada parte) -->
+                <g class="atom-diagram__callouts">
+                  <path d="M207 193 L246 154 H268" />
+                  <path d="M330 228 L352 262 H372" />
+                  <path d="M125 330 L100 356 H74" />
+                  <path d="M69 69 L48 48 H26" />
+                  <circle cx="207" cy="193" r="2.5" />
+                  <circle cx="330" cy="228" r="2.5" />
+                  <circle cx="125" cy="330" r="2.5" />
+                  <circle cx="69" cy="69" r="2.5" />
+                </g>
+                <g class="atom-diagram__nums">
+                  <text x="272" y="158">01</text>
+                  <text x="376" y="266">02</text>
+                  <text x="70" y="360" text-anchor="end">03</text>
+                  <text x="22" y="52" text-anchor="end">04</text>
+                </g>
+              </svg>
+            </figure>
+          </div>
+
         </div>
+      </section>
 
-      </div>
-    </section>
-
-    <!-- ===== 08 · BOOKING =====
+      <!-- ===== 08 · BOOKING =====
          Envio pelo FormSubmit (formsubmit.co) para atomuz.audio@gmail.com.
          Com JS: envio sem sair da página (js/modules/booking-form.js).
          Sem JS: o formulário envia normalmente e o FormSubmit mostra a
          própria página de confirmação.
          ATIVAÇÃO: a primeira solicitação dispara um e-mail do FormSubmit
          pedindo confirmação do endereço; só depois disso as mensagens chegam. -->
-    <section class="section section--booking" id="booking" aria-labelledby="booking-title">
-      <div class="section__inner">
+      <section class="section section--booking" id="booking" aria-labelledby="booking-title">
+        <div class="section__inner">
 
-        <header class="section-head" data-reveal>
-          <p class="section-head__index"><span>08</span> / CONTATO</p>
-          <h2 class="section-head__title" id="booking-title">BOOKING</h2>
-          <div class="section-head__rule" aria-hidden="true">
-            <!-- Espectro de frequências animado: js/modules/section-spectrum.js -->
-            <canvas class="section-head__spectrum" data-spectrum width="128" height="28"></canvas>
-            <span class="section-head__line"></span>
-            <!-- Orb animado (thinking-orbs, estado "breathing"): js/modules/section-orbs.js -->
-            <canvas class="section-head__orb" data-orb="breathing" data-orb-size="64" width="64" height="64"></canvas>
-          </div>
-        </header>
+          <header class="section-head" data-reveal>
+            <p class="section-head__index"><span>08</span> / CONTATO</p>
+            <h2 class="section-head__title" id="booking-title">BOOKING</h2>
+            <div class="section-head__rule" aria-hidden="true">
+              <!-- Espectro de frequências animado: js/modules/section-spectrum.js -->
+              <canvas class="section-head__spectrum" data-spectrum width="128" height="28"></canvas>
+              <span class="section-head__line"></span>
+              <!-- Orb animado (thinking-orbs, estado "breathing"): js/modules/section-orbs.js -->
+              <canvas class="section-head__orb" data-orb="breathing" data-orb-size="64" width="64" height="64"></canvas>
+            </div>
+          </header>
 
-        <div class="booking-grid">
-          <div class="booking-copy" data-reveal>
-            <p class="booking-copy__lead">Para bookings, festivais, clubes, eventos e <em>colaborações.</em></p>
-            <p class="booking-copy__text">Preencha o formulário com os detalhes do evento. A resposta chega pelo e-mail informado.</p>
-          </div>
+          <div class="booking-grid">
+            <div class="booking-copy" data-reveal>
+              <p class="booking-copy__lead">Para bookings, festivais, clubes, eventos e <em>colaborações.</em></p>
+              <p class="booking-copy__text">Preencha o formulário com os detalhes do evento. A resposta chega pelo
+                e-mail informado.</p>
+            </div>
 
-          <!-- Contatos e agência: bloco separado para, no celular, ficar abaixo
+            <!-- Contatos e agência: bloco separado para, no celular, ficar abaixo
                do formulário (a ordem é definida no CSS, em .booking-grid) -->
-          <div class="booking-details" data-reveal>
-            <dl class="booking-contacts">
-              <div>
-                <dt>AGÊNCIA</dt>
-                <dd><a href="https://www.instagram.com/startbookings/" target="_blank" rel="noopener noreferrer">@startbookings<span class="sr-only"> (abre em nova aba)</span></a></dd>
-              </div>
-              <div>
-                <dt>INSTAGRAM</dt>
-                <dd><a href="https://www.instagram.com/atomuz_/" target="_blank" rel="noopener noreferrer">@atomuz_<span class="sr-only"> (abre em nova aba)</span></a></dd>
-              </div>
-              <div>
-                <dt>E-MAIL</dt>
-                <dd><a href="mailto:atomuz.audio@gmail.com">atomuz.audio@gmail.com</a></dd>
-              </div>
-            </dl>
+            <div class="booking-details" data-reveal>
+              <dl class="booking-contacts">
+                <div>
+                  <dt>AGÊNCIA</dt>
+                  <dd><a href="https://www.instagram.com/startbookings/" target="_blank"
+                      rel="noopener noreferrer">@startbookings<span class="sr-only"> (abre em nova aba)</span></a></dd>
+                </div>
+                <div>
+                  <dt>INSTAGRAM</dt>
+                  <dd><a href="https://www.instagram.com/atomuz_/" target="_blank"
+                      rel="noopener noreferrer">@atomuz_<span class="sr-only"> (abre em nova aba)</span></a></dd>
+                </div>
+                <div>
+                  <dt>E-MAIL</dt>
+                  <dd><a href="mailto:atomuz.audio@gmail.com">atomuz.audio@gmail.com</a></dd>
+                </div>
+              </dl>
 
-            <!-- Agência (START BOOKINGS): cartão "representado por" com o logo repetido
+              <!-- Agência (START BOOKINGS): cartão "representado por" com o logo repetido
                  andando para a direita em duas camadas de velocidades diferentes
                  (parallax). Os logos são máscaras CSS (assets/agencia/startbookings-tile.svg). -->
-            <a class="agency-card" href="https://www.instagram.com/startbookings/" target="_blank" rel="noopener noreferrer"
-               aria-label="Start Bookings, agência do ATOMUZ, no Instagram (abre em nova aba)">
-              <span class="agency-card__label">REPRESENTADO POR<span class="agency-card__arrow" aria-hidden="true">↗</span></span>
-              <span class="agency-strip" aria-hidden="true">
-                <span class="agency-strip__layer agency-strip__layer--back"></span>
-                <span class="agency-strip__layer agency-strip__layer--front"></span>
-              </span>
-            </a>
+              <a class="agency-card" href="https://www.instagram.com/startbookings/" target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Start Bookings, agência do ATOMUZ, no Instagram (abre em nova aba)">
+                <span class="agency-card__label">REPRESENTADO POR<span class="agency-card__arrow"
+                    aria-hidden="true">↗</span></span>
+                <span class="agency-strip" aria-hidden="true">
+                  <span class="agency-strip__layer agency-strip__layer--back"></span>
+                  <span class="agency-strip__layer agency-strip__layer--front"></span>
+                </span>
+              </a>
+            </div>
+
+            <div class="booking-panel" data-reveal>
+              <form class="booking-form" data-booking-form action="https://formsubmit.co/atomuz.audio@gmail.com"
+                method="POST">
+                <!-- configurações do FormSubmit -->
+                <input type="hidden" name="_subject" value="Booking ATOMUZ — nova solicitação pelo site">
+                <input type="hidden" name="_template" value="table">
+                <!-- armadilha contra robôs: invisível para pessoas -->
+                <input class="booking-form__honey" type="text" name="_honey" tabindex="-1" autocomplete="off"
+                  aria-hidden="true">
+
+                <div class="booking-field">
+                  <label for="bk-name">NOME COMPLETO <span class="booking-field__req"
+                      aria-hidden="true">*</span></label>
+                  <input id="bk-name" name="Nome Completo" type="text" autocomplete="name" required>
+                </div>
+                <div class="booking-field">
+                  <label for="bk-email">E-MAIL <span class="booking-field__req" aria-hidden="true">*</span></label>
+                  <input id="bk-email" name="email" type="email" autocomplete="email" required>
+                </div>
+                <div class="booking-field">
+                  <label for="bk-whatsapp">WHATSAPP</label>
+                  <input id="bk-whatsapp" name="Whatsapp" type="tel" autocomplete="tel">
+                </div>
+                <div class="booking-field">
+                  <label for="bk-event">NOME DO EVENTO</label>
+                  <input id="bk-event" name="Nome Do Evento" type="text">
+                </div>
+                <div class="booking-field">
+                  <label for="bk-date">DATA</label>
+                  <input id="bk-date" name="Data" type="date">
+                </div>
+                <div class="booking-field">
+                  <label for="bk-country">PAÍS</label>
+                  <input id="bk-country" name="País" type="text" autocomplete="country-name">
+                </div>
+                <div class="booking-field">
+                  <label for="bk-city">CIDADE</label>
+                  <input id="bk-city" name="Cidade" type="text" autocomplete="address-level2">
+                </div>
+                <div class="booking-field">
+                  <label for="bk-state">ESTADO</label>
+                  <input id="bk-state" name="Estado" type="text" autocomplete="address-level1">
+                </div>
+                <div class="booking-field booking-field--full">
+                  <label for="bk-site">INSTAGRAM / SITE</label>
+                  <input id="bk-site" name="Instagram / Site" type="text" autocomplete="url">
+                </div>
+                <div class="booking-field booking-field--full">
+                  <label for="bk-message">MENSAGEM</label>
+                  <textarea id="bk-message" name="Mensagem" rows="5"></textarea>
+                </div>
+
+                <div class="booking-form__footer">
+                  <p class="booking-form__note"><span aria-hidden="true">*</span> campos obrigatórios</p>
+                  <button class="hud-btn booking-form__submit" type="submit">
+                    <span class="hud-btn__label" data-submit-label>ENVIAR SOLICITAÇÃO</span><span class="hud-btn__icon"
+                      aria-hidden="true">→</span>
+                  </button>
+                </div>
+
+                <p class="booking-form__status" data-booking-status role="status" aria-live="polite"></p>
+              </form>
+            </div>
           </div>
 
-          <div class="booking-panel" data-reveal>
-            <form class="booking-form" data-booking-form
-                  action="https://formsubmit.co/atomuz.audio@gmail.com" method="POST">
-              <!-- configurações do FormSubmit -->
-              <input type="hidden" name="_subject" value="Booking ATOMUZ — nova solicitação pelo site">
-              <input type="hidden" name="_template" value="table">
-              <!-- armadilha contra robôs: invisível para pessoas -->
-              <input class="booking-form__honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-              <div class="booking-field">
-                <label for="bk-name">NOME COMPLETO <span class="booking-field__req" aria-hidden="true">*</span></label>
-                <input id="bk-name" name="Nome Completo" type="text" autocomplete="name" required>
-              </div>
-              <div class="booking-field">
-                <label for="bk-email">E-MAIL <span class="booking-field__req" aria-hidden="true">*</span></label>
-                <input id="bk-email" name="email" type="email" autocomplete="email" required>
-              </div>
-              <div class="booking-field">
-                <label for="bk-whatsapp">WHATSAPP</label>
-                <input id="bk-whatsapp" name="Whatsapp" type="tel" autocomplete="tel">
-              </div>
-              <div class="booking-field">
-                <label for="bk-event">NOME DO EVENTO</label>
-                <input id="bk-event" name="Nome Do Evento" type="text">
-              </div>
-              <div class="booking-field">
-                <label for="bk-date">DATA</label>
-                <input id="bk-date" name="Data" type="date">
-              </div>
-              <div class="booking-field">
-                <label for="bk-country">PAÍS</label>
-                <input id="bk-country" name="País" type="text" autocomplete="country-name">
-              </div>
-              <div class="booking-field">
-                <label for="bk-city">CIDADE</label>
-                <input id="bk-city" name="Cidade" type="text" autocomplete="address-level2">
-              </div>
-              <div class="booking-field">
-                <label for="bk-state">ESTADO</label>
-                <input id="bk-state" name="Estado" type="text" autocomplete="address-level1">
-              </div>
-              <div class="booking-field booking-field--full">
-                <label for="bk-site">INSTAGRAM / SITE</label>
-                <input id="bk-site" name="Instagram / Site" type="text" autocomplete="url">
-              </div>
-              <div class="booking-field booking-field--full">
-                <label for="bk-message">MENSAGEM</label>
-                <textarea id="bk-message" name="Mensagem" rows="5"></textarea>
-              </div>
-
-              <div class="booking-form__footer">
-                <p class="booking-form__note"><span aria-hidden="true">*</span> campos obrigatórios</p>
-                <button class="hud-btn booking-form__submit" type="submit">
-                  <span class="hud-btn__label" data-submit-label>ENVIAR SOLICITAÇÃO</span><span class="hud-btn__icon" aria-hidden="true">→</span>
-                </button>
-              </div>
-
-              <p class="booking-form__status" data-booking-status role="status" aria-live="polite"></p>
-            </form>
-          </div>
         </div>
+      </section>
 
-      </div>
-    </section>
-
-  </div>
+    </div>
 
   </main>
 
@@ -1640,10 +1790,11 @@
   <footer class="site-footer">
     <div class="site-footer__inner">
       <p class="site-footer__brand">ATOMUZ © 2026</p>
-      <p class="site-footer__tag">PROGRESSIVE PSYTRANCE · ZENONESQUE</p>
+      <p class="site-footer__tag">HYPNOTIC PROGRESSIVE · ZENONESQUE</p>
       <a class="site-footer__top" href="#inicio">VOLTAR AO TOPO <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
 
 </body>
+
 </html>
