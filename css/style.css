@@ -31,11 +31,11 @@
 
   /* Tokens de TEMA (claro = padrão, fiel à referência).
      O tema escuro redefine só estes valores — ver :root[data-theme="dark"] */
-  --c-bg: var(--c-white);
+  --c-bg: #E5E7EB;
   /* fundo da página */
   --c-fg: var(--c-black);
   /* texto de interface */
-  --c-surface: rgba(255, 255, 255, 0.85);
+  --c-surface: rgba(229, 231, 235, 0.85);
   /* interior do botão ENTER */
   --c-text-muted: var(--c-deep);
   /* textos secundários */
@@ -275,7 +275,7 @@ body {
   width: 100vw;
   height: calc(100% + var(--nav-under));
   transform: translateX(-50%);
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(229, 231, 235, 0.9);
   border-bottom: 1px solid rgba(18, 201, 46, 0.18);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
@@ -285,7 +285,7 @@ body {
 }
 
 :root[data-theme="dark"] .nav__backdrop {
-  background: rgba(4, 8, 5, 0.88);
+  background: rgba(31, 41, 55, 0.88);
 }
 
 .is-scrolled .nav__backdrop {
@@ -298,11 +298,11 @@ body {
   .nav__backdrop {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
-    background: rgb(255 255 255 / 0.96);
+    background: rgb(229, 231, 235, 0.96);
   }
 
   :root[data-theme="dark"] .nav__backdrop {
-    background: rgb(4 8 5 / 0.92);
+    background: rgb(31 41 55 / 0.92);
   }
 }
 
