@@ -40,6 +40,8 @@ import { initLazyEmbeds } from './modules/lazy-embeds.js';
 import { createSectionOrbs } from './modules/section-orbs.js';
 import { createSectionSpectrum } from './modules/section-spectrum.js';
 import { createImageWave } from './modules/image-wave.js';
+import { initScrollSpy } from './modules/scroll-spy.js';
+import { createElectricBorders } from './modules/electric-border.js';
 
 const hero = document.querySelector('.hero');
 const stage = document.querySelector('[data-stage]');
@@ -207,6 +209,8 @@ const sectionReveal = createSectionReveal(document.querySelector('.site-sections
 const atomDiagram = createAtomDiagram(document.querySelector('[data-atom-diagram]'));
 // Orbs animados nos cabeçalhos das seções (<canvas data-orb>)
 const sectionOrbs = createSectionOrbs(document.querySelector('.site-sections') || document);
+// Borda elétrica animada apenas em PERFIL DO SISTEMA e PRÓXIMAS DATAS
+const electricBorders = createElectricBorders(document.querySelectorAll('[data-electric-card]'));
 // Espectro de frequências animado nos cabeçalhos (<canvas data-spectrum>)
 const sectionSpectrum = createSectionSpectrum(document.querySelector('.site-sections') || document);
 // O mesmo espectro no centro da navbar (só aparece no celular; no desktop o
@@ -233,6 +237,8 @@ const heroWave = createCodeField([hero], { rippleOnly: true });
 initUpcoming();
 // Idioma antes do formulário (ele lê os textos no idioma atual)
 initI18n();
+// Indicador de seção ativa no menu de navegação (ScrollSpy)
+initScrollSpy();
 // Cópias das fotos da MÍDIA para o loop contínuo: o CSS desliza cada fileira
 // 50 %, então ela precisa estar repetida uma vez. As cópias são só visuais
 // (sem texto alternativo, fora do leitor de tela) e o CSS só as mostra com o
@@ -279,6 +285,7 @@ function applyMotionPreference(reduce) {
     sectionReveal.disable();
     atomDiagram.disable();
     sectionOrbs.disable();
+    electricBorders.disable();
     sectionSpectrum.disable();
     navSpectrum.disable();
     codeField.disable();
@@ -289,6 +296,7 @@ function applyMotionPreference(reduce) {
     sectionReveal.enable();
     atomDiagram.enable();
     sectionOrbs.enable();
+    electricBorders.enable();
     sectionSpectrum.enable();
     navSpectrum.enable();
     codeField.enable();

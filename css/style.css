@@ -114,6 +114,37 @@
   color-scheme: dark;
 }
 
+/* Elevação de superfície nos cards e containers chanfrados no tema escuro:
+   fallback sólido #273549 + vidro translúcido com blur quando suportado.
+   (Inputs/textareas continuam em var(--c-bg) = #1F2937 para profundidade.) */
+:root[data-theme="dark"] :is(.live-upcoming, .project-readout, .agency-card, .booking-panel, .net-card) {
+  --c-panel: #273549;
+}
+
+@supports ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
+  :root[data-theme="dark"] :is(.live-upcoming, .project-readout, .agency-card, .booking-panel, .net-card) {
+    --c-panel: rgba(39, 53, 73, 0.85);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+}
+
+/* Booking no tema escuro: move o fundo translúcido para .booking-panel e
+   desenha os chanfros na borda para o verde antigo não vazar por trás do form */
+:root[data-theme="dark"] .booking-panel {
+  padding: 0;
+  border: 1px solid rgba(18, 201, 46, 0.55);
+  background:
+    linear-gradient(135deg, transparent 15px, rgba(18, 201, 46, 0.55) 15px 16.6px, transparent 16.6px) top left / 24px 24px no-repeat border-box,
+    linear-gradient(315deg, transparent 15px, rgba(18, 201, 46, 0.55) 15px 16.6px, transparent 16.6px) bottom right / 24px 24px no-repeat border-box,
+    var(--c-panel);
+}
+
+:root[data-theme="dark"] .booking-form {
+  background: transparent;
+  clip-path: none;
+}
+
 /* Troca de tema suave (sem animação para quem pede movimento reduzido) */
 @media (prefers-reduced-motion: no-preference) {
 
@@ -732,7 +763,9 @@ body {
   outline-offset: 4px;
 }
 
-.nav__menu a:focus-visible::after {
+.nav__menu a:focus-visible::after,
+.nav__menu a.is-active::after,
+.nav__menu a[aria-current="location"]::after {
   transform: scaleX(1);
 }
 
@@ -766,6 +799,10 @@ body {
     letter-spacing: 0.12em;
     margin-right: -0.12em;
   }
+
+  .nav__menu a::after {
+    right: 0.12em;
+  }
 }
 
 @media (max-width: 380px) {
@@ -776,6 +813,10 @@ body {
   .nav__menu a {
     letter-spacing: 0.08em;
     margin-right: -0.08em;
+  }
+
+  .nav__menu a::after {
+    right: 0.08em;
   }
 }
 
@@ -1301,6 +1342,21 @@ body {
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+/* Português ("ENTRAR" tem 1 letra a mais que "ENTER"): reduz levemente a
+   fonte e reequilibra os recuos para manter folga antes da seta */
+:root:lang(pt) .enter {
+  padding-left: calc(44 * var(--u));
+}
+
+:root:lang(pt) .enter__label {
+  font-size: max(var(--fs-xs), calc(24 * var(--u)));
+  letter-spacing: 0.1em;
+}
+
+:root:lang(pt) .enter__arrow {
+  left: calc(206 * var(--u));
+}
+
 /* Preenchimento do hover: uma barra verde atravessa o botão da esquerda para
    a direita, recortada no mesmo formato chanfrado do contorno (em %, para
    funcionar também no tamanho mobile) */
@@ -1413,6 +1469,7 @@ body {
 .section {
   position: relative;
   padding: clamp(72px, 11vw, 150px) 0;
+  scroll-margin-top: calc(var(--nav-h) + var(--nav-under));
 }
 
 /* Divisor HUD no topo de cada seção: linha fina com marcador chanfrado */
@@ -2622,9 +2679,56 @@ body {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .project-readout {
+  .project-readout,
+  .electric-card--readout {
     max-width: 520px;
   }
+}
+
+/* ---------- Borda elétrica animada (PERFIL DO SISTEMA e PRÓXIMAS DATAS) ---------- */
+.electric-card {
+  position: relative;
+  /* Modo claro: verde mais contrastante e glow contido */
+  --eb-core: #16a34a;
+  --eb-arc: #22c55e;
+  --eb-glow: rgba(22, 163, 74, 0.35);
+  --eb-aura: rgba(34, 197, 94, 0.16);
+  --eb-blur: 5;
+  --eb-core-alpha: 0.92;
+  --eb-arc-alpha: 0.6;
+}
+
+:root[data-theme="dark"] .electric-card {
+  /* Modo escuro: verde neon da marca com glow externo suave */
+  --eb-core: #00ff41;
+  --eb-arc: #5DD62C;
+  --eb-glow: rgba(0, 255, 65, 0.55);
+  --eb-aura: rgba(0, 255, 65, 0.22);
+  --eb-blur: 10;
+  --eb-core-alpha: 0.95;
+  --eb-arc-alpha: 0.65;
+}
+
+.electric-card > .project-readout,
+.electric-card > .live-upcoming {
+  position: relative;
+  z-index: 1;
+}
+
+/* Quando o canvas elétrico está ativo, suaviza a borda estática interna para
+   não dobrar com o traço animado */
+.electric-card.has-electric > .project-readout,
+.electric-card.has-electric > .live-upcoming {
+  border-color: rgba(18, 201, 46, 0.18);
+}
+
+.electric-card__canvas {
+  position: absolute;
+  inset: -22px;
+  width: calc(100% + 44px);
+  height: calc(100% + 44px);
+  z-index: 2;
+  pointer-events: none;
 }
 
 /* ---------- 05 · VISUAL IDENTITY — ATOM ---------- */
@@ -3849,6 +3953,32 @@ html.is-viewing {
   }
 }
 
+/* Mobile (iOS Safari): força o campo DATA a respeitar a largura e altura
+   dos demais inputs sem vazar para a direita da moldura */
+@media (max-width: 760px),
+(max-height: 500px) {
+  .booking-field {
+    min-width: 0;
+  }
+
+  .booking-field input[type="date"] {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: calc(1.4em + 28px);
+    -webkit-appearance: none;
+    appearance: none;
+    text-align: left;
+  }
+
+  .booking-field input[type="date"]::-webkit-date-and-time-value {
+    margin: 0;
+    line-height: 1.4;
+    text-align: left;
+  }
+}
+
 /* ---------- 08 · CONNECT ---------- */
 .net-grid {
   display: grid;
@@ -4214,6 +4344,12 @@ html.is-viewing {
     height: 20px;
   }
 
+  /* Mobile: remove ícones de redes sociais e seus divisores da navbar */
+  .nav__social li:has(.social),
+  .nav__social .nav__divider {
+    display: none;
+  }
+
   /* celulares estreitos: sem os divisores e logo um pouco menor, para os
      ícones, a chave de tema e o idioma não encostarem no logo */
   @media (max-width: 380px) {
@@ -4310,6 +4446,19 @@ html.is-viewing {
   .enter__arrow {
     left: 116px;
     width: 13px;
+  }
+
+  :root:lang(pt) .enter {
+    padding-left: 24px;
+  }
+
+  :root:lang(pt) .enter__label {
+    font-size: 13px;
+    letter-spacing: 0.1em;
+  }
+
+  :root:lang(pt) .enter__arrow {
+    left: 109px;
   }
 }
 

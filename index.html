@@ -49,7 +49,7 @@
 
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 
-  <link rel="stylesheet" href="css/style.css?v=2d46a917">
+  <link rel="stylesheet" href="css/style.css?v=6f0d6ef1">
 
   <!-- ===== JAVASCRIPT =====
     BIBLIOTECAS (módulos ES via importmap, versões minificadas)
@@ -76,9 +76,10 @@
         "./js/modules/circuit-system.js": "./js/modules/circuit-system.js?v=b6c32a80",
         "./js/modules/code-field.js": "./js/modules/code-field.js?v=cbc1f7dd",
         "./js/modules/depth-layers.js": "./js/modules/depth-layers.js?v=54ad5562",
+        "./js/modules/electric-border.js": "./js/modules/electric-border.js?v=7e281829",
         "./js/modules/enter-transition.js": "./js/modules/enter-transition.js?v=5840edcf",
         "./js/modules/hud-system.js": "./js/modules/hud-system.js?v=ed468414",
-        "./js/modules/i18n.js": "./js/modules/i18n.js?v=344f235c",
+        "./js/modules/i18n.js": "./js/modules/i18n.js?v=4fd6fd5f",
         "./js/modules/image-wave.js": "./js/modules/image-wave.js?v=855420e9",
         "./js/modules/intro-sequence.js": "./js/modules/intro-sequence.js?v=3821b317",
         "./js/modules/lazy-embeds.js": "./js/modules/lazy-embeds.js?v=67e5f021",
@@ -87,12 +88,13 @@
         "./js/modules/media-viewer.js": "./js/modules/media-viewer.js?v=9553b598",
         "./js/modules/particle-field.js": "./js/modules/particle-field.js?v=888e0e8d",
         "./js/modules/particle-webgl.js": "./js/modules/particle-webgl.js?v=a1584689",
+        "./js/modules/scroll-spy.js": "./js/modules/scroll-spy.js?v=13cd0938",
         "./js/modules/section-orbs.js": "./js/modules/section-orbs.js?v=e6a6d760",
         "./js/modules/section-reveal.js": "./js/modules/section-reveal.js?v=2387fcad",
         "./js/modules/section-spectrum.js": "./js/modules/section-spectrum.js?v=f6606246",
         "./js/modules/ticket-picker.js": "./js/modules/ticket-picker.js?v=561747f8",
         "./js/modules/upcoming.js": "./js/modules/upcoming.js?v=e8affb60",
-        "./js/script.js": "./js/script.js?v=267b065d",
+        "./js/script.js": "./js/script.js?v=e4b79601",
         "./js/utils/random.js": "./js/utils/random.js?v=296157a1",
         "./js/utils/svg.js": "./js/utils/svg.js?v=6b6d900b",
         "./js/vendor/thinking-orbs.js": "./js/vendor/thinking-orbs.js?v=429ddd79"
@@ -101,7 +103,7 @@
   </script>
 
   <!-- Pré-carrega os módulos locais em paralelo (evita a "cascata" de imports) -->
-  <link rel="modulepreload" href="js/script.js?v=267b065d">
+  <link rel="modulepreload" href="js/script.js?v=e4b79601">
   <link rel="modulepreload" href="js/core/loop.js?v=078b6124">
   <link rel="modulepreload" href="js/core/motion.js?v=19092605">
   <link rel="modulepreload" href="js/core/interaction.js?v=8762fc9a">
@@ -122,7 +124,7 @@
   <link rel="modulepreload" href="js/modules/atom-diagram.js?v=00d131f4">
   <link rel="modulepreload" href="js/modules/booking-form.js?v=23349b3a">
   <link rel="modulepreload" href="js/modules/code-field.js?v=cbc1f7dd">
-  <link rel="modulepreload" href="js/modules/i18n.js?v=344f235c">
+  <link rel="modulepreload" href="js/modules/i18n.js?v=4fd6fd5f">
   <link rel="modulepreload" href="js/modules/media-viewer.js?v=9553b598">
   <link rel="modulepreload" href="js/modules/lazy-embeds.js?v=67e5f021">
   <link rel="modulepreload" href="js/modules/ticket-picker.js?v=561747f8">
@@ -212,7 +214,7 @@
     })();
   </script>
 
-  <script type="module" src="js/script.js?v=267b065d"></script>
+  <script type="module" src="js/script.js?v=e4b79601"></script>
 
   <!-- Dados estruturados (schema.org): dizem ao Google que o site é de um artista musical -->
   <script type="application/ld+json">
@@ -761,7 +763,7 @@
                 <path class="enter__trace" pathLength="100"
                   d="M10 1.5 H102 L106 5.5 H322 L340.5 24 V78 L326 92.5 H232 L227 88.5 H17 L1.5 72 V10 Z" />
               </svg>
-              <span class="enter__label">ENTER</span>
+              <span class="enter__label">ENTRAR</span>
               <svg class="enter__arrow" viewBox="0 0 24 20" aria-hidden="true">
                 <path d="M2 10 H21 M13.5 2.5 L21 10 L13.5 17.5" />
               </svg>
@@ -828,37 +830,39 @@
             </div>
 
             <!-- Ficha técnica no formato de leitura de instrumento -->
-            <aside class="project-readout" aria-label="Ficha do projeto" data-reveal>
-              <p class="project-readout__title">
-                <!-- Sinal de radar (mesmo ícone de "PRÓXIMAS DATAS", seção 05) -->
-                <span class="live-upcoming__signal" aria-hidden="true"></span>
-                PERFIL DO SISTEMA
-              </p>
-              <dl class="project-readout__list">
-                <div>
-                  <dt>PROJETO</dt>
-                  <dd>ATOMUZ</dd>
-                </div>
-                <div>
-                  <dt>ARTISTA</dt>
-                  <dd>Luiz Felipe</dd>
-                </div>
-                <div>
-                  <dt>ORIGEM</dt>
-                  <dd>Pernambuco · Brasil</dd>
-                </div>
-                <div>
-                  <dt>ESTILO</dt>
-                  <dd>Progressivo Hipnótico · Zenonesque</dd>
-                </div>
-              </dl>
-              <p class="project-readout__signal">
-                <!-- Orb animado (thinking-orbs, estado "connecting"): js/modules/section-orbs.js -->
-                <canvas class="project-readout__orb" data-orb="connecting" data-orb-size="64" width="64" height="64"
-                  aria-hidden="true"></canvas>
-                Experiência sônica do mundo quântico
-              </p>
-            </aside>
+            <div class="electric-card electric-card--readout" data-electric-card data-reveal>
+              <aside class="project-readout" aria-label="Ficha do projeto">
+                <p class="project-readout__title">
+                  <!-- Sinal de radar (mesmo ícone de "PRÓXIMAS DATAS", seção 05) -->
+                  <span class="live-upcoming__signal" aria-hidden="true"></span>
+                  PERFIL DO SISTEMA
+                </p>
+                <dl class="project-readout__list">
+                  <div>
+                    <dt>PROJETO</dt>
+                    <dd>ATOMUZ</dd>
+                  </div>
+                  <div>
+                    <dt>ARTISTA</dt>
+                    <dd>Luiz Felipe</dd>
+                  </div>
+                  <div>
+                    <dt>ORIGEM</dt>
+                    <dd>Pernambuco · Brasil</dd>
+                  </div>
+                  <div>
+                    <dt>ESTILO</dt>
+                    <dd>Progressivo Hipnótico · Zenonesque</dd>
+                  </div>
+                </dl>
+                <p class="project-readout__signal">
+                  <!-- Orb animado (thinking-orbs, estado "connecting"): js/modules/section-orbs.js -->
+                  <canvas class="project-readout__orb" data-orb="connecting" data-orb-size="64" width="64" height="64"
+                    aria-hidden="true"></canvas>
+                  Experiência sônica do mundo quântico
+                </p>
+              </aside>
+            </div>
           </div>
 
           <!-- Raves em que o ATOMUZ se apresentou (circuito de nós, na ordem informada) -->
@@ -1139,40 +1143,42 @@
              os elementos com data-upcoming-event saem e entra o aviso guardado no
              <template data-upcoming-empty>. Para um evento novo, troque os dados e
              a data de término; para tirar o evento de vez, deixe só o aviso. -->
-          <div class="live-upcoming" data-reveal data-upcoming-ends="2026-11-29T18:00:00-03:00">
-            <div class="live-upcoming__status">
-              <span class="live-upcoming__signal" aria-hidden="true"></span>
-              <h3 class="live-block-title">PRÓXIMAS DATAS</h3>
+          <div class="electric-card electric-card--upcoming" data-electric-card data-reveal>
+            <div class="live-upcoming" data-upcoming-ends="2026-11-29T18:00:00-03:00">
+              <div class="live-upcoming__status">
+                <span class="live-upcoming__signal" aria-hidden="true"></span>
+                <h3 class="live-block-title">PRÓXIMAS DATAS</h3>
+              </div>
+              <div class="live-upcoming__event" data-upcoming-event>
+                <p class="live-upcoming__name">Bifrost Open Air</p>
+                <ul class="live-upcoming__meta">
+                  <li><span class="live-upcoming__key">DATA</span> <time datetime="2026-11-28T22:00">28.11.2026</time>
+                  </li>
+                  <li><span class="live-upcoming__key">HORA</span> 22:00</li>
+                  <li><span class="live-upcoming__key">LOCAL</span> Recanto da Natureza · Recife – PE</li>
+                </ul>
+              </div>
+              <div class="live-upcoming__actions" data-upcoming-event>
+                <!-- Abre a janelinha com as duas formas de comprar (js/modules/ticket-picker.js) -->
+                <button class="hud-btn" type="button" data-tickets-open aria-haspopup="dialog"
+                  aria-controls="tickets-dialog">
+                  <span class="hud-btn__label">INGRESSOS</span><span class="hud-btn__icon" aria-hidden="true">↗</span>
+                </button>
+                <a class="hud-btn hud-btn--ghost" href="https://www.instagram.com/bifrostopenair/" target="_blank"
+                  rel="noopener noreferrer" aria-label="Instagram da Bifrost Open Air (abre em nova aba)">
+                  <span class="hud-btn__label">INSTAGRAM</span><span class="hud-btn__icon" aria-hidden="true">↗</span>
+                </a>
+              </div>
+              <!-- Aviso de "sem datas" (o mesmo de antes do evento), usado quando a data passa -->
+              <template data-upcoming-empty>
+                <p class="live-upcoming__text">Nenhuma data anunciada no momento. As novas apresentações são divulgadas
+                  primeiro no Instagram.</p>
+                <a class="hud-btn hud-btn--ghost" href="https://www.instagram.com/atomuz_/" target="_blank"
+                  rel="noopener noreferrer" aria-label="Acompanhar ATOMUZ no Instagram (abre em nova aba)">
+                  <span class="hud-btn__label">ACOMPANHAR</span><span class="hud-btn__icon" aria-hidden="true">↗</span>
+                </a>
+              </template>
             </div>
-            <div class="live-upcoming__event" data-upcoming-event>
-              <p class="live-upcoming__name">Bifrost Open Air</p>
-              <ul class="live-upcoming__meta">
-                <li><span class="live-upcoming__key">DATA</span> <time datetime="2026-11-28T22:00">28.11.2026</time>
-                </li>
-                <li><span class="live-upcoming__key">HORA</span> 22:00</li>
-                <li><span class="live-upcoming__key">LOCAL</span> Recanto da Natureza · Recife – PE</li>
-              </ul>
-            </div>
-            <div class="live-upcoming__actions" data-upcoming-event>
-              <!-- Abre a janelinha com as duas formas de comprar (js/modules/ticket-picker.js) -->
-              <button class="hud-btn" type="button" data-tickets-open aria-haspopup="dialog"
-                aria-controls="tickets-dialog">
-                <span class="hud-btn__label">INGRESSOS</span><span class="hud-btn__icon" aria-hidden="true">↗</span>
-              </button>
-              <a class="hud-btn hud-btn--ghost" href="https://www.instagram.com/bifrostopenair/" target="_blank"
-                rel="noopener noreferrer" aria-label="Instagram da Bifrost Open Air (abre em nova aba)">
-                <span class="hud-btn__label">INSTAGRAM</span><span class="hud-btn__icon" aria-hidden="true">↗</span>
-              </a>
-            </div>
-            <!-- Aviso de "sem datas" (o mesmo de antes do evento), usado quando a data passa -->
-            <template data-upcoming-empty>
-              <p class="live-upcoming__text">Nenhuma data anunciada no momento. As novas apresentações são divulgadas
-                primeiro no Instagram.</p>
-              <a class="hud-btn hud-btn--ghost" href="https://www.instagram.com/atomuz_/" target="_blank"
-                rel="noopener noreferrer" aria-label="Acompanhar ATOMUZ no Instagram (abre em nova aba)">
-                <span class="hud-btn__label">ACOMPANHAR</span><span class="hud-btn__icon" aria-hidden="true">↗</span>
-              </a>
-            </template>
           </div>
 
           <!-- Janelinha de ingressos: o visitante escolhe WhatsApp (sem taxa) ou Sympla -->
