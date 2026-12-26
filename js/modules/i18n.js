@@ -19,6 +19,7 @@
 const EN = {
   // Navegação e Hero
   'Pular introdução': 'Skip intro',
+  'ENTRAR': 'ENTER',
   'ROLE PARA EXPLORAR': 'SCROLL TO EXPLORE',
   'MÚSICA': 'MUSIC',
   'AO VIVO': 'LIVE',
