@@ -24,9 +24,19 @@ export function initBookingForm(form) {
   // https://formsubmit.co/<destino>  →  https://formsubmit.co/ajax/<destino>
   const endpoint = form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
 
-  function setStatus(type, html) {
+  // textContent grava só texto: nada do que chega aqui vira HTML na página
+  function setStatus(type, text) {
     status.className = `booking-form__status${type ? ` is-${type}` : ''}`;
-    status.innerHTML = html;
+    status.textContent = text;
+  }
+
+  // Mensagem de erro com o e-mail clicável no fim
+  function setErrorStatus() {
+    const link = document.createElement('a');
+    link.href = `mailto:${BOOKING_EMAIL}`;
+    link.textContent = BOOKING_EMAIL;
+    setStatus('error', `${t('Não foi possível enviar agora. Tente de novo ou escreva para')} `);
+    status.append(link, '.');
   }
 
   form.addEventListener('submit', async (event) => {
@@ -56,7 +66,7 @@ export function initBookingForm(form) {
       setStatus('success', t('Solicitação enviada! Obrigado — a resposta chega no e-mail informado.'));
     } catch (error) {
       console.warn('[ATOMUZ] Falha no envio do booking:', error);
-      setStatus('error', `${t('Não foi possível enviar agora. Tente de novo ou escreva para')} <a href="mailto:${BOOKING_EMAIL}">${BOOKING_EMAIL}</a>.`);
+      setErrorStatus();
     } finally {
       button.disabled = false;
       if (label) label.textContent = idleLabel();
