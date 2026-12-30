@@ -2722,6 +2722,19 @@ body {
   border-color: rgba(18, 201, 46, 0.18);
 }
 
+/* Modo claro: o chanfro também é desenhado no próprio fundo. Ao voltar do tema
+   escuro (que usa backdrop-filter), o Safari do iPhone pode perder o clip-path
+   do card, e o fundo sobrava como um triângulo claro nos dois cantos cortados.
+   0.7071 = cos 45°: converte o corte medido no lado para a diagonal. */
+:root:not([data-theme="dark"]) .electric-card.has-electric > :is(.project-readout, .live-upcoming) {
+  --cut-diag: calc(var(--cut) * 0.7071);
+  border-color: transparent;
+  background: linear-gradient(135deg,
+      transparent var(--cut-diag),
+      var(--c-panel) var(--cut-diag) calc(100% - var(--cut-diag)),
+      transparent calc(100% - var(--cut-diag))) border-box;
+}
+
 .electric-card__canvas {
   position: absolute;
   inset: -22px;
