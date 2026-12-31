@@ -83,6 +83,101 @@ function initDateField(input, native, button, onPick) {
   });
 }
 
+/* ---------- Telefone: +000 (000) 00000-0000 ----------
+   O tamanho do código do país varia: 1 dígito (1 e 7), 2 dígitos (lista
+   abaixo) ou 3 (todos os outros). Nenhum código é começo de outro, por isso
+   dá para separar o código do resto do número enquanto a pessoa digita. */
+const TWO_DIGIT_CODES = new Set(('20 27 30 31 32 33 34 36 39 40 41 43 44 45 46 47 48 49 51 52 53 54 55 56 57 58 '
+  + '60 61 62 63 64 65 66 81 82 84 86 90 91 92 93 94 95 98').split(' '));
+
+/** Separa o texto em código do país e número nacional (só dígitos).
+    Sem "+", o código fica vazio: ainda não dá para saber o país. */
+function parsePhone(text) {
+  const plus = text.lastIndexOf('+');   // digitar "+" recomeça com outro país
+  let digits = text.slice(plus + 1).replace(/\D/g, '');
+  let international = plus >= 0;
+  if (!international) {
+    if (digits.startsWith('00')) {             // 00 = prefixo internacional
+      digits = digits.slice(2);
+      international = true;
+    } else {
+      digits = digits.replace(/^0(?=\d)/, '');  // 081 → 81
+      international = digits.length > 11;       // longo demais para não ter código
+    }
+  }
+  if (!international) return { international, code: '', number: digits };
+
+  const size = /^[17]/.test(digits) ? 1 : TWO_DIGIT_CODES.has(digits.slice(0, 2)) ? 2 : 3;
+  const code = digits.slice(0, size);
+  let number = digits.slice(size);
+  if (code === '55') number = number.replace(/^0/, '').slice(0, 11);
+  else number = number.slice(0, code === '1' ? 10 : 15 - code.length);
+  return { international, code, number };
+}
+
+/** Os separadores só entram quando há dígito depois deles, para o apagar não travar. */
+function formatPhone(text) {
+  const { international, code, number } = parsePhone(text);
+  // DDD do Brasil: sempre 2 dígitos; outros países: até 3. Sem código, segue o Brasil
+  const brazilian = code === '55' || !international;
+  const areaSize = brazilian ? 2 : 3;
+  const area = number.slice(0, areaSize);
+  const rest = number.slice(areaSize);
+  // Brasil: celular 00000-0000 e fixo 0000-0000; outros países: 000-0000…
+  const split = !brazilian ? 3 : rest.startsWith('9') ? 5 : 4;
+  let out = international ? `+${code}` : '';
+  if (area) out += `${out && ' '}(${area}`;
+  if (rest) out += `) ${rest.slice(0, split)}`;
+  if (rest.length > split) out += `-${rest.slice(split)}`;
+  return out;
+}
+
+const BR_MOBILE = /^[1-9]{2}9\d{8}$/;
+const BR_LANDLINE = /^[1-9]{2}[2-8]\d{7}$/;
+
+function findPhoneError(text) {
+  const { international, code, number } = parsePhone(text);
+  const valid = code === '55' ? BR_MOBILE.test(number) || BR_LANDLINE.test(number)
+    : code === '1' ? number.length === 10
+      : number.length >= 6 && code.length + number.length >= 8;
+  if (!international && number.length >= 10) return 'Inclua o código do país. Exemplo: +55 (81) 99999-9999';
+  return valid && international ? '' : 'Número incompleto ou inválido. Confira o código do país e o DDD.';
+}
+
+/** Máscara do telefone. Devolve a função que conclui o número (ao sair ou enviar). */
+function initPhoneField(input, country) {
+  const countDigits = (text) => text.replace(/\D/g, '').length;
+
+  input.addEventListener('input', (event) => {
+    if (!input.value.trim()) return;
+    // guarda quantos dígitos ficam depois do cursor, para ele não pular
+    const after = countDigits(input.value.slice(input.selectionStart));
+    input.value = formatPhone(input.value);
+    let caret = input.value.length;
+    while (caret > 1 && countDigits(input.value.slice(caret)) < after) caret -= 1;
+    // apagando: pula os separadores, para o próximo toque alcançar um dígito
+    if (event.inputType === 'deleteContentBackward') {
+      while (caret > 1 && /\D/.test(input.value[caret - 1])) caret -= 1;
+    }
+    input.setSelectionRange(caret, caret);
+  });
+
+  function finish() {
+    const { international, number } = parsePhone(input.value);
+    if (!number) {
+      input.value = '';   // só o "+" ou o código, sem número: conta como vazio
+      return;
+    }
+    // Sem código, o +55 só entra se o número for do Brasil: celular (DDD + 9
+    // dígitos começando em 9) ou, com o país Brasil escolhido, também fixo
+    const home = country.value === HOME_COUNTRY;
+    const brazilian = (BR_MOBILE.test(number) && (home || !country.value)) || (BR_LANDLINE.test(number) && home);
+    if (!international && brazilian) input.value = formatPhone(`+55${number}`);
+  }
+  input.addEventListener('blur', finish);
+  return finish;
+}
+
 export function initBookingForm(form) {
   if (!form) return;
   const status = form.querySelector('[data-booking-status]');
@@ -100,6 +195,7 @@ export function initBookingForm(form) {
   /* ---------- Validação: mensagem embaixo de cada campo ---------- */
   form.noValidate = true;   // troca os balões do navegador pelas mensagens próprias
   const date = form.querySelector('#bk-date');
+  const phone = form.querySelector('#bk-whatsapp');
   const country = form.querySelector('#bk-country');
   const state = form.querySelector('#bk-state');
   const region = form.querySelector('#bk-region');
@@ -124,6 +220,7 @@ export function initBookingForm(form) {
       return 'Preencha este campo.';
     }
     if (field.type === 'email' && !field.validity.valid) return 'E-mail inválido. Exemplo: nome@dominio.com';
+    if (field === phone) return findPhoneError(value);
     if (field === date) {
       const parsed = parseDate(value);
       if (!parsed) return 'Data inválida. Use o formato DD/MM/AAAA.';
@@ -148,11 +245,15 @@ export function initBookingForm(form) {
 
   const validate = (field) => showError(field, findError(field));
 
+  // antes dos avisos abaixo: eles leem o número já formatado
+  const finishPhone = initPhoneField(phone, country);
+
   for (const field of fields) {
     // Ao sair do campo: avisa se o que foi digitado está errado. Campo vazio
     // só vira erro depois da tentativa de envio.
     field.addEventListener('blur', () => {
-      if (field.value.trim() || form.classList.contains('was-submitted')) validate(field);
+      const hasError = errors.get(field).message !== '';
+      if (field.value.trim() || hasError || form.classList.contains('was-submitted')) validate(field);
     });
     // Enquanto corrige: o erro some assim que o valor fica certo
     const recheck = () => { if (errors.get(field).message && !findError(field)) showError(field, ''); };
@@ -180,7 +281,11 @@ export function initBookingForm(form) {
 
   fillCountries(country);
   syncState();
-  country.addEventListener('change', syncState);
+  country.addEventListener('change', () => {
+    syncState();
+    finishPhone();   // o país escolhido pode completar o código do telefone
+    if (phone.value) validate(phone);
+  });
   document.addEventListener('atomuz:langchange', () => {
     fillCountries(country);
     state.options[0].textContent = t(state.disabled ? 'Escolha o país primeiro' : 'Selecione o estado');
@@ -208,6 +313,7 @@ export function initBookingForm(form) {
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     form.classList.add('was-submitted');
+    finishPhone();
     const invalid = fields.filter((field) => !validate(field));
     if (invalid.length) {
       setStatus('', '');

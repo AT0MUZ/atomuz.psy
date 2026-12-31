@@ -163,6 +163,10 @@ const EN = {
   'campos obrigatórios': 'required fields',
   'DD/MM/AAAA': 'DD/MM/YYYY',
   'Abrir calendário': 'Open calendar',
+  'Ex.: +55 (81) 99999-9999': 'E.g. +1 (305) 555-0123',
+  'Inclua o código do país. Exemplo: +55 (81) 99999-9999': 'Include the country code. Example: +1 (305) 555-0123',
+  'Número incompleto ou inválido. Confira o código do país e o DDD.':
+    'Incomplete or invalid number. Check the country and area codes.',
   'Selecione o país': 'Select the country',
   'Outro país': 'Other country',
   'Selecione o estado': 'Select the state',
