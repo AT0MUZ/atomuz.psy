@@ -121,7 +121,7 @@ assets/
 | Cores da identidade | variáveis no topo de `css/style.css` (`--c-neon`, `--c-tech`…) e `PALETTE` em `js/config.js` |
 | Tema escuro / claro | tokens `--c-bg`, `--c-fg`, `--c-surface`… em `:root[data-theme="dark"]` (`css/style.css`); lógica no script embutido no `<head>` do `index.html` |
 | Textos em inglês | dicionário `EN` em `js/modules/i18n.js` (linha `'português': 'english'`) |
-| Logotipo | atributo `d` de `#wm-path` em `index.html` (já é o logo oficial vetorizado) |
+| Logotipo | atributo `d` de `#wm-path` em `index.html` (logo oficial de dezembro de 2026, traçado de `nome.svg` do pacote da marca). Se mudar, ajuste também o núcleo (776,5, 1009) em `index.html`, `interaction.js`, `depth-layers.js` e `particle-webgl.js`, e os pontos das faíscas em `logo-energy.js` |
 | Manifesto | `<p class="manifesto">` em `index.html` |
 | Links das redes | `nav__social` (navbar) e seção `#connect` em `index.html` |
 | Datas e ingressos | seção `#live` e `<dialog id="tickets-dialog">` em `index.html` |

@@ -900,9 +900,9 @@ body {
   will-change: transform;
 }
 
-/* O grupo do logo escala em torno do centro do logotipo (1023, 1011) */
+/* O grupo do logo escala em torno do centro do logotipo (1023, 1005) */
 .stage-logo {
-  transform-origin: 49.95% 54.56%;
+  transform-origin: 49.95% 53.89%;
   will-change: transform, opacity;
 }
 

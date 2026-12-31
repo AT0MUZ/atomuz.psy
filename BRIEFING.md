@@ -262,7 +262,7 @@ Não apenas recortar a versão desktop: adaptar a composição preservando a est
 - Utilizar degradês roxos/azuis ou background escuro.
 - Substituir ondas de partículas por animação genérica.
 - Utilizar glitch excessivo.
-- Mudar o conceito geométrico do logotipo.
+- Mudar o desenho da logo oficial (`ATOMUZ-pacote-da-marca/`, dezembro de 2026), que substitui a da imagem de referência.
 - Remover circuitos ou órbitas.
 - Adicionar decoração desconexa ou cartões de dashboard.
 - Comprometer legibilidade por causa das animações.

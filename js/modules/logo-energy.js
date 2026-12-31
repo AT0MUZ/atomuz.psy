@@ -14,20 +14,20 @@ import { intro } from '../core/state.js';
 
 /** Junções e vértices das letras (coordenadas da referência). */
 const SPARK_POINTS = [
-  [308, 937],   // topo do A
-  [308, 1047],  // ponto do A
-  [425, 955],   // ponta esquerda da barra do T
-  [668, 955],   // ponta direita da barra do T
-  [700, 1010],  // lateral do O
-  [955, 1010],  // lateral do O
-  [1000, 945],  // topo esquerdo do M
-  [1255, 945],  // topo direito do M
-  [1126, 1066], // ponto do M
-  [1430, 1010], // ponto do U
-  [1600, 955],  // canto do Z
-  [1845, 955],  // canto do Z
-  [1600, 1070], // base do Z
-  [1845, 1070], // base do Z
+  [296, 940],   // topo do A
+  [296, 1043],  // ponto do A
+  [410, 955],   // ponta esquerda da barra do T
+  [618, 955],   // ponta direita do T
+  [668, 1009],  // lateral esquerda do O
+  [885, 1009],  // lateral direita do O
+  [1030, 947],  // topo esquerdo do M
+  [1236, 947],  // topo direito do M
+  [1133, 964],  // ponto do M
+  [1492, 1009], // ponto do U
+  [1662, 955],  // canto do Z
+  [1845, 960],  // canto do Z
+  [1662, 1063], // base do Z
+  [1843, 1063], // base do Z
 ];
 
 const SPARK_COUNT = 3;
@@ -48,11 +48,11 @@ export function createLogoEnergy(svg, interaction) {
   if (!layer || !source) return { update() {}, reset() {} };
 
   /* ---------- 1. Pulsos no contorno ----------
-     O path do logo tem vários contornos (letras, o miolo do O e os
-     pontinhos). Cada contorno de letra vira um <path> próprio com um traço
+     O path do logo tem vários contornos (as peças de cada letra e os
+     pontinhos). Cada peça de letra vira um <path> próprio com um traço
      curto (dash) que circula por ele; os pontinhos (contornos curtos) ficam
      de fora — um pulso neles pareceria só uma piscada. */
-  const MIN_CONTOUR = 300;
+  const MIN_CONTOUR = 200;
   const contours = source.getAttribute('d').split(/(?=M)/).map((s) => s.trim()).filter(Boolean);
   const pulses = contours.map((d, i) => {
     const core = svgEl('path', { d, class: 'logo-pulse' });
