@@ -54,7 +54,7 @@
 
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 
-  <link rel="stylesheet" href="css/style.css?v=5bc678bd">
+  <link rel="stylesheet" href="css/style.css?v=c08fffe5">
 
   <!-- ===== JAVASCRIPT =====
     BIBLIOTECAS (módulos ES via importmap, versões minificadas)
@@ -77,14 +77,14 @@
         "./js/core/state.js": "./js/core/state.js?v=e9f4355a",
         "./js/modules/atom-diagram.js": "./js/modules/atom-diagram.js?v=00d131f4",
         "./js/modules/atom-system.js": "./js/modules/atom-system.js?v=07651ddc",
-        "./js/modules/booking-form.js": "./js/modules/booking-form.js?v=7e212159",
+        "./js/modules/booking-form.js": "./js/modules/booking-form.js?v=a81217a5",
         "./js/modules/circuit-system.js": "./js/modules/circuit-system.js?v=b6c32a80",
         "./js/modules/code-field.js": "./js/modules/code-field.js?v=cbc1f7dd",
         "./js/modules/depth-layers.js": "./js/modules/depth-layers.js?v=54ad5562",
         "./js/modules/electric-border.js": "./js/modules/electric-border.js?v=7e281829",
         "./js/modules/enter-transition.js": "./js/modules/enter-transition.js?v=5840edcf",
         "./js/modules/hud-system.js": "./js/modules/hud-system.js?v=ed468414",
-        "./js/modules/i18n.js": "./js/modules/i18n.js?v=c8b70150",
+        "./js/modules/i18n.js": "./js/modules/i18n.js?v=b2002f39",
         "./js/modules/image-wave.js": "./js/modules/image-wave.js?v=855420e9",
         "./js/modules/intro-sequence.js": "./js/modules/intro-sequence.js?v=3821b317",
         "./js/modules/lazy-embeds.js": "./js/modules/lazy-embeds.js?v=67e5f021",
@@ -127,9 +127,9 @@
   <link rel="modulepreload" href="js/modules/enter-transition.js?v=5840edcf">
   <link rel="modulepreload" href="js/modules/section-reveal.js?v=2387fcad">
   <link rel="modulepreload" href="js/modules/atom-diagram.js?v=00d131f4">
-  <link rel="modulepreload" href="js/modules/booking-form.js?v=7e212159">
+  <link rel="modulepreload" href="js/modules/booking-form.js?v=a81217a5">
   <link rel="modulepreload" href="js/modules/code-field.js?v=cbc1f7dd">
-  <link rel="modulepreload" href="js/modules/i18n.js?v=c8b70150">
+  <link rel="modulepreload" href="js/modules/i18n.js?v=b2002f39">
   <link rel="modulepreload" href="js/modules/media-viewer.js?v=9553b598">
   <link rel="modulepreload" href="js/modules/lazy-embeds.js?v=67e5f021">
   <link rel="modulepreload" href="js/modules/ticket-picker.js?v=561747f8">
@@ -1763,21 +1763,70 @@
                   <label for="bk-event">NOME DO EVENTO</label>
                   <input id="bk-event" name="Nome Do Evento" type="text">
                 </div>
+                <!-- Data: campo de texto com máscara (o type="date" não aceita placeholder).
+                   O botão abre o calendário do navegador; só o texto é enviado. -->
                 <div class="booking-field">
                   <label for="bk-date">DATA</label>
-                  <input id="bk-date" name="Data" type="date">
+                  <div class="booking-date">
+                    <input id="bk-date" name="Data" type="text" inputmode="numeric" maxlength="10"
+                      placeholder="DD/MM/AAAA" autocomplete="off">
+                    <input class="booking-date__native" type="date" data-date-native tabindex="-1" aria-hidden="true">
+                    <button class="booking-date__button" type="button" data-date-button aria-label="Abrir calendário" hidden>
+                      <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor"
+                        stroke-width="1.4" aria-hidden="true">
+                        <path d="M2.5 4.5h15v13h-15zM2.5 8.5h15M6.5 2v4M13.5 2v4" />
+                      </svg>
+                    </button>
+                  </div>
                 </div>
+                <!-- País: a lista completa é montada em js/modules/booking-form.js -->
                 <div class="booking-field">
                   <label for="bk-country">PAÍS</label>
-                  <input id="bk-country" name="País" type="text" autocomplete="country-name">
+                  <select id="bk-country" name="País" autocomplete="country-name">
+                    <option value="">Selecione o país</option>
+                    <option>Brasil</option>
+                    <option value="Outro">Outro país</option>
+                  </select>
+                </div>
+                <!-- Estado: lista para o Brasil; nos outros países o JS mostra o campo de texto -->
+                <div class="booking-field">
+                  <label for="bk-state">ESTADO</label>
+                  <select id="bk-state" name="Estado" autocomplete="address-level1">
+                    <option value="">Selecione o estado</option>
+                    <option>Acre</option>
+                    <option>Alagoas</option>
+                    <option>Amapá</option>
+                    <option>Amazonas</option>
+                    <option>Bahia</option>
+                    <option>Ceará</option>
+                    <option>Distrito Federal</option>
+                    <option>Espírito Santo</option>
+                    <option>Goiás</option>
+                    <option>Maranhão</option>
+                    <option>Mato Grosso</option>
+                    <option>Mato Grosso do Sul</option>
+                    <option>Minas Gerais</option>
+                    <option>Pará</option>
+                    <option>Paraíba</option>
+                    <option>Paraná</option>
+                    <option>Pernambuco</option>
+                    <option>Piauí</option>
+                    <option>Rio de Janeiro</option>
+                    <option>Rio Grande do Norte</option>
+                    <option>Rio Grande do Sul</option>
+                    <option>Rondônia</option>
+                    <option>Roraima</option>
+                    <option>Santa Catarina</option>
+                    <option>São Paulo</option>
+                    <option>Sergipe</option>
+                    <option>Tocantins</option>
+                  </select>
+                  <input id="bk-region" name="Estado" type="text" placeholder="Estado, província ou região"
+                    autocomplete="address-level1" disabled hidden>
                 </div>
                 <div class="booking-field">
                   <label for="bk-city">CIDADE</label>
                   <input id="bk-city" name="Cidade" type="text" autocomplete="address-level2">
-                </div>
-                <div class="booking-field">
-                  <label for="bk-state">ESTADO</label>
-                  <input id="bk-state" name="Estado" type="text" autocomplete="address-level1">
                 </div>
                 <div class="booking-field booking-field--full">
                   <label for="bk-site">INSTAGRAM / SITE</label>

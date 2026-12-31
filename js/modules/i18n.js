@@ -2,7 +2,7 @@
    IDIOMA (português ⇄ inglês)
    -------------------------------------------------------------------------
    O HTML é escrito em português. Ao iniciar, este módulo percorre a página
-   e guarda cada texto (e os atributos aria-label, alt e title) que tem
+   e guarda cada texto (e os atributos aria-label, alt, title e placeholder) que tem
    tradução no dicionário abaixo — a chave é o texto em português, com os
    espaços normalizados. Trocar o idioma só troca esses textos de lugar;
    voltar ao português restaura o original.
@@ -162,6 +162,19 @@ const EN = {
   'INSTAGRAM / SITE': 'INSTAGRAM / WEBSITE',
   'MENSAGEM': 'MESSAGE',
   'campos obrigatórios': 'required fields',
+  'DD/MM/AAAA': 'DD/MM/YYYY',
+  'Abrir calendário': 'Open calendar',
+  'Selecione o país': 'Select the country',
+  'Outro país': 'Other country',
+  'Selecione o estado': 'Select the state',
+  'Escolha o país primeiro': 'Choose the country first',
+  'Estado, província ou região': 'State, province or region',
+  'Preencha este campo.': 'Please fill in this field.',
+  'Informe seu nome completo.': 'Please enter your full name.',
+  'Informe seu e-mail.': 'Please enter your e-mail.',
+  'E-mail inválido. Exemplo: nome@dominio.com': 'Invalid e-mail. Example: name@domain.com',
+  'Data inválida. Use o formato DD/MM/AAAA.': 'Invalid date. Use the DD/MM/YYYY format.',
+  'Escolha uma data a partir de hoje.': 'Choose today or a later date.',
   'ENVIAR SOLICITAÇÃO': 'SEND REQUEST',
   'ENVIANDO…': 'SENDING…',
   'Solicitação enviada! Valeu pelo convite, te respondo por e-mail assim que puder.':
@@ -181,7 +194,7 @@ const TOGGLE_LABEL = {
   pt: { label: 'Mudar o idioma para inglês', title: 'English' },
   en: { label: 'Switch language to Portuguese', title: 'Português' },
 };
-const ATTRS = ['aria-label', 'alt', 'title'];
+const ATTRS = ['aria-label', 'alt', 'title', 'placeholder'];
 const KEY = 'atomuz:lang';
 
 const norm = (text) => text.replace(/\s+/g, ' ').trim();

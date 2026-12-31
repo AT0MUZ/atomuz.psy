@@ -116,7 +116,7 @@
 
 /* Elevação de superfície nos cards e containers chanfrados no tema escuro:
    fallback sólido #273549 + vidro translúcido com blur quando suportado.
-   (Inputs/textareas continuam em var(--c-bg) = #1F2937 para profundidade.) */
+   (No booking, os campos são transparentes: mesmo tom do card.) */
 :root[data-theme="dark"] :is(.live-upcoming, .project-readout, .agency-card, .booking-panel, .net-card) {
   --c-panel: #273549;
 }
@@ -1464,6 +1464,10 @@ body {
   min-height: 100vh;
   min-height: 100svh;
   background: var(--c-bg);
+  /* Corta o que passa da lateral (ex.: brilho da borda elétrica dos cards).
+     O overflow do body não basta: no celular ele vale para a janela, e a
+     página ainda alarga e desliza para os lados. */
+  overflow-x: clip;
 }
 
 .section {
@@ -3828,27 +3832,40 @@ html.is-viewing {
 }
 
 .booking-field__req {
+  font-size: 1.35em;
+  line-height: 0;
   color: var(--c-tech);
 }
 
-.booking-field input,
-.booking-field textarea {
+/* Campos no mesmo tom do card (fundo transparente): quem separa é a borda */
+.booking-field :is(input, select, textarea) {
+  --field-line: rgba(0, 140, 24, 0.7);
   width: 100%;
+  min-width: 0;
   padding: 13px 14px;
   font: 400 var(--fs-base)/1.4 var(--f-body);
   /* ≥ 16 px: o iPhone não dá zoom ao focar */
   color: var(--c-fg);
-  background: var(--c-bg);
-  border: 1px solid rgba(18, 201, 46, 0.4);
+  background-color: transparent;
+  border: 1px solid var(--field-line);
   border-radius: 0;
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
   color-scheme: light;
 }
 
-:root[data-theme="dark"] .booking-field input,
-:root[data-theme="dark"] .booking-field textarea {
+:root[data-theme="dark"] .booking-field :is(input, select, textarea) {
+  --field-line: rgba(18, 201, 46, 0.65);
   color-scheme: dark;
+}
+
+.booking-field [hidden] {
+  display: none;
+}
+
+.booking-field ::placeholder {
+  color: var(--c-fg);
+  opacity: 0.62;
 }
 
 .booking-field textarea {
@@ -3856,34 +3873,100 @@ html.is-viewing {
   min-height: 130px;
 }
 
-/* Data: texto branco no escuro (no claro, a cor do texto). O Safari pinta as
-   partes da data (dia/mês/ano) à parte, por isso as regras -webkit- */
-.booking-field input[type="date"] {
+/* Selects: seta desenhada com dois degradês (sem arquivo de imagem) */
+.booking-field select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 42px;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--c-tech) 50%),
+    linear-gradient(135deg, var(--c-tech) 50%, transparent 50%);
+  background-position: right 20px center, right 14px center;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+}
+
+/* a lista aberta precisa de fundo sólido */
+.booking-field option {
   color: var(--c-fg);
+  background-color: var(--c-bg);
 }
 
-:root[data-theme="dark"] .booking-field input[type="date"] {
-  color: #FFFFFF;
+.booking-field select:disabled {
+  color: var(--c-fg);
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
-.booking-field input[type="date"]::-webkit-datetime-edit,
-.booking-field input[type="date"]::-webkit-datetime-edit-fields-wrapper,
-.booking-field input[type="date"]::-webkit-datetime-edit-text,
-.booking-field input[type="date"]::-webkit-datetime-edit-day-field,
-.booking-field input[type="date"]::-webkit-datetime-edit-month-field,
-.booking-field input[type="date"]::-webkit-datetime-edit-year-field {
-  color: inherit;
+/* Data: texto com máscara + botão do calendário */
+.booking-date {
+  position: relative;
 }
 
-.booking-field input:focus,
-.booking-field textarea:focus {
+.booking-date input[type="text"] {
+  padding-right: 52px;
+}
+
+/* só serve de âncora para o calendário do navegador */
+.booking-field .booking-date__native {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.booking-date__button {
+  position: absolute;
+  inset: 1px 1px 1px auto;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  padding: 0;
+  color: var(--c-tech);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.booking-date__button:focus-visible {
+  outline: 2px solid var(--c-neon);
+  outline-offset: -4px;
+}
+
+.booking-field :is(input, select, textarea):focus {
   border-color: var(--c-neon);
   box-shadow: 0 0 0 3px rgba(0, 255, 0, 0.18);
 }
 
-/* erro só depois que a pessoa tenta enviar (classe adicionada pelo JS) */
-.booking-form.was-submitted :invalid {
+/* Erro (aria-invalid é colocado pelo JS): borda vermelha + mensagem embaixo */
+.booking-field [aria-invalid="true"] {
   border-color: #E5484D;
+}
+
+.booking-field [aria-invalid="true"]:focus {
+  border-color: #E5484D;
+  box-shadow: 0 0 0 3px rgba(229, 72, 77, 0.22);
+}
+
+.booking-field__error {
+  margin: 0;
+  font: 500 var(--fs-sm)/1.4 var(--f-body);
+  color: #C4262E;
+}
+
+:root[data-theme="dark"] .booking-field__error {
+  color: #FF9C9F;
+}
+
+.booking-field__error:empty {
+  display: none;
 }
 
 .booking-form__footer {
@@ -3963,32 +4046,6 @@ html.is-viewing {
   .booking-contacts div {
     grid-template-columns: minmax(0, 1fr);
     gap: 6px;
-  }
-}
-
-/* Mobile (iOS Safari): força o campo DATA a respeitar a largura e altura
-   dos demais inputs sem vazar para a direita da moldura */
-@media (max-width: 760px),
-(max-height: 500px) {
-  .booking-field {
-    min-width: 0;
-  }
-
-  .booking-field input[type="date"] {
-    display: block;
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    height: calc(1.4em + 28px);
-    -webkit-appearance: none;
-    appearance: none;
-    text-align: left;
-  }
-
-  .booking-field input[type="date"]::-webkit-date-and-time-value {
-    margin: 0;
-    line-height: 1.4;
-    text-align: left;
   }
 }
 
