@@ -29,7 +29,6 @@ const EN = {
   'Seções do site': 'Site sections',
   'Redes sociais': 'Social media',
   'ATOMUZ — início': 'ATOMUZ — home',
-  'Tema escuro': 'Dark theme',
 
   // 01 · Projeto
   '/ O PROJETO': '/ THE PROJECT',

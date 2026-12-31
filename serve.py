@@ -21,6 +21,12 @@ class NoCacheHandler(http.server.SimpleHTTPRequestHandler):
         super().end_headers()
 
 
+class Server(http.server.ThreadingHTTPServer):
+    # fila maior: a página pede dezenas de arquivos de uma vez e, com o padrão
+    # (5), algumas conexões eram recusadas
+    request_queue_size = 128
+
+
 def local_ip():
     """Descobre o IP deste computador na rede Wi-Fi (ex.: 192.168.0.12)."""
     try:
@@ -39,7 +45,7 @@ if __name__ == "__main__":
 
     # 127.0.0.1 = só este computador; 0.0.0.0 = aceita conexões da rede local
     host = "0.0.0.0" if lan else "127.0.0.1"
-    server = http.server.ThreadingHTTPServer((host, port), NoCacheHandler)
+    server = Server((host, port), NoCacheHandler)
 
     print(f"ATOMUZ rodando em http://localhost:{port}", flush=True)
     if lan:

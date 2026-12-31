@@ -31,7 +31,7 @@
   -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ATOMUZ">
-  <meta property="og:title" content="ATOMUZ —  Hypnotic Progressive · Zenonesque">
+  <meta property="og:title" content="ATOMUZ — Hypnotic Progressive · Zenonesque">
   <meta property="og:description"
     content="Projeto de progressivo hipnótico e zenonesque de Pernambuco. Música, sets ao vivo e bookings.">
   <meta property="og:url" content="https://atomuz.vercel.app/">
@@ -54,7 +54,7 @@
 
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 
-  <link rel="stylesheet" href="css/style.css?v=c08fffe5">
+  <link rel="stylesheet" href="css/style.css?v=b1b4c9de">
 
   <!-- ===== JAVASCRIPT =====
     BIBLIOTECAS (módulos ES via importmap, versões minificadas)
@@ -81,12 +81,12 @@
         "./js/modules/circuit-system.js": "./js/modules/circuit-system.js?v=b6c32a80",
         "./js/modules/code-field.js": "./js/modules/code-field.js?v=cbc1f7dd",
         "./js/modules/depth-layers.js": "./js/modules/depth-layers.js?v=54ad5562",
-        "./js/modules/electric-border.js": "./js/modules/electric-border.js?v=7e281829",
+        "./js/modules/electric-border.js": "./js/modules/electric-border.js?v=df41a383",
         "./js/modules/enter-transition.js": "./js/modules/enter-transition.js?v=5840edcf",
         "./js/modules/hud-system.js": "./js/modules/hud-system.js?v=ed468414",
-        "./js/modules/i18n.js": "./js/modules/i18n.js?v=b2002f39",
+        "./js/modules/i18n.js": "./js/modules/i18n.js?v=1bf7616e",
         "./js/modules/image-wave.js": "./js/modules/image-wave.js?v=855420e9",
-        "./js/modules/intro-sequence.js": "./js/modules/intro-sequence.js?v=3821b317",
+        "./js/modules/intro-sequence.js": "./js/modules/intro-sequence.js?v=c969ed43",
         "./js/modules/lazy-embeds.js": "./js/modules/lazy-embeds.js?v=67e5f021",
         "./js/modules/logo-energy.js": "./js/modules/logo-energy.js?v=5a87b636",
         "./js/modules/logo-matrix.js": "./js/modules/logo-matrix.js?v=44653e71",
@@ -123,13 +123,13 @@
   <link rel="modulepreload" href="js/modules/depth-layers.js?v=54ad5562">
   <link rel="modulepreload" href="js/modules/particle-field.js?v=888e0e8d">
   <link rel="modulepreload" href="js/modules/atom-system.js?v=07651ddc">
-  <link rel="modulepreload" href="js/modules/intro-sequence.js?v=3821b317">
+  <link rel="modulepreload" href="js/modules/intro-sequence.js?v=c969ed43">
   <link rel="modulepreload" href="js/modules/enter-transition.js?v=5840edcf">
   <link rel="modulepreload" href="js/modules/section-reveal.js?v=2387fcad">
   <link rel="modulepreload" href="js/modules/atom-diagram.js?v=00d131f4">
   <link rel="modulepreload" href="js/modules/booking-form.js?v=a81217a5">
   <link rel="modulepreload" href="js/modules/code-field.js?v=cbc1f7dd">
-  <link rel="modulepreload" href="js/modules/i18n.js?v=b2002f39">
+  <link rel="modulepreload" href="js/modules/i18n.js?v=1bf7616e">
   <link rel="modulepreload" href="js/modules/media-viewer.js?v=9553b598">
   <link rel="modulepreload" href="js/modules/lazy-embeds.js?v=67e5f021">
   <link rel="modulepreload" href="js/modules/ticket-picker.js?v=561747f8">
@@ -160,9 +160,19 @@
       var KEY = 'atomuz:theme';
       var META = { light: ['light only', '#FFFFFF'], dark: ['dark', '#040805'] };
 
+      var LABELS = {
+        pt: { dark: ['Tema escuro ativo', 'Alternar para modo claro'], light: ['Tema claro ativo', 'Alternar para modo escuro'] },
+        en: { dark: ['Dark theme on', 'Switch to light mode'], light: ['Light theme on', 'Switch to dark mode'] }
+      };
+
       function syncButton() {
         var btn = document.querySelector('.theme-toggle');
-        if (btn) btn.setAttribute('aria-pressed', String(root.getAttribute('data-theme') === 'dark'));
+        if (!btn) return;
+        var dark = root.getAttribute('data-theme') === 'dark';
+        var text = LABELS[root.lang === 'en' ? 'en' : 'pt'][dark ? 'dark' : 'light'];
+        // leitor de tela: tema atual + o que o botão faz; dica do mouse: só a ação
+        btn.setAttribute('aria-label', text[0] + '. ' + text[1]);
+        btn.setAttribute('title', text[1]);
       }
 
       function apply(theme, save) {
@@ -195,6 +205,7 @@
         apply(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
       });
       document.addEventListener('DOMContentLoaded', syncButton);
+      document.addEventListener('atomuz:langchange', syncButton);
     })();
   </script>
 
@@ -345,7 +356,9 @@
   <header class="nav">
     <span class="nav__backdrop" aria-hidden="true"></span>
     <svg class="nav__line" viewBox="0 0 2048 160" preserveAspectRatio="none" aria-hidden="true">
-      <path class="nav__trace" d="M0 146 H490 L546 91 H1415 L1473 146 H2048" />
+      <!-- Um traço só, que passa das laterais do desenho (0 a 2048) para chegar
+           às bordas da janela em telas largas, sem emenda -->
+      <path class="nav__trace" d="M-4096 146 H490 L546 91 H1415 L1473 146 H6144" />
       <!-- Indicadores digitais segmentados -->
       <g class="nav__segments" data-segments>
         <path d="M1083 83.5 H1107 L1098 97 H1074 Z" />
@@ -421,7 +434,8 @@
         <li>
           <!-- Chave de tema claro/escuro (lógica no script embutido no <head>).
                Bolinha à esquerda com lua = escuro; à direita com sol = claro. -->
-          <button class="theme-switch theme-toggle" type="button" aria-pressed="false" aria-label="Tema escuro">
+          <button class="theme-switch theme-toggle" type="button"
+            aria-label="Tema escuro ativo. Alternar para modo claro" title="Alternar para modo claro">
             <span class="theme-switch__knob">
               <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true">
                 <path fill="currentColor" d="M20.5 14.2A8.6 8.6 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7Z" />
@@ -961,12 +975,16 @@
                 marcantes e sound design inteligente, levando o ouvinte a um cenário biotecnológico.
               </p>
 
-              <!-- Player da própria faixa (SoundCloud) -->
-              <div class="release-player">
-                <span class="embed-loading" aria-hidden="true">CARREGANDO PLAYER…</span>
-                <iframe title="Player do SoundCloud — Primordial Particle"
-                  data-src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F2276823767&amp;color=%2300cc22&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false"
-                  height="166" allow="autoplay; encrypted-media" loading="lazy"></iframe>
+              <!-- Player da própria faixa (SoundCloud). Para trocar de música: mude o número
+                   depois de "tracks%2F" no data-src (é o ID da faixa no SoundCloud) -->
+              <!-- Borda elétrica: js/modules/electric-border.js -->
+              <div class="electric-card electric-card--player" data-electric-card>
+                <div class="release-player">
+                  <span class="embed-loading" aria-hidden="true">CARREGANDO PLAYER…</span>
+                  <iframe title="Player do SoundCloud — Primordial Particle"
+                    data-src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F2276823767&amp;color=%2300cc22&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false"
+                    height="166" allow="autoplay; encrypted-media" loading="lazy"></iframe>
+                </div>
               </div>
 
               <div class="release-actions">

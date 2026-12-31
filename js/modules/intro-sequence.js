@@ -77,7 +77,6 @@ export function playIntro(gsap, root = document) {
   gsap.set([spectrum, brand, ...social, ...menu, ornament, enter, scrollHint].filter(Boolean), { autoAlpha: 0 });
   gsap.set(hudDots, { autoAlpha: 0, scale: 0, transformOrigin: '50% 50%' });
   gsap.set(navLine, { clipPath: 'inset(0% 50% 0% 50%)' });
-  gsap.set(nav, { '--nav-reveal': 0 });
   gsap.set(chars, { autoAlpha: 0, y: '0.35em' });
   gsap.set(enterLines[0], { scaleX: 0, transformOrigin: '100% 50%' });
   gsap.set(enterLines[1], { scaleX: 0, transformOrigin: '0% 50%' });
@@ -92,7 +91,8 @@ export function playIntro(gsap, root = document) {
   // 1 · System Boot
   tl.to(hudDots, { autoAlpha: 1, scale: 1, duration: 0.35, stagger: { each: 0.03, from: 'random' }, ease: 'back.out(2)' }, 0.15)
     .to(navLine, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: 'power3.inOut' }, 0.1)
-    .to(nav, { '--nav-reveal': 1, duration: 0.6, ease: 'power2.out' }, 0.75)
+    // valores negativos: a linha segue além da moldura, até as bordas da janela
+    .to(navLine, { clipPath: 'inset(0% -100% 0% -100%)', duration: 0.45, ease: 'power2.out' }, 0.9)
     .to(spectrum, { autoAlpha: 1, duration: 0.5 }, 0.9);
 
   // 2 · Particle Field + circuitos
@@ -118,7 +118,6 @@ export function playIntro(gsap, root = document) {
   function cleanup() {
     // Devolve o controle ao CSS (hover, foco) e garante o estado final exato
     gsap.set(domTargets, { clearProps: 'all' });
-    gsap.set(nav, { clearProps: '--nav-reveal' });
     completeIntro();
   }
 

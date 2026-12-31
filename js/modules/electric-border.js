@@ -2,7 +2,13 @@
    ELECTRIC BORDER (estilo React Bits — versão Canvas 2D leve)
    -------------------------------------------------------------------------
    Aplica uma borda elétrica orgânica animada APENAS nos cards marcados com
-   [data-electric-card] (PERFIL DO SISTEMA e PRÓXIMAS DATAS).
+   [data-electric-card] (PERFIL DO SISTEMA, PRÓXIMAS DATAS e o player do
+   LANÇAMENTO).
+
+   Três fios de corrente que tremem, se separam e se juntam, e ficam mais
+   fortes perto do cursor. O efeito e as cores (--eb-* no CSS) são os mesmos
+   em todos os cards; só o contorno muda: arredondado quando o card tem
+   border-radius, chanfrado (--cut) quando não tem.
 
    Por que Canvas 2D em wrapper externo em vez de filter:url(#feTurbulence)
    direto no card:
@@ -24,6 +30,21 @@ function clamp(v, min, max) {
   return v < min ? min : v > max ? max : v;
 }
 
+/** Vértices do retângulo de cantos arredondados (cada canto vira 10 segmentos). */
+function buildRounded(w, h, radius) {
+  const r = clamp(radius, 0, Math.min(w, h) / 2);
+  const corners = [   // centro de cada canto e ângulo inicial, em sentido horário
+    [w - r, r, -Math.PI / 2],
+    [w - r, h - r, 0],
+    [r, h - r, Math.PI / 2],
+    [r, r, Math.PI],
+  ];
+  return corners.flatMap(([cx, cy, start]) => Array.from({ length: 11 }, (_, i) => {
+    const a = start + (i / 10) * (Math.PI / 2);
+    return [PAD + cx + Math.cos(a) * r, PAD + cy + Math.sin(a) * r];
+  }));
+}
+
 /** Cria a lista de vértices do polígono chanfrado (igual ao clip-path do card). */
 function buildPolygon(w, h, cut) {
   const c = clamp(cut, 0, Math.min(w, h) * 0.45);
@@ -42,8 +63,7 @@ function buildPolygon(w, h, cut) {
  * calculando a normal externa suavizada para que os arcos façam curva limpa
  * nos cantos chanfrados.
  */
-function samplePerimeter(w, h, cut) {
-  const verts = buildPolygon(w, h, cut);
+function samplePerimeter(verts) {
   const edges = [];
   let total = 0;
 
@@ -101,17 +121,105 @@ function samplePerimeter(w, h, cut) {
   return smoothed;
 }
 
-/** Ruído orgânico suave em 3 oitavas (leve, determinístico e periódico em t ∈ [0,1]). */
-function electricNoise(t, time, seed, amp, surgeAmp) {
-  const a = t * Math.PI * 2;
-  const n1 = Math.sin(a * 7 + time * 2.9 + seed) * 0.52;
-  const n2 = Math.sin(a * 17 - time * 4.3 + seed * 1.7 + Math.sin(a * 3 + time)) * 0.31;
-  const n3 = Math.sin(a * 31 + time * 6.7 - seed * 2.3) * 0.17;
-  // "Pulso" viajante sutil para lembrar um arco elétrico percorrendo a borda
-  const p = Math.sin(a * 1 - time * 0.85 + seed * 0.6) * 0.5 + 0.5;
-  const surge = Math.pow(p, 16) * surgeAmp;
-  const wave = Math.sin(a * 11 - time * 3.1 + seed) * 0.5 + 0.5;
-  return (n1 + n2 + n3) * amp + surge * (0.45 + 0.55 * wave);
+/* ---------- Corrente elétrica ---------- */
+// Tabela fixa de valores aleatórios (-1 a 1): bem mais barata que Math.random
+const TABLE = Float32Array.from({ length: 4096 }, (_, i) => {
+  const s = Math.sin(i * 127.1 + 11.7) * 43758.5453;
+  return (s - Math.floor(s)) * 2 - 1;
+});
+
+/** Ruído em linha quebrada: `cells` divisões ao redor da borda (fecha sem emenda). */
+function jag(t, time, cells, seed) {
+  const x = t * cells;
+  const i = Math.floor(x) % cells;
+  const fx = x - Math.floor(x);
+  const k = Math.floor(time);
+  const ft = time - k;
+  const at = (cell, step) => TABLE[(cell * 73 + step * 179 + seed) & 4095];
+  const j = (i + 1) % cells;
+  const now = at(i, k) + (at(j, k) - at(i, k)) * fx;
+  const next = at(i, k + 1) + (at(j, k + 1) - at(i, k + 1)) * fx;
+  return now + (next - now) * ft;
+}
+
+/** Desenha um fio: trechos largos dão o caminho, trechos curtos dão o tremido. */
+function traceCrackle(ctx, item, time, strand) {
+  const { points, cells, cursor } = item;
+  const seed = item.seed + strand * 911 + 7;
+  ctx.beginPath();
+  for (let i = 0; i < points.length; i += 1) {
+    const p = points[i];
+    // onde a corrente está mais forte: anda devagar pela borda
+    const power = 0.55 + 0.45 * jag(p.t, time * 0.6, Math.max(4, cells >> 2), item.seed + 301);
+    let d = jag(p.t, time * 1.6, cells, seed) * (1.4 + strand * 1.5) * power
+      + jag(p.t, time * 4, cells * 3, seed + 53) * 1.5
+      + jag(p.t, time * 8, cells * 8, seed + 97) * 0.8;
+    if (cursor.force > 0.01) {
+      const dist2 = (p.x - cursor.x) ** 2 + (p.y - cursor.y) ** 2;
+      d *= 1 + 2.4 * cursor.force * Math.exp(-dist2 / 9000);
+    }
+    d = clamp(d, -8, 14);   // não invade o player nem sai do canvas
+    const x = p.x + p.nx * d;
+    const y = p.y + p.ny * d;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+}
+
+function drawCrackle(item, time) {
+  const { ctx, palette, cursor } = item;
+  cursor.force *= 0.94;   // sem movimento do cursor, a força extra se desfaz
+  const flicker = 0.92 + 0.08 * jag(0, time * 5, 4, 640);   // oscilação leve, sem piscar
+
+  // 1. Halo: brilho desfocado em volta do fio principal. Não usar traços largos
+  //    translúcidos aqui: onde o fio dobra, a emenda deles é pintada duas vezes
+  //    em alguns navegadores e aparece como uma "bolinha".
+  ctx.save();
+  ctx.shadowColor = palette.glow;
+  ctx.shadowBlur = palette.blur * 1.3 * item.dpr;   // shadowBlur ignora a escala da tela
+  ctx.strokeStyle = palette.core;
+  ctx.lineWidth = 2;
+  traceCrackle(ctx, item, time, 0);
+  ctx.stroke();
+  ctx.stroke();   // duas vezes: soma o brilho
+  ctx.restore();
+  // 2. Dois fios finos que se afastam do principal
+  ctx.strokeStyle = palette.arc;
+  ctx.globalAlpha = palette.arcAlpha * flicker;
+  ctx.lineWidth = 1;
+  for (const strand of [2, 1]) {
+    traceCrackle(ctx, item, time, strand);
+    ctx.stroke();
+  }
+  // 3. Fio principal, claro e com brilho
+  ctx.save();
+  ctx.shadowColor = palette.glow;
+  ctx.shadowBlur = palette.blur;
+  ctx.strokeStyle = palette.core;
+  ctx.globalAlpha = palette.coreAlpha * flicker;
+  ctx.lineWidth = 1.7;
+  traceCrackle(ctx, item, time, 0);
+  ctx.stroke();
+  ctx.restore();
+  // 4. Perto do cursor, o fio principal engrossa e brilha mais
+  if (cursor.force > 0.05) {
+    const spot = ctx.createRadialGradient(cursor.x, cursor.y, 0, cursor.x, cursor.y, 170);
+    spot.addColorStop(0, palette.core);
+    // mesma cor com opacidade 0 (--eb-core em #RRGGBB): 'transparent' é preto e
+    // escureceria o meio do degradê
+    spot.addColorStop(1, `${palette.core}00`);
+    ctx.save();
+    ctx.shadowColor = palette.glow;
+    ctx.shadowBlur = palette.blur * 1.6;
+    ctx.strokeStyle = spot;
+    ctx.globalAlpha = cursor.force;
+    ctx.lineWidth = 3.4;
+    traceCrackle(ctx, item, time, 0);
+    ctx.stroke();
+    ctx.restore();
+  }
+  ctx.globalAlpha = 1;
 }
 
 /** Lê as cores da borda elétrica direto do CSS (acompanha tema escuro/claro). */
@@ -121,23 +229,16 @@ function readPalette(el) {
     core: cs.getPropertyValue('--eb-core').trim() || '#00ff41',
     arc: cs.getPropertyValue('--eb-arc').trim() || '#5DD62C',
     glow: cs.getPropertyValue('--eb-glow').trim() || 'rgba(0, 255, 65, 0.55)',
-    aura: cs.getPropertyValue('--eb-aura').trim() || 'rgba(0, 255, 65, 0.2)',
     blur: parseFloat(cs.getPropertyValue('--eb-blur')) || 10,
     coreAlpha: parseFloat(cs.getPropertyValue('--eb-core-alpha')) || 0.95,
     arcAlpha: parseFloat(cs.getPropertyValue('--eb-arc-alpha')) || 0.62,
   };
 }
 
-function traceStrand(ctx, points, time, seed, amp, surgeAmp) {
+/** Contorno reto do card, sem ondas (movimento reduzido ou pausado). */
+function traceOutline(ctx, points) {
   ctx.beginPath();
-  for (let i = 0; i < points.length; i += 1) {
-    const p = points[i];
-    const d = electricNoise(p.t, time, seed, amp, surgeAmp);
-    const x = p.x + p.nx * d;
-    const y = p.y + p.ny * d;
-    if (i === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
-  }
+  points.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
   ctx.closePath();
 }
 
@@ -165,7 +266,9 @@ export function createElectricBorders(hosts) {
       card,
       canvas,
       ctx,
-      seed: index * 3.7 + 1.1,
+      seed: index * 617,   // cada card treme em um ritmo próprio
+      cells: 8,
+      cursor: { x: 0, y: 0, force: 0 },
       points: [],
       width: 0,
       height: 0,
@@ -185,17 +288,21 @@ export function createElectricBorders(hosts) {
     const h = Math.max(0, rect.height);
     if (!w || !h) return;
 
-    const cut = parseFloat(getComputedStyle(item.card).getPropertyValue('--cut')) || 18;
+    const cs = getComputedStyle(item.card);
+    const cut = parseFloat(cs.getPropertyValue('--cut')) || 18;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const cw = Math.ceil(w + PAD * 2);
     const ch = Math.ceil(h + PAD * 2);
 
+    item.dpr = dpr;
     item.width = cw;
     item.height = ch;
     item.canvas.width = Math.round(cw * dpr);
     item.canvas.height = Math.round(ch * dpr);
     item.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    item.points = samplePerimeter(w, h, cut);
+    const radius = parseFloat(cs.borderTopLeftRadius) || 0;
+    item.points = samplePerimeter(radius ? buildRounded(w, h, radius) : buildPolygon(w, h, cut));
+    item.cells = Math.max(8, Math.round((w + h) / 35));   // um trecho a cada ~70 px
   }
 
   function drawItem(item, time, isStatic = false) {
@@ -203,8 +310,8 @@ export function createElectricBorders(hosts) {
     if (!ctx || !points.length) return;
 
     ctx.clearRect(0, 0, item.width, item.height);
-    ctx.lineJoin = 'round';
-    ctx.lineCap = 'round';
+    ctx.lineJoin = 'bevel';   // emendas retas: as redondas viram bolinhas no traço
+    ctx.lineCap = 'butt';
 
     if (isStatic) {
       // Modo movimento reduzido: moldura neon limpa e estática
@@ -214,39 +321,13 @@ export function createElectricBorders(hosts) {
       ctx.strokeStyle = palette.core;
       ctx.globalAlpha = 0.85;
       ctx.lineWidth = 1.6;
-      traceStrand(ctx, points, 0, 0, 0, 0);
+      traceOutline(ctx, points);
       ctx.stroke();
       ctx.restore();
       return;
     }
 
-    // 1. Aura difusa externa (campo energético suave)
-    ctx.save();
-    ctx.strokeStyle = palette.aura;
-    ctx.lineWidth = 6.5;
-    traceStrand(ctx, points, time, item.seed, 2.0, 4.2);
-    ctx.stroke();
-    ctx.restore();
-
-    // 2. Filamento secundário (arco fino que se separa levemente do núcleo)
-    ctx.save();
-    ctx.strokeStyle = palette.arc;
-    ctx.globalAlpha = palette.arcAlpha;
-    ctx.lineWidth = 1.05;
-    traceStrand(ctx, points, time * 1.18 + 2.4, item.seed + 5.1, 3.3, 6.2);
-    ctx.stroke();
-    ctx.restore();
-
-    // 3. Núcleo elétrico principal (1.6px, nítido e refinado)
-    ctx.save();
-    ctx.shadowColor = palette.glow;
-    ctx.shadowBlur = palette.blur;
-    ctx.strokeStyle = palette.core;
-    ctx.globalAlpha = palette.coreAlpha;
-    ctx.lineWidth = 1.6;
-    traceStrand(ctx, points, time, item.seed, 2.0, 4.2);
-    ctx.stroke();
-    ctx.restore();
+    drawCrackle(item, time);
   }
 
   function renderStaticAll() {
@@ -282,6 +363,21 @@ export function createElectricBorders(hosts) {
       lastDraw = 0;
       rafId = requestAnimationFrame(tick);
     }
+  }
+
+  // Cursor perto da borda: a corrente fica mais forte ali (só com mouse)
+  if (window.matchMedia('(hover: hover)').matches) {
+    window.addEventListener('pointermove', (event) => {
+      if (!enabled) return;
+      for (const item of items) {
+        if (!item.visible) continue;
+        const rect = item.canvas.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+        if (x < -70 || y < -70 || x > rect.width + 70 || y > rect.height + 70) continue;
+        Object.assign(item.cursor, { x, y, force: 1 });
+      }
+    }, { passive: true });
   }
 
   // Observa tamanho de cada card (desktop, tablet, mobile, troca PT/EN)

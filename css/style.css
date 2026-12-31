@@ -37,14 +37,18 @@
   /* texto de interface */
   --c-surface: rgba(229, 231, 235, 0.85);
   /* interior do botão ENTER */
+  --c-note: #59615B;
+  /* legendas e metadados neutros */
+  --c-focus: #1A7030;
+  /* contorno do foco pelo teclado */
   --c-text-muted: var(--c-deep);
   /* textos secundários */
   --c-panel: #F4FFF5;
   /* painéis/capas sobre o fundo */
   /* Cinzas neutros (levemente esverdeados) para elementos secundários da
      Hero: o verde fica reservado ao que é ação/foco (ENTER, retícula) */
-  --c-gray-text: #6E7770;
-  /* manifesto (contraste ≥ 4.5:1 no branco) */
+  --c-gray-text: #59615B;
+  /* manifesto (contraste ≥ 4.5:1 no fundo claro) */
   --c-gray-line: #B4BCB6;
   /* linhas de apoio */
   --c-gray-orbit: #A2ABA4;
@@ -88,6 +92,10 @@
   /* espaço extra abaixo da navbar (menu em linha própria) */
   --nav-under: 0px;
   /* quanto o fundo da navbar fixa desce além dela */
+  /* Navbar compacta (página rolada, ver .is-scrolled .nav): mesmas medidas,
+     menores. A Hero continua reservando o --nav-h inteiro, então nada pula. */
+  --nav-h-compact: calc(128 * var(--u-ui));
+  --nav-under-compact: 0px;
 }
 
 @supports (height: 100svh) {
@@ -105,6 +113,8 @@
   --c-bg: #1F2937;
   --c-fg: #DFFFE3;
   --c-surface: rgba(31, 41, 55, 0.85);
+  --c-note: #A3A3A3;
+  --c-focus: var(--c-neon);
   --c-text-muted: var(--c-tech);
   --c-dim: #2F6B3A;
   --c-panel: #07110A;
@@ -116,7 +126,7 @@
 
 /* Elevação de superfície nos cards e containers chanfrados no tema escuro:
    fallback sólido #273549 + vidro translúcido com blur quando suportado.
-   (No booking, os campos são transparentes: mesmo tom do card.) */
+   (No booking, os campos são mais escuros que o card: ver .booking-field.) */
 :root[data-theme="dark"] :is(.live-upcoming, .project-readout, .agency-card, .booking-panel, .net-card) {
   --c-panel: #273549;
 }
@@ -173,7 +183,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   /* âncoras do menu param abaixo da navbar fixa */
-  scroll-padding-top: calc(var(--nav-h) + var(--nav-under));
+  scroll-padding-top: calc(var(--nav-h-compact) + var(--nav-under-compact));
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -201,7 +211,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--c-tech);
+  outline: 2px solid var(--c-focus);
   outline-offset: 4px;
 }
 
@@ -301,22 +311,25 @@ body {
    (classe is-scrolled no <html>, script embutido no <head>) */
 .nav__backdrop {
   position: absolute;
+  z-index: -1;
+  /* atrás de tudo na navbar, inclusive da linha verde */
   top: 0;
   left: 50%;
   width: 100vw;
   height: calc(100% + var(--nav-under));
   transform: translateX(-50%);
-  background: rgba(229, 231, 235, 0.9);
+  /* quase sólido: o texto das seções não pode aparecer atrás do menu */
+  background: rgba(229, 231, 235, 0.97);
   border-bottom: 1px solid rgba(18, 201, 46, 0.18);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s ease;
 }
 
 :root[data-theme="dark"] .nav__backdrop {
-  background: rgba(31, 41, 55, 0.88);
+  background: rgba(31, 41, 55, 0.97);
 }
 
 .is-scrolled .nav__backdrop {
@@ -324,16 +337,16 @@ body {
 }
 
 /* Celular: sem o desfoque do que passa por trás (backdrop-filter), que é
-   recalculado a cada quadro da rolagem. Fundo quase opaco no lugar. */
+   recalculado a cada quadro da rolagem. Fundo totalmente opaco no lugar. */
 @media (max-width: 768px) {
   .nav__backdrop {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
-    background: rgb(229, 231, 235, 0.96);
+    background: rgb(229, 231, 235);
   }
 
   :root[data-theme="dark"] .nav__backdrop {
-    background: rgb(31 41 55 / 0.92);
+    background: rgb(31, 41, 55);
   }
 }
 
@@ -360,29 +373,6 @@ body {
 
 .nav__segments path {
   fill: var(--c-tech);
-}
-
-/* Prolonga a linha inferior até as bordas da janela em telas largas */
-.nav::before,
-.nav::after {
-  content: "";
-  position: absolute;
-  top: calc(100% * 146 / 160);
-  width: 50vw;
-  height: max(1px, calc(3 * var(--u)));
-  /* --nav-reveal (0 → 1) é animado na sequência de entrada */
-  transform: translateY(-50%) scaleX(var(--nav-reveal, 1));
-  background: var(--c-line);
-}
-
-.nav::before {
-  right: 100%;
-  transform-origin: 100% 50%;
-}
-
-.nav::after {
-  left: 100%;
-  transform-origin: 0% 50%;
 }
 
 .nav__brand {
@@ -613,7 +603,7 @@ body {
 }
 
 .theme-switch:focus-visible {
-  outline: 2px solid var(--c-tech);
+  outline: 2px solid var(--c-focus);
   outline-offset: 4px;
 }
 
@@ -670,7 +660,7 @@ body {
 }
 
 .lang-switch:focus-visible {
-  outline: 2px solid var(--c-tech);
+  outline: 2px solid var(--c-focus);
   outline-offset: 4px;
 }
 
@@ -759,7 +749,7 @@ body {
 }
 
 .nav__menu a:focus-visible {
-  outline: 2px solid var(--c-tech);
+  outline: 2px solid var(--c-focus);
   outline-offset: 4px;
 }
 
@@ -783,6 +773,7 @@ body {
   :root {
     --nav-gap: 34px;
     --nav-under: 48px;
+    --nav-under-compact: 36px;
   }
 
   .nav__menu {
@@ -1473,7 +1464,7 @@ body {
 .section {
   position: relative;
   padding: clamp(72px, 11vw, 150px) 0;
-  scroll-margin-top: calc(var(--nav-h) + var(--nav-under));
+  scroll-margin-top: calc(var(--nav-h-compact) + var(--nav-under-compact));
 }
 
 /* Divisor HUD no topo de cada seção: linha fina com marcador chanfrado */
@@ -1558,7 +1549,7 @@ body {
 }
 
 .section-head__title:focus-visible {
-  outline: 2px solid var(--c-tech);
+  outline: 2px solid var(--c-focus);
   outline-offset: 8px;
 }
 
@@ -1688,9 +1679,8 @@ body {
 
 .player-card__screen {
   /* reserva a altura do player: nada "pula" quando o iframe carrega */
-  min-height: 352px;
-  background: rgba(18, 201, 46, 0.06);
-  border-radius: 4px;
+  min-height: 374px;
+  /* 352 do player + moldura */
   overflow: hidden;
 }
 
@@ -1706,18 +1696,37 @@ body {
    color-scheme: normal no iframe, igual ao dos players: se os dois forem
    diferentes (o site declara "dark"), o navegador pinta um fundo opaco atrás
    do iframe durante o carregamento, que esconderia o aviso.
-   Obs.: o player do SoundCloud é claro por design (não tem versão escura). */
-.player-card__screen,
-.release-player {
+   Obs.: o SoundCloud é sempre claro e o Spotify, sempre escuro. Por isso os
+   dois players ficam na mesma moldura, na cor dos cards do tema: a caixa do
+   player vira uma "tela" dentro do painel, igual nos dois temas. */
+.player-card__screen {
   position: relative;
 }
 
-.player-card__screen iframe,
-.release-player iframe {
+.player-card__screen,
+.release-player {
+  --screen-pad: 10px;
+  padding: var(--screen-pad);
+  background: var(--c-panel);
+  border: 1px solid rgba(18, 201, 46, 0.35);
+}
+
+:root[data-theme="dark"] :is(.player-card__screen, .release-player) {
+  --c-panel: #273549;
+  /* mesmo tom sólido dos cards no escuro */
+}
+
+.player-card__screen iframe {
   position: relative;
   z-index: 1;
   background: transparent;
   color-scheme: normal;
+}
+
+/* cantos arredondados como os do próprio Spotify: sem isso sobravam quatro
+   pontinhas brancas nos cantos do player */
+.player-card__screen iframe {
+  border-radius: 12px;
 }
 
 .embed-loading {
@@ -1854,19 +1863,56 @@ body {
   opacity: 0.75;
 }
 
+/* Mesma moldura dos players da seção MÚSICA (cor, borda e respiro: ver acima).
+   Com menos de ~355 px de largura o SoundCloud esconde a capa. Por isso, em
+   celulares, o player é desenhado mais largo que o espaço e reduzido para caber:
+   --fit é a redução (largura x redução = 100 %). */
 .release-player {
-  margin-top: 26px;
-  min-height: 166px;
-  background: rgba(18, 201, 46, 0.06);
-  border-radius: 4px;
+  --fit: 1;
+  position: relative;
+  box-sizing: border-box;
+  height: calc(166px * var(--fit) + 2 * var(--screen-pad) + 2px);
+  border-radius: 20px;
   overflow: hidden;
 }
 
 .release-player iframe {
   display: block;
-  width: 100%;
+  position: relative;
+  z-index: 1;
+  width: calc(100% / var(--fit));
   height: 166px;
   border: 0;
+  border-radius: 10px;
+  /* canto da moldura menos o respiro */
+  background: transparent;
+  color-scheme: normal;
+  transform: scale(var(--fit));
+  transform-origin: 0 0;
+}
+
+@media (max-width: 425px) {
+  .release-player {
+    --fit: 0.9;
+  }
+}
+
+@media (max-width: 388px) {
+  .release-player {
+    --fit: 0.84;
+  }
+}
+
+@media (max-width: 367px) {
+  .release-player {
+    --fit: 0.8;
+  }
+}
+
+@media (max-width: 352px) {
+  .release-player {
+    --fit: 0.7;
+  }
 }
 
 .release-actions {
@@ -1933,8 +1979,9 @@ body {
 }
 
 .hud-btn:focus-visible {
-  outline: 2px solid var(--c-tech);
-  outline-offset: 4px;
+  /* por dentro: o recorte dos cantos (clip-path) esconderia um contorno externo */
+  outline: 2px solid currentColor;
+  outline-offset: -7px;
 }
 
 @media (hover: hover) {
@@ -2163,7 +2210,7 @@ body {
 }
 
 .ticket-option:focus-visible {
-  outline: 2px solid var(--c-tech);
+  outline: 2px solid var(--c-focus);
   outline-offset: 3px;
 }
 
@@ -2203,7 +2250,7 @@ body {
 }
 
 .ticket-picker__close:focus-visible {
-  outline: 2px solid var(--c-tech);
+  outline: 2px solid var(--c-focus);
   outline-offset: 3px;
 }
 
@@ -2325,7 +2372,7 @@ body {
 }
 
 .event-row__genre {
-  color: #737373;
+  color: var(--c-note);
 }
 
 /* gêneros em cinza, como o rodapé */
@@ -2393,7 +2440,7 @@ body {
 }
 
 .event-row:focus-visible {
-  outline: 2px solid var(--c-tech);
+  outline: 2px solid var(--c-focus);
   outline-offset: -2px;
 }
 
@@ -2551,7 +2598,7 @@ body {
   border-top: 1px solid rgba(18, 201, 46, 0.25);
   font: 400 var(--fs-xs)/1.4 var(--f-mono);
   letter-spacing: 0.12em;
-  color: #A3A3A3;
+  color: var(--c-note);
   /* frase em cinza; o orb segue verde */
 }
 
@@ -2689,14 +2736,13 @@ body {
   }
 }
 
-/* ---------- Borda elétrica animada (PERFIL DO SISTEMA e PRÓXIMAS DATAS) ---------- */
+/* ---------- Borda elétrica animada (PERFIL DO SISTEMA, PRÓXIMAS DATAS e player) ---------- */
 .electric-card {
   position: relative;
   /* Modo claro: verde mais contrastante e glow contido */
   --eb-core: #16a34a;
   --eb-arc: #22c55e;
   --eb-glow: rgba(22, 163, 74, 0.35);
-  --eb-aura: rgba(34, 197, 94, 0.16);
   --eb-blur: 5;
   --eb-core-alpha: 0.92;
   --eb-arc-alpha: 0.6;
@@ -2707,10 +2753,18 @@ body {
   --eb-core: #00ff41;
   --eb-arc: #5DD62C;
   --eb-glow: rgba(0, 255, 65, 0.55);
-  --eb-aura: rgba(0, 255, 65, 0.22);
   --eb-blur: 10;
   --eb-core-alpha: 0.95;
   --eb-arc-alpha: 0.65;
+}
+
+/* Player do LANÇAMENTO: mesmo efeito e mesmas cores dos outros cards */
+.electric-card--player {
+  margin-top: 26px;
+}
+
+.electric-card--player.has-electric > .release-player {
+  border-color: transparent;
 }
 
 .electric-card > .project-readout,
@@ -2737,6 +2791,14 @@ body {
       transparent var(--cut-diag),
       var(--c-panel) var(--cut-diag) calc(100% - var(--cut-diag)),
       transparent calc(100% - var(--cut-diag))) border-box;
+}
+
+/* Celular: recuo para as ondas e o brilho da borda caberem dentro
+   da margem de 16 px */
+@media (max-width: 760px) {
+  .electric-card {
+    margin-inline: 6px;
+  }
 }
 
 .electric-card__canvas {
@@ -2845,7 +2907,7 @@ body {
   font: 400 var(--fs-xs)/1 var(--f-mono);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #A3A3A3;
+  color: var(--c-note);
   /* significados em cinza (matéria, energia...) */
 }
 
@@ -3022,7 +3084,7 @@ body {
 }
 
 .atom-diagram:focus-visible {
-  outline: 2px solid var(--c-tech);
+  outline: 2px solid var(--c-focus);
   outline-offset: 8px;
 }
 
@@ -3177,12 +3239,9 @@ body {
 
 .media-row {
   overflow-x: auto;
-  /* sem animação: dá para arrastar para o lado */
-  scrollbar-width: none;
-}
-
-.media-row::-webkit-scrollbar {
-  display: none;
+  /* sem animação: dá para arrastar para o lado, e a barra fina mostra isso */
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-tech) transparent;
 }
 
 .media-row__track {
@@ -3219,6 +3278,13 @@ body {
   height: 100%;
   width: auto;
   transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Celular: a galeria respeita a mesma margem lateral de 16 px das seções */
+@media (max-width: 760px) {
+  .media-rows {
+    margin-inline: 16px;
+  }
 }
 
 /* As cópias só existem enquanto o loop roda */
@@ -3667,14 +3733,14 @@ html.is-viewing {
 .booking-contacts a {
   font: 500 var(--fs-base)/1.3 var(--f-body);
   /* mesma fonte do texto corrido */
-  color: #737373;
+  color: var(--c-note);
   text-decoration: none;
   border-bottom: 1px solid transparent;
   transition: border-color 0.25s ease, color 0.25s ease;
 }
 
 .booking-contacts a:focus-visible {
-  outline: 2px solid var(--c-tech);
+  outline: 2px solid var(--c-focus);
   outline-offset: 4px;
 }
 
@@ -3723,8 +3789,9 @@ html.is-viewing {
 }
 
 .agency-card:focus-visible {
-  outline: 2px solid var(--c-tech);
-  outline-offset: 4px;
+  /* por dentro: o recorte dos cantos esconderia um contorno externo */
+  outline: 2px solid currentColor;
+  outline-offset: -8px;
 }
 
 .agency-strip {
@@ -3828,7 +3895,7 @@ html.is-viewing {
 .booking-field label {
   font: 400 var(--fs-xs)/1 var(--f-mono);
   letter-spacing: 0.16em;
-  color: #737373;
+  color: var(--c-note);
 }
 
 .booking-field__req {
@@ -3837,7 +3904,8 @@ html.is-viewing {
   color: var(--c-tech);
 }
 
-/* Campos no mesmo tom do card (fundo transparente): quem separa é a borda */
+/* Tema claro: campos no tom do card, separados pela borda.
+   Tema escuro: campos mais escuros que o card (regra logo abaixo). */
 .booking-field :is(input, select, textarea) {
   --field-line: rgba(0, 140, 24, 0.7);
   width: 100%;
@@ -3856,6 +3924,7 @@ html.is-viewing {
 
 :root[data-theme="dark"] .booking-field :is(input, select, textarea) {
   --field-line: rgba(18, 201, 46, 0.65);
+  background-color: rgba(9, 14, 24, 0.5);
   color-scheme: dark;
 }
 
@@ -3936,13 +4005,15 @@ html.is-viewing {
 }
 
 .booking-date__button:focus-visible {
-  outline: 2px solid var(--c-neon);
+  outline: 2px solid var(--c-focus);
   outline-offset: -4px;
 }
 
 .booking-field :is(input, select, textarea):focus {
-  border-color: var(--c-neon);
-  box-shadow: 0 0 0 3px rgba(0, 255, 0, 0.18);
+  border-color: var(--c-focus);
+  outline: 2px solid var(--c-focus);
+  outline-offset: -1px;
+  box-shadow: 0 0 0 4px rgba(0, 255, 0, 0.18);
 }
 
 /* Erro (aria-invalid é colocado pelo JS): borda vermelha + mensagem embaixo */
@@ -4011,14 +4082,20 @@ html.is-viewing {
   display: none;
 }
 
+/* Confirmação: maior e com fundo próprio, para não passar despercebida */
 .booking-form__status.is-success {
-  padding-left: 12px;
-  border-left: 2px solid var(--c-neon);
+  padding: 18px 20px;
+  font-size: clamp(18px, 1.5vw, 21px);
+  line-height: 1.5;
+  background: rgba(0, 204, 34, 0.12);
+  border-left: 3px solid var(--c-tech);
 }
 
 .booking-form__status.is-error {
-  padding-left: 12px;
-  border-left: 2px solid #E5484D;
+  padding: 14px 16px;
+  font-size: var(--fs-base);
+  background: rgba(229, 72, 77, 0.1);
+  border-left: 3px solid #E5484D;
 }
 
 .booking-form__status a {
@@ -4128,8 +4205,9 @@ html.is-viewing {
 }
 
 .net-card:focus-visible {
-  outline: 2px solid var(--c-tech);
-  outline-offset: 4px;
+  /* por dentro: o recorte dos cantos esconderia um contorno externo */
+  outline: 2px solid currentColor;
+  outline-offset: -8px;
 }
 
 .net-card:focus-visible,
@@ -4202,7 +4280,7 @@ html.is-viewing {
    (de 1,2 px até 0); só depois a fonte desce abaixo de 12 px. */
 @media (max-width: 560px) {
   .net-card {
-    --handle-room: calc(50vw - 54px);
+    --handle-room: calc(50vw - 60px);
   }
 
   .net-card__handle {
@@ -4224,7 +4302,8 @@ html.is-viewing {
   .net-card {
     --handle-room: calc(50vw - 50px);
     min-height: 170px;
-    padding: 18px;
+    padding: 18px 14px;
+    /* laterais menores: o e-mail não encosta na borda */
   }
 
   /* o ícone do SoundCloud é 9 px mais baixo: compensa acima dele para os
@@ -4270,7 +4349,7 @@ html.is-viewing {
   font: 500 var(--fs-xs)/1.4 var(--f-display);
   /* Orbitron, como o resto do site */
   letter-spacing: 0.16em;
-  color: #737373;
+  color: var(--c-note);
   /* rodapé discreto, igual nos dois temas */
 }
 
@@ -4285,7 +4364,7 @@ html.is-viewing {
 }
 
 .site-footer__top:focus-visible {
-  outline: 2px solid var(--c-tech);
+  outline: 2px solid var(--c-focus);
   outline-offset: 4px;
 }
 
@@ -4383,17 +4462,13 @@ html.is-viewing {
   /* Navbar ocupa a largura toda da janela, não só a moldura da composição */
   :root {
     --nav-h: 80px;
+    --nav-h-compact: 58px;
   }
 
   .nav {
     left: 0;
     width: 100%;
     transform: none;
-  }
-
-  .nav::before,
-  .nav::after {
-    display: none;
   }
 
   .nav__brand {
@@ -4560,6 +4635,7 @@ html.is-viewing {
 
   :root {
     --nav-h: 60px;
+    --nav-h-compact: 48px;
   }
 
   .nav__brand {
@@ -4591,6 +4667,95 @@ html.is-viewing {
   }
 
   /* sem espaço abaixo do ENTER */
+}
+
+/* ------------------------------------------------------------------------
+   Navbar compacta: com a página rolada (classe is-scrolled no <html>) ela
+   fica mais baixa. Só mudam altura e posições verticais; logo, menu e botões
+   mantêm o tamanho. Fica no fim do arquivo para vencer as regras responsivas.
+   ------------------------------------------------------------------------ */
+.is-scrolled .nav {
+  --nav-h: var(--nav-h-compact);
+  --nav-under: var(--nav-under-compact);
+}
+
+.is-scrolled .nav__brand {
+  top: calc(44 * var(--u));
+}
+
+.is-scrolled .nav__social {
+  top: calc(31 * var(--u));
+}
+
+.is-scrolled .nav__menu {
+  top: calc(95 * var(--u));
+}
+
+@media (max-width: 899px),
+(max-height: 500px) {
+  .is-scrolled .nav__menu {
+    top: calc(100% + 15px);
+  }
+}
+
+@media (max-width: 760px),
+(max-height: 500px) {
+  .is-scrolled .nav__brand {
+    top: 12px;
+  }
+
+  .is-scrolled .nav__social {
+    top: 4px;
+  }
+}
+
+@media (max-height: 500px) {
+  .is-scrolled .nav__brand {
+    top: 9px;
+  }
+
+  .is-scrolled .nav__social {
+    top: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav {
+    transition: height 0.25s ease;
+  }
+
+  .nav__brand {
+    transition: top 0.25s ease, transform 0.25s ease, filter 0.25s ease;
+  }
+
+  .nav__social,
+  .nav__menu {
+    transition: top 0.25s ease;
+  }
+}
+
+/* ------------------------------------------------------------------------
+   Tema claro: ajustes que só existem nele
+   ------------------------------------------------------------------------ */
+/* Hero: fundo um pouco mais escuro atrás do logo e halo mais denso, para o
+   neon continuar brilhando sobre o cinza claro (o desenho não muda) */
+:root:not([data-theme="dark"]) .hero {
+  background: radial-gradient(ellipse 54% 36% at 50% 47%, #C3D3C9 0%, #D0DAD5 50%, var(--c-bg) 100%);
+}
+
+/* Tela em pé: medida pela largura, para o fundo acompanhar o logo */
+@media (orientation: portrait) {
+  :root:not([data-theme="dark"]) .hero {
+    background: radial-gradient(ellipse 72vw 44vw at 50% 48%, #C3D3C9 0%, #D0DAD5 50%, var(--c-bg) 100%);
+  }
+}
+
+:root:not([data-theme="dark"]) .logo-halo--tight {
+  fill: #006B14;
+}
+
+:root:not([data-theme="dark"]) .logo-edge {
+  stroke: #0A8A20;
 }
 
 /* ------------------------------------------------------------------------
