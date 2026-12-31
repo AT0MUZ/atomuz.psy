@@ -77,14 +77,14 @@
         "./js/core/state.js": "./js/core/state.js?v=e9f4355a",
         "./js/modules/atom-diagram.js": "./js/modules/atom-diagram.js?v=00d131f4",
         "./js/modules/atom-system.js": "./js/modules/atom-system.js?v=07651ddc",
-        "./js/modules/booking-form.js": "./js/modules/booking-form.js?v=d137b85e",
+        "./js/modules/booking-form.js": "./js/modules/booking-form.js?v=7e212159",
         "./js/modules/circuit-system.js": "./js/modules/circuit-system.js?v=b6c32a80",
         "./js/modules/code-field.js": "./js/modules/code-field.js?v=cbc1f7dd",
         "./js/modules/depth-layers.js": "./js/modules/depth-layers.js?v=54ad5562",
         "./js/modules/electric-border.js": "./js/modules/electric-border.js?v=7e281829",
         "./js/modules/enter-transition.js": "./js/modules/enter-transition.js?v=5840edcf",
         "./js/modules/hud-system.js": "./js/modules/hud-system.js?v=ed468414",
-        "./js/modules/i18n.js": "./js/modules/i18n.js?v=4fd6fd5f",
+        "./js/modules/i18n.js": "./js/modules/i18n.js?v=c8b70150",
         "./js/modules/image-wave.js": "./js/modules/image-wave.js?v=855420e9",
         "./js/modules/intro-sequence.js": "./js/modules/intro-sequence.js?v=3821b317",
         "./js/modules/lazy-embeds.js": "./js/modules/lazy-embeds.js?v=67e5f021",
@@ -127,9 +127,9 @@
   <link rel="modulepreload" href="js/modules/enter-transition.js?v=5840edcf">
   <link rel="modulepreload" href="js/modules/section-reveal.js?v=2387fcad">
   <link rel="modulepreload" href="js/modules/atom-diagram.js?v=00d131f4">
-  <link rel="modulepreload" href="js/modules/booking-form.js?v=d137b85e">
+  <link rel="modulepreload" href="js/modules/booking-form.js?v=7e212159">
   <link rel="modulepreload" href="js/modules/code-field.js?v=cbc1f7dd">
-  <link rel="modulepreload" href="js/modules/i18n.js?v=4fd6fd5f">
+  <link rel="modulepreload" href="js/modules/i18n.js?v=c8b70150">
   <link rel="modulepreload" href="js/modules/media-viewer.js?v=9553b598">
   <link rel="modulepreload" href="js/modules/lazy-embeds.js?v=67e5f021">
   <link rel="modulepreload" href="js/modules/ticket-picker.js?v=561747f8">
@@ -1673,12 +1673,11 @@
       </section>
 
       <!-- ===== 08 · BOOKING =====
-         Envio pelo FormSubmit (formsubmit.co) para atomuz.audio@gmail.com.
-         Com JS: envio sem sair da página (js/modules/booking-form.js).
-         Sem JS: o formulário envia normalmente e o FormSubmit mostra a
-         própria página de confirmação.
-         ATIVAÇÃO: a primeira solicitação dispara um e-mail do FormSubmit
-         pedindo confirmação do endereço; só depois disso as mensagens chegam. -->
+         Envio pelo Web3Forms (api.web3forms.com) para atomuz.audio@gmail.com.
+         O destino é definido pela chave no campo "access_key" (gerada em
+         web3forms.com). Ela é pública por natureza: só serve para enviar
+         mensagens a esse e-mail. Sem a chave, o formulário não envia e
+         oferece o contato por e-mail. -->
       <section class="section section--booking" id="booking" aria-labelledby="booking-title">
         <div class="section__inner">
 
@@ -1737,13 +1736,14 @@
             </div>
 
             <div class="booking-panel" data-reveal>
-              <form class="booking-form" data-booking-form action="https://formsubmit.co/atomuz.audio@gmail.com"
+              <form class="booking-form" data-booking-form action="https://api.web3forms.com/submit"
                 method="POST">
-                <!-- configurações do FormSubmit -->
-                <input type="hidden" name="_subject" value="Booking ATOMUZ — nova solicitação pelo site">
-                <input type="hidden" name="_template" value="table">
+                <!-- configurações do Web3Forms -->
+                <input type="hidden" name="access_key" value="86868327-2b73-40fe-83c4-98640ee7f0bf">
+                <input type="hidden" name="subject" value="Booking ATOMUZ — nova solicitação pelo site">
+                <input type="hidden" name="from_name" value="Site ATOMUZ">
                 <!-- armadilha contra robôs: invisível para pessoas -->
-                <input class="booking-form__honey" type="text" name="_honey" tabindex="-1" autocomplete="off"
+                <input class="booking-form__honey" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"
                   aria-hidden="true">
 
                 <div class="booking-field">

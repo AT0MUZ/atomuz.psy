@@ -164,8 +164,8 @@ const EN = {
   'campos obrigatórios': 'required fields',
   'ENVIAR SOLICITAÇÃO': 'SEND REQUEST',
   'ENVIANDO…': 'SENDING…',
-  'Solicitação enviada! Obrigado — a resposta chega no e-mail informado.':
-    'Request sent! Thank you — you will get a reply at the e-mail you provided.',
+  'Solicitação enviada! Valeu pelo convite, te respondo por e-mail assim que puder.':
+    "Request sent! Thanks for the invite, I'll get back to you by e-mail as soon as I can.",
   'Não foi possível enviar agora. Tente de novo ou escreva para':
     'Could not send right now. Please try again or write to',
 
