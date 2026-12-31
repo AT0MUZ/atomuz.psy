@@ -1,9 +1,9 @@
 # ATOMUZ — Site oficial
 
-Site oficial do **ATOMUZ**, projeto de progressive psytrance e zenonesque (**psytrance • science • technology**).
+Site oficial do **ATOMUZ**, projeto de hypnotic progressive e zenonesque (**psytrance • science • technology**).
 
 - **No ar:** https://atomuz.vercel.app
-- **Código:** repositório `atomuz-wav/atomuz.psy` no GitHub (a Vercel publica a branch `main` sozinha)
+- **Código:** repositório [`AT0MUZ/atomuz.psy`](https://github.com/AT0MUZ/atomuz.psy) no GitHub (a Vercel publica a branch `main` sozinha)
 
 A Hero foi construída a partir da imagem `assets/referencia-hero.jpeg` e do `BRIEFING.md`. As seções seguintes usam a mesma identidade visual.
 
@@ -61,7 +61,8 @@ Para só simular o celular no Mac: no Safari, **Option + Command + R** (Modo de 
 
 ```
 serve.py                     Servidor local sem cache (desenvolvimento)
-tools/versionar.py           Carimba CSS/JS com ?v= no index.html (fura o cache do Safari)
+tools/versionar.py           Carimba CSS/JS com ?v= no index.html e atualiza os códigos da CSP no vercel.json
+vercel.json                  Cabeçalhos de segurança enviados pela Vercel (inclui a CSP)
 index.html                   Estrutura de todo o site (HTML semântico + SVG em camadas)
 css/style.css                Paleta, temas, escala, layout, hover e responsividade
 js/
@@ -86,6 +87,8 @@ js/
     enter-transition.js      Transição do botão ENTER (GSAP)
     — Seções —
     section-reveal.js        Revelação suave das seções ao rolar
+    scroll-spy.js            Destaca na navbar a seção que está na tela
+    electric-border.js       Borda elétrica animada dos cards
     section-orbs.js          Orbs animados nos cabeçalhos (thinking-orbs)
     section-spectrum.js      Equalizador animado nos cabeçalhos e na navbar do celular
     code-field.js            Grade de caracteres no fundo das seções e onda ao clicar/rolar
@@ -93,8 +96,9 @@ js/
     media-viewer.js          MÍDIA: visualizador de fotos em tela cheia
     image-wave.js            Onda líquida no hover das fotos (só no computador)
     lazy-embeds.js           Players do Spotify/SoundCloud carregados sob demanda
+    upcoming.js              AO VIVO: troca o card pelo aviso "sem datas" depois do evento
     ticket-picker.js         AO VIVO: janelinha de ingressos (WhatsApp ou Sympla)
-    booking-form.js          Envio do formulário de booking (FormSubmit)
+    booking-form.js          Envio do formulário de booking (Web3Forms)
     i18n.js                  Idioma português ⇄ inglês (dicionário de traduções)
   utils/                     Aleatório com semente, ajudantes de SVG
   vendor/thinking-orbs.js    Motor dos orbs (biblioteca MIT, licença ao lado)
@@ -184,16 +188,24 @@ O HTML é escrito em português. A bandeira na navbar troca para inglês (e de v
 ## Fotos da seção MÍDIA
 
 - O site usa só as versões otimizadas em `assets/media/` (`media-XX` com 1600 px e `media-XX-sm` com 800 px, em AVIF, WebP e JPG), **sem metadados** (GPS, câmera e data foram removidos).
-- A pasta `assets/media/originais/` guarda os arquivos originais (~250 MB, um deles com localização GPS). Ela está no `.gitignore` e **nunca deve ser publicada**.
-- Para trocar ou acrescentar fotos: coloque a original em `originais/`, gere as versões otimizadas e acrescente o `<li class="media-item">` na fileira desejada da seção `#media` (`index.html`). As cópias do loop contínuo são criadas pelo JavaScript.
+- As fotos originais ficam **fora do repositório**, por causa do tamanho e dos metadados.
+- Para trocar ou acrescentar fotos: gere as versões otimizadas (sem metadados), salve em `assets/media/` e acrescente o `<li class="media-item">` na fileira desejada da seção `#media` (`index.html`). As cópias do loop contínuo são criadas pelo JavaScript.
 
 ---
 
 ## Formulário de BOOKING
 
-- Envia pelo [FormSubmit](https://formsubmit.co) para **atomuz.audio@gmail.com** (o destino está no `action` do formulário, em `index.html`).
-- **Ativação (uma vez):** envie uma solicitação de teste pelo site e clique em *Activate Form* no e-mail que o FormSubmit mandar. Antes disso, nada é entregue.
-- Depois de ativado, dá para trocar o e-mail no `action` pelo código aleatório que o FormSubmit fornece (protege o endereço contra robôs).
+- Envia pelo [Web3Forms](https://web3forms.com) para **atomuz.audio@gmail.com**.
+- O destino é definido pela chave no campo `access_key` do formulário (`index.html`). Ela é pública por natureza: só permite enviar mensagens para esse e-mail.
+- Se o envio falhar, a mensagem de erro traz um link de e-mail já preenchido com os dados do pedido.
+- Para trocar de serviço, atualize o `action` do formulário **e** o endereço em `connect-src` e `form-action` no `vercel.json`.
+
+---
+
+## Segurança
+
+- O `vercel.json` manda cabeçalhos de proteção em todas as páginas. O principal é a **CSP** (Content-Security-Policy): a lista do que o navegador pode carregar (scripts, fontes, players e envio do formulário).
+- Para usar um serviço novo (outro player, outra CDN), acrescente o endereço dele na CSP do `vercel.json`; sem isso o navegador bloqueia.
 
 ---
 
@@ -205,10 +217,10 @@ O HTML é escrito em português. A bandeira na navbar troca para inglês (e de v
    ```bash
    python3 tools/versionar.py
    ```
-   Ele atualiza os carimbos `?v=` dos arquivos alterados, para nenhum navegador (Safari incluído) usar cópia antiga.
-4. Faça o commit da alteração.
-5. A pasta `../ATOMUZ-PUBLICAR` é gerada a partir do último commit (sem `assets/media/originais/` e sem `.gitignore`). Envie o conteúdo dela para o repositório `atomuz-wav/atomuz.psy` no GitHub.
-6. A **Vercel** publica a branch `main` sozinha em 1–2 minutos, em https://atomuz.vercel.app.
+   Ele atualiza os carimbos `?v=` dos arquivos alterados, para nenhum navegador (Safari incluído) usar cópia antiga, e os códigos `sha256-` da CSP no `vercel.json`.
+   **Não pule este passo** depois de mexer em JS, CSS ou nos scripts embutidos do `index.html`: com códigos antigos, a CSP bloqueia os scripts no site publicado. O `serve.py` não envia a CSP, então esse erro não aparece no teste local.
+4. Envie os arquivos alterados para a branch `main` do repositório, com um título que descreva a mudança. O `index.html` e o `vercel.json` devem ir sempre juntos.
+5. A **Vercel** publica a branch `main` sozinha em 1–2 minutos, em https://atomuz.vercel.app.
 
 Cada commit é uma versão salva: dá para ver o histórico e desfazer qualquer alteração.
 
